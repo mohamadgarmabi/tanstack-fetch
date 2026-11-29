@@ -32,7 +32,7 @@ SSE is a good fit when the server needs to push updates but the browser does not
 | Load a resource or submit a form | HTTP + TanStack Query |
 | Server pushes notifications or status changes | SSE |
 | Client and server both send messages | WebSocket |
-| Stream newline-delimited JSON from an HTTP request | NDJSON with ``api.stream()` |
+| Stream newline-delimited JSON from an HTTP request | NDJSON with `api.stream()` |
 
 For an order dashboard, Query can fetch the current list once. The SSE connection then carries only the changes. The cache remains the single place your React components read from.
 
@@ -44,7 +44,7 @@ Install the HTTP client and Query:
 npm install tanstack-fetch @tanstack/react-query
 ```
 
-The SSE API is exported from ``tanstack-fetch/sse`. It includes the regular HTTP methods as well as ``api.sse()`:
+The SSE API is exported from `tanstack-fetch/sse`. It includes the regular HTTP methods as well as `api.sse()`:
 
 ```ts
 // src/lib/api.ts
@@ -59,7 +59,7 @@ export const api = createFetch({
 
 This example is for a browser-only client. If your app also renders on the server, do not call browser storage from server execution. Keep the browser client in a client-only boundary, or create a request-scoped server client for SSR.
 
-The ``getToken` callback supplies the current access token for requests. The ``sse-resume` plugin handles reconnects after network failures and dropped streams. We will cover the server-side part of resuming in section 4.
+The `getToken` callback supplies the current access token for requests. The `sse-resume` plugin handles reconnects after network failures and dropped streams. We will cover the server-side part of resuming in section 4.
 
 ## 2. Load the initial snapshot with TanStack Query
 
@@ -85,7 +85,7 @@ export const ordersQueryOptions = queryOptions({
 })
 ```
 
-Passing Query's ``signal` lets it cancel an obsolete HTTP request. The query key ``['orders']` is also the cache entry that the SSE handler will update.
+Passing Query's `signal` lets it cancel an obsolete HTTP request. The query key `['orders']` is also the cache entry that the SSE handler will update.
 
 ## 3. Update the Query cache when an SSE event arrives
 
@@ -149,7 +149,7 @@ export function useLiveOrders() {
 }
 ```
 
-The ``enabled` option is intentional. It prevents an early stream event from racing with the initial HTTP response and then being overwritten by that response.
+The `enabled` option is intentional. It prevents an early stream event from racing with the initial HTTP response and then being overwritten by that response.
 
 The cache update is also **idempotent** for an upsert: receiving the same order twice does not create a duplicate row. If the event contains only an ID or a partial change, do not guess the missing fields. Invalidate the query and let the server return the authoritative state:
 
@@ -157,7 +157,7 @@ The cache update is also **idempotent** for an upsert: receiving the same order 
 void queryClient.invalidateQueries({ queryKey: ['orders'] })
 ```
 
-Use ``setQueryData` when the event contains enough information to update the cached value. Use invalidation when the server must calculate the new state.
+Use `setQueryData` when the event contains enough information to update the cached value. Use invalidation when the server must calculate the new state.
 
 ## 4. Reconnect is not the same as replay
 
@@ -165,12 +165,12 @@ A connection can recover while the client cache is still missing events.
 
 Imagine the browser disconnects for ten seconds. Three orders change during that time. Reopening the stream does not prove that the browser received those three changes.
 
-The ``sse-resume` plugin reconnects after a network error, a mid-stream drop, or a 5xx response. It sends the ID of the last event it received in the ``Last-Event-ID` header. The default retry delay is one second, and the retry budget is ``maxRetries` (default ``2`), which resets when another event arrives. A 4xx response such as 401 or 404 is not retried.
+The `sse-resume` plugin reconnects after a network error, a mid-stream drop, or a 5xx response. It sends the ID of the last event it received in the `Last-Event-ID` header. The default retry delay is one second, and the retry budget is `maxRetries` (default ``2`), which resets when another event arrives. A 4xx response such as 401 or 404 is not retried.
 
 For replay to work, the server must:
 
 1. Give each event a stable, ordered ID.
-2. Read the ``Last-Event-ID` request header when a connection opens.
+2. Read the `Last-Event-ID` request header when a connection opens.
 3. Replay events after that ID before sending new live events.
 
 A minimal SSE message looks like this:
@@ -187,17 +187,17 @@ If the server does not support replay, reconnecting restores the connection but 
 
 ## 5. Why not use the native EventSource API?
 
-The native browser ``EventSource` constructor accepts a URL and an optional ``withCredentials` setting. It does not provide a general ``headers` option, so it cannot attach a custom Bearer ``Authorization` header.
+The native browser `EventSource` constructor accepts a URL and an optional `withCredentials` setting. It does not provide a general `headers` option, so it cannot attach a custom Bearer `Authorization` header.
 
-That is a problem when your API expects token-based authentication. You can use cookie credentials when your server's cookie and CORS setup supports them, but ``withCredentials` is not a way to add arbitrary headers.
+That is a problem when your API expects token-based authentication. You can use cookie credentials when your server's cookie and CORS setup supports them, but `withCredentials` is not a way to add arbitrary headers.
 
-The fetch-based SSE client in ``tanstack-fetch/sse` uses the Fetch API, so it can use the same token provider, headers, and interceptors as your regular HTTP requests. See the [MDN EventSource reference](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) for the browser API's constructor options.
+The fetch-based SSE client in `tanstack-fetch/sse` uses the Fetch API, so it can use the same token provider, headers, and interceptors as your regular HTTP requests. See the [MDN EventSource reference](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) for the browser API's constructor options.
 
 One important boundary: the resume plugin deliberately does not retry 4xx responses. If a stream receives 401, handle the expired credential through your auth/refresh flow, then reconnect with a valid token. Repeating the same unauthorized request will not fix it.
 
 ## 6. Show the connection state and close the stream
 
-The React ``useSse` hook exposes ``connecting`, ``connected`, ``disconnected`, and ``error` states, along with the last message and a ``close()` function:
+The React `useSse` hook exposes `connecting`, `connected`, `disconnected`, and `error` states, along with the last message and a `close()` function:
 
 ```tsx
 function OrdersPage() {
@@ -236,7 +236,7 @@ function OrdersPage() {
 }
 ```
 
-The hook closes its subscription when the component unmounts or its connection options change. You can also call ``closeStream()` when the user explicitly turns live updates off.
+The hook closes its subscription when the component unmounts or its connection options change. You can also call `closeStream()` when the user explicitly turns live updates off.
 
 ## When should you choose SSE, WebSocket, or polling?
 
@@ -250,11 +250,11 @@ SSE is not a replacement for Query's cache. It is a way to deliver changes to th
 
 ### Can TanStack Query consume SSE directly?
 
-TanStack Query does not open an SSE connection by itself. Use an SSE client or hook to receive events, then update the Query cache with ``queryClient.setQueryData` or invalidate the relevant query.
+TanStack Query does not open an SSE connection by itself. Use an SSE client or hook to receive events, then update the Query cache with `queryClient.setQueryData` or invalidate the relevant query.
 
 ### Does SSE support authentication headers in React?
 
-The native browser ``EventSource` API does not expose a custom headers option. A fetch-based client such as ``tanstack-fetch/sse` can send an ``Authorization` header through its token provider or request configuration.
+The native browser `EventSource` API does not expose a custom headers option. A fetch-based client such as `tanstack-fetch/sse` can send an `Authorization` header through its token provider or request configuration.
 
 ### Does Last-Event-ID guarantee that no event is lost?
 
