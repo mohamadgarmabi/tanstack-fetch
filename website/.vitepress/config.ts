@@ -648,6 +648,10 @@ const config = defineConfig({
               link: '/blog/tanstack-pacer-tanstack-query-tanstack-fetch',
             },
             {
+              text: 'TanStack Query SSE in React',
+              link: '/blog/tanstack-query-sse-react-live-updates',
+            },
+            {
               text: 'TanStack Start 1.0 — 6 real-world patterns',
               link: '/blog/tanstack-start-1-0-tanstack-fetch-6-real-world-patterns',
             },

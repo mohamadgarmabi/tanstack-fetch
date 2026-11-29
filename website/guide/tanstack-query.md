@@ -342,6 +342,8 @@ Cancel / unmount / query-key changes abort the request cleanly without treating 
 
 ## Related
 
+- [TanStack Query SSE in React](/blog/tanstack-query-sse-react-live-updates): keep Query's cache current with authenticated server events
+
 - [Errors](/guide/errors): typed `FetchError` and status handlers
 - [TanStack Query error handling with fetch](/blog/tanstack-query-error-handling-fetch): toasts, error boundaries, form errors and retry rules
 - [TanStack Query retry troubleshooting](/blog/tanstack-query-retry-not-working-fix): why retries stop or double up

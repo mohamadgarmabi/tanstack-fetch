@@ -404,6 +404,8 @@ Link to [`/guide/tanstack-query`](/guide/tanstack-query) for full `useQuery` / `
 
 ## Related
 
+- [TanStack Query SSE in React](/blog/tanstack-query-sse-react-live-updates): initial snapshots, cache updates, authentication and reconnect recovery
+
 - [Examples · SSE](/examples/sse)
 - [React](/guide/react#usesse) · [Vue](/guide/vue#usesse) · [Solid](/guide/solid) · [Angular](/guide/angular) · [Svelte](/guide/svelte)
 - [Plugins · `sse-resume`](/guide/plugins)
