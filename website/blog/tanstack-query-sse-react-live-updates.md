@@ -165,7 +165,7 @@ A connection can recover while the client cache is still missing events.
 
 Imagine the browser disconnects for ten seconds. Three orders change during that time. Reopening the stream does not prove that the browser received those three changes.
 
-The `sse-resume` plugin reconnects after a network error, a mid-stream drop, or a 5xx response. It sends the ID of the last event it received in the `Last-Event-ID` header. The default retry delay is one second, and the retry budget is `maxRetries` (default ``2`), which resets when another event arrives. A 4xx response such as 401 or 404 is not retried.
+The `sse-resume` plugin reconnects after a network error, a mid-stream drop, or a 5xx response. It sends the ID of the last event it received in the `Last-Event-ID` header. The default retry delay is one second, and the retry budget is `maxRetries` (default `2`), which resets when another event arrives. A 4xx response such as 401 or 404 is not retried.
 
 For replay to work, the server must:
 
