@@ -181,7 +181,7 @@ data: {"type":"order.upserted","order":{"id":"order_42","status":"shipped"}}
 
 ```
 
-The browser stores the last event ID as it receives messages. On reconnect, the server can use that cursor to send only the events the client missed.
+The SSE client tracks the last event ID from each event. On reconnect, the server can use that cursor to send only the events the client missed.
 
 If the server does not support replay, reconnecting restores the connection but cannot restore missing data. In that case, invalidate the Query key after reconnect or fetch a fresh snapshot.
 
