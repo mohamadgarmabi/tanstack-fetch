@@ -1,28 +1,38 @@
 # External article distribution
 
-These are publication-ready adaptations of the canonical article on the project site:
+Keep the project site as the canonical source. External versions should be adapted for each platform, link back to the canonical article, and keep the npm / GitHub calls to action.
 
-- Canonical article: https://mohamadgarmabi.github.io/tanstack-fetch/blog/websocket-tanstack-query-react-live-updates
-- Target topic: TanStack Query WebSocket in React
-- Primary conversion: npm install, followed by the live transport guide and GitHub repository
+## TanStack Query WebSocket in React
 
-## DEV.to
+- Canonical: https://mohamadgarmabi.github.io/tanstack-fetch/blog/websocket-tanstack-query-react-live-updates
+- DEV.to draft: [devto/tanstack-query-websocket-react.md](./devto/tanstack-query-websocket-react.md)
+- Medium draft: [medium/tanstack-query-websocket-react.md](./medium/tanstack-query-websocket-react.md)
 
-Use [devto/tanstack-query-websocket-react.md](./devto/tanstack-query-websocket-react.md).
+## TanStack Query SSE in React
 
-- Keep the `canonical_url` frontmatter pointing to the canonical article.
-- Keep `published: false` until the post is reviewed and ready.
-- Suggested tags are already included. DEV allows up to four tags.
-- The project already has DEV posts for the Axios comparison, API mocking, and the 2.0.0 release. This tutorial is a more focused React + TanStack Query WebSocket walkthrough.
+- Canonical: https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-query-sse-react-live-updates
+- DEV.to draft: [devto/tanstack-query-sse-react.md](./devto/tanstack-query-sse-react.md)
+- Medium draft: [medium/tanstack-query-sse-react.md](./medium/tanstack-query-sse-react.md)
 
-## Medium
+### DEV.to publication checklist
 
-Use [medium/tanstack-query-websocket-react.md](./medium/tanstack-query-websocket-react.md).
+- Keep `canonical_url` pointed at the project-site article.
+- Keep `published: false` while reviewing the draft.
+- Use the four tags in the frontmatter; DEV.to allows up to four tags.
+- After publishing, record the public URL and date below.
+
+### Medium publication checklist
 
 - Import or paste the Markdown as a new story.
-- Before publishing, open the story's advanced settings and set its canonical link to the canonical article URL above.
-- Keep the article's npm, docs, and GitHub links intact.
+- Set the story's canonical link to the project-site article in advanced settings before publishing.
+- Keep the npm, docs, and GitHub links intact.
+- After publishing, record the public URL and date below.
 
-## After publication
+## Publication log
 
-Record each public post URL and publication date here. Keep the project-site article as the canonical source, and use the external versions to introduce the problem and send interested readers to the docs and npm package.
+| Topic | Platform | Public URL | Published |
+| --- | --- | --- | --- |
+| TanStack Query WebSocket in React | DEV.to | Not published yet | — |
+| TanStack Query WebSocket in React | Medium | Not published yet | — |
+| TanStack Query SSE in React | DEV.to | Not published yet | — |
+| TanStack Query SSE in React | Medium | Not published yet | — |
