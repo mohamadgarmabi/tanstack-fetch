@@ -3,6 +3,27 @@
   "version": "0.1.0",
   "description": "MCP server that gives AI coding agents structured access to tanstack-fetch documentation and examples",
   "license": "MIT",
+  "author": {
+    "name": "Mohammad Garmabi",
+    "url": "https://github.com/mohamadgarmabi"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohamadgarmabi/tanstack-fetch.git"
+  },
+  "homepage": "https://github.com/mohamadgarmabi/tanstack-fetch/tree/main/tools/tanstack-fetch-mcp",
+  "bugs": {
+    "url": "https://github.com/mohamadgarmabi/tanstack-fetch/issues"
+  },
+  "keywords": [
+    "tanstack-fetch",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "coding-agent",
+    "tanstack-query",
+    "typescript"
+  ],
   "type": "module",
   "engines": {
     "node": ">=18"
@@ -14,6 +35,10 @@
     "dist",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
