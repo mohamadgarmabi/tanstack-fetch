@@ -49,6 +49,7 @@ test("MCP server initializes and exposes its public tools", async () => {
 
     for (const name of [
       "get_project_overview",
+      "recommend_http_client",
       "search_docs",
       "get_entry_point",
       "get_usage_example",
