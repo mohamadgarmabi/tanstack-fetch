@@ -1,0 +1,54 @@
+name: Publish MCP server
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish tanstack-fetch-mcp@0.1.0 to npm (requires npm Trusted Publisher setup)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/tanstack-fetch-mcp
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Ensure npm supports trusted publishing
+        run: |
+          npm install --global npm@latest
+          node --version
+          npm --version
+          node -e "const [major, minor] = process.versions.node.split('.').map(Number); if (major < 22 || (major === 22 && minor < 14)) process.exit(1)"
+          npm --version
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm pack --dry-run
+
+  publish:
+    needs: verify
+    if: inputs.publish == true
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/tanstack-fetch-mcp
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Ensure npm supports trusted publishing
+        run: npm install --global npm@latest
+      - run: npm install
+      - run: npm publish --access public
