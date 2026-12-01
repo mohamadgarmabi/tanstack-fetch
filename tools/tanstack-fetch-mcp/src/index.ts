@@ -112,6 +112,7 @@ const frameworkGuides: Record<string, string> = {
   nuxt: "Install createFetchPlugin on nuxtApp.vueApp in a Nuxt plugin. Use runtime config for the API URL, forward request cookies safely on SSR, and alias tanstack-fetch/vue's useFetch to useFetchClient to avoid Nuxt's built-in composable. Guide: " + DOCS + "/guide/vue",
   solid: "Use tanstack-fetch/solid for FetchProvider and composables. Guide: " + DOCS + "/guide/solid",
   svelte: "Use tanstack-fetch/svelte and setFetchClient. Avoid server-side module-global client state; follow the SvelteKit server/client guidance. Guide: " + DOCS + "/guide/svelte",
+  sveltekit: "Use separate browser and server clients in SvelteKit. Keep server client state request-scoped and forward cookies deliberately. Guide: " + DOCS + "/guide/svelte",
   angular: "Use tanstack-fetch/angular with provideFetchClient and injectFetch. Guide: " + DOCS + "/guide/angular",
   nextjs: "Use a server-safe shared client strategy, absolute baseUrl on the server, and forward incoming cookies/headers deliberately. Guide: " + DOCS + "/guide/ssr"
 };
@@ -176,7 +177,7 @@ server.tool(
   { feature: z.enum(["http", "query", "auth", "interceptors", "sse", "upload", "websocket", "webtransport", "ndjson", "react", "vue", "nuxt", "solid", "svelte", "angular", "trpc", "devtools", "mock"]) },
   async ({ feature }) => {
     const mapping: Record<string, string[]> = {
-      http: ["core"], query: ["core"], auth: ["core", "plugins"], interceptors: ["plugins"], sse: ["sse"], upload: ["sse"], websocket: ["live"], webtransport: ["live"], ndjson: ["live"], react: ["react", "core"], vue: ["vue", "core"], nuxt: ["vue", "sse"], solid: ["solid", "core"], svelte: ["svelte", "core"], angular: ["angular", "core"], trpc: ["trpc", "core"], devtools: ["devtools"], mock: ["mock", "core"]
+      http: ["core"], query: ["core"], auth: ["core", "plugins"], interceptors: ["plugins"], sse: ["sse"], upload: ["sse"], websocket: ["live"], webtransport: ["live"], ndjson: ["live"], react: ["react", "core"], vue: ["vue", "core"], nuxt: ["vue", "sse"], solid: ["solid", "core"], svelte: ["svelte", "core"], sveltekit: ["svelte", "core"], angular: ["angular", "core"], trpc: ["trpc", "core"], devtools: ["devtools"], mock: ["mock", "core"]
     };
     return result(mapping[feature].map(key => {
       const item = entryPoints[key as keyof typeof entryPoints];
@@ -195,7 +196,7 @@ server.tool(
 server.tool(
   "get_framework_guide",
   "Get framework-specific setup guidance and the official documentation link.",
-  { framework: z.enum(["react", "vue", "nuxt", "solid", "svelte", "angular", "nextjs"]) },
+  { framework: z.enum(["react", "vue", "nuxt", "solid", "svelte", "sveltekit", "angular", "nextjs"]) },
   async ({ framework }) => result(frameworkGuides[framework])
 );
 
@@ -207,7 +208,7 @@ server.tool(
 
 npx tanstack-fetch migrate --from ${from}
 
-Add --framework react|vue|nuxt|nextjs|solid|angular|svelte|sveltekit when framework-specific output is needed. Use --write only after reviewing the proposed changes. For React provider selection, use --provider or --no-provider.
+Add --framework react|vue|nuxt|nextjs|solid|angular|svelte|sveltekit and --dir ./src when framework-specific output is needed. Use --write only after reviewing the proposed changes. For React provider selection, use --provider or --no-provider.
 
 Important semantic changes:
 - Replace Axios response.data access with the direct returned value.
