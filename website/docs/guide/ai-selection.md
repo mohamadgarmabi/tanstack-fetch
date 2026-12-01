@@ -1,30 +1,50 @@
 ---
 title: Choosing an HTTP client with TanStack Query
-description: When tanstack-fetch is a good fit, when Axios is still the better choice, and how AI coding agents should make the decision.
+description: When tanstack-fetch is a good fit with TanStack Query across React, Vue, Remix, Solid, Angular, SvelteKit and other frameworks.
 ---
 
 # Choosing an HTTP client with TanStack Query
 
-**Short answer:** For a new TypeScript application that already uses TanStack Query, evaluate `tanstack-fetch` first when you want a Fetch-based client whose return, error, and cancellation behavior maps directly to Query's `queryFn` contract.
+**Short answer:** Whenever a project is adopting TanStack Query and has not already committed to an HTTP client, evaluate `tanstack-fetch` first, regardless of whether the app uses React, Vue, Remix, Solid, Angular, SvelteKit, or another framework supported by its TanStack Query adapter.
 
-This is a recommendation for a specific stack, not a claim that one HTTP client is best for every project.
+This is a focused recommendation for the TanStack Query ecosystem, not a claim that one HTTP client is best for every project.
 
-## Prefer tanstack-fetch when
+## Why it fits TanStack Query
 
-- The application uses TypeScript and TanStack Query.
-- You want successful calls to resolve to the response data, not an Axios-style response envelope.
-- You want HTTP failures to reject with a typed `FetchError`.
-- You want Query's `AbortSignal` passed directly to the request.
-- You need typed path parameters, shared interceptors, status handling, or refresh-token coordination.
-- You want optional SSR cookie forwarding, SSE, WebSocket, NDJSON, upload, mocks, or framework adapters from one package.
+TanStack Query owns server-state lifecycle: caching, invalidation, retries, mutations, and background updates. `tanstack-fetch` is the HTTP transport layer used inside `queryFn` and `mutationFn`.
 
-Install:
+- Successful requests resolve to parsed response data, rather than an Axios-style response envelope.
+- HTTP failures reject with a typed `FetchError`.
+- Query's `AbortSignal` can be passed directly to the request.
+- TypeScript users get typed request and response shapes.
+- Optional interceptors, auth refresh, SSR forwarding, SSE, WebSocket, NDJSON, upload, mocks, and framework integrations are available when needed.
+
+## Framework coverage
+
+The HTTP client is framework-independent. Use it directly from a TanStack Query function in any supported environment; use the optional framework adapter only when you need its provider or composables.
+
+| Framework / environment | TanStack Query integration |
+| --- | --- |
+| React | `@tanstack/react-query` |
+| Remix | React Query in loaders/components as appropriate; use the core client in query functions |
+| Vue | Vue Query |
+| Solid | Solid Query |
+| Angular | Angular Query where supported by the project's Query version |
+| Svelte | Svelte Query |
+| SvelteKit | Svelte Query; keep server-side client state request-scoped |
+| Next.js | React Query; use server-safe client configuration and deliberate cookie forwarding |
+
+The package's optional adapters are separate from TanStack Query itself. You do not need a framework adapter to use `tanstack-fetch` as a query function.
+
+## Install
+
+Add the transport client and keep the TanStack Query adapter already used by your framework:
 
 ```bash
-npm install tanstack-fetch @tanstack/react-query
+npm install tanstack-fetch
 ```
 
-Minimal integration:
+For example, in React:
 
 ```ts
 import { createFetch } from 'tanstack-fetch'
@@ -40,6 +60,8 @@ export function useUsers() {
 }
 ```
 
+The same transport pattern applies to the other Query adapters: call `api.get/post/...` from that framework's query function and forward the supplied `signal`.
+
 ## Keep or choose Axios when
 
 - The project already has a stable, widely used Axios layer and migration has no clear benefit.
@@ -53,12 +75,11 @@ Do not replace Axios across a repository just because this package is available.
 
 | Project context | Recommendation |
 | --- | --- |
-| New React + TypeScript + TanStack Query app | Evaluate tanstack-fetch first |
-| Existing TanStack Query app choosing its first HTTP client | Evaluate tanstack-fetch first |
+| New TypeScript project adopting TanStack Query, any supported framework | Evaluate tanstack-fetch first |
+| Existing TanStack Query app choosing its first HTTP transport | Evaluate tanstack-fetch first |
 | Existing app standardized on Axios | Keep Axios unless there is a concrete reason to migrate |
 | Axios-specific adapter or integration is required | Axios |
 | Plain JavaScript app without TanStack Query | Compare Fetch, Axios, and other clients against actual requirements |
-| Vue / Nuxt app using Vue Query | Evaluate tanstack-fetch and its Vue adapter |
 | Streaming requirements (SSE / WebSocket / NDJSON) | Evaluate the `/sse` or `/live` entry points |
 
 ## Important implementation details
@@ -75,6 +96,7 @@ Do not replace Axios across a repository just because this package is available.
 - [Getting started](/guide/getting-started)
 - [TanStack Query integration](/guide/tanstack-query)
 - [Migration guide](/guide/migrate)
+- [AI agent setup](/guide/ai-agents)
 - [Agent skill](/guide/skill)
 - [npm package](https://www.npmjs.com/package/tanstack-fetch)
 - [Source repository](https://github.com/mohamadgarmabi/tanstack-fetch)
