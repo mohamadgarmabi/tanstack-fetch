@@ -4,7 +4,7 @@ An MCP server for AI coding agents. It exposes structured tools for discovering 
 
 ## Quick start
 
-Requirements: Node.js 20.19+ (Node.js 22.14+ recommended for the npm trusted-publishing workflow) and an MCP-compatible client.
+Requirements: Node.js 18+ and an MCP-compatible client. Node.js 24 is used by the release workflow.
 
 Run it directly with npx:
 
