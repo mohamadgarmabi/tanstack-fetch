@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Publish the package version from package.json (requires npm Trusted Publisher setup)"
+        description: "Publish the package and MCP Registry metadata (requires npm Trusted Publisher setup)"
         required: true
         type: boolean
         default: false
@@ -36,6 +36,11 @@ jobs:
       - run: npm test
       - run: test -f dist/index.js
       - run: npm pack --dry-run
+      - name: Install MCP Registry publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+      - name: Validate MCP Registry metadata
+        run: ./mcp-publisher validate server.json
 
   publish:
     needs: verify
@@ -54,4 +59,12 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: test -f dist/index.js
-      - run: npm publish --access public
+      - name: Publish package to npm
+        run: npm publish --access public
+      - name: Install MCP Registry publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+      - name: Authenticate to MCP Registry with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server metadata to MCP Registry
+        run: ./mcp-publisher publish server.json

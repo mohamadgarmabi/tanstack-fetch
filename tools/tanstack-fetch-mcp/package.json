@@ -1,6 +1,7 @@
 {
   "name": "tanstack-fetch-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.mohamadgarmabi/tanstack-fetch-mcp",
   "description": "MCP server that gives AI coding agents structured access to tanstack-fetch documentation and examples",
   "license": "MIT",
   "author": {
