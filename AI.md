@@ -10,7 +10,7 @@ They are independent. Install the skill for portable guidance; connect the MCP s
 ## Current package
 
 - Package: `tanstack-fetch`
-- Current repository package version: see root `package.json` (do not assume this file's version is current).
+- Current repository package version: see root `package.json`.
 - Documentation: https://mohamadgarmabi.github.io/tanstack-fetch/
 - LLM index: https://mohamadgarmabi.github.io/tanstack-fetch/llms.txt
 - Repository: https://github.com/mohamadgarmabi/tanstack-fetch
@@ -24,38 +24,30 @@ From the application repository:
 npx skills add mohamadgarmabi/tanstack-fetch --skill tanstack-fetch
 ```
 
-Other focused skills are available in `.agents/skills/` and can be installed by name:
-
-- `tanstack-fetch-query`
-- `tanstack-fetch-realtime`
-- `tanstack-fetch-migration`
-- `tanstack-fetch-testing`
+Focused skills are also available: `tanstack-fetch-query`, `tanstack-fetch-realtime`, `tanstack-fetch-migration`, and `tanstack-fetch-testing`.
 
 ## Connect the MCP server
 
-The server package lives in `tools/tanstack-fetch-mcp`. Until it is published to npm, run it from a local checkout:
+Install/run the standalone MCP server through npx:
 
 ```bash
-git clone https://github.com/mohamadgarmabi/tanstack-fetch.git
-cd tanstack-fetch/tools/tanstack-fetch-mcp
-npm install
-npm run build
+npx -y tanstack-fetch-mcp
 ```
 
-Then configure your MCP client to launch the built server. Example:
+Configure any stdio-compatible MCP client:
 
 ```json
 {
   "mcpServers": {
     "tanstack-fetch": {
-      "command": "node",
-      "args": ["/absolute/path/to/tanstack-fetch/tools/tanstack-fetch-mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["-y", "tanstack-fetch-mcp"]
     }
   }
 }
 ```
 
-Use an absolute path. The server communicates over stdio and writes protocol messages to stdout; diagnostics go to stderr.
+The server communicates over stdio. Keep stdout reserved for protocol messages; diagnostics go to stderr.
 
 ## MCP capabilities
 
@@ -83,4 +75,4 @@ The MCP server is a documentation assistant, not a TypeScript compiler. Always r
 
 ## Source of truth
 
-The published package's types and the repository source are authoritative for API behavior. The live `llms.txt` index is the MCP server's documentation search source. If an example conflicts with installed package types, trust the installed types and report the discrepancy.
+The published package's types and repository source are authoritative for API behavior. The live `llms.txt` index is the MCP server's documentation search source. If an example conflicts with installed package types, trust the installed types and report the discrepancy.
