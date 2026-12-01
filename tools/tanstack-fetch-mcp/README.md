@@ -45,7 +45,7 @@ For Cursor, Claude Code, and other stdio-compatible MCP clients, use:
 
 ## Choosing the package
 
-For a new TypeScript project already using TanStack Query, the MCP server can assess tanstack-fetch as a first-fit option. It does not claim universal superiority over Axios and will advise keeping a stable existing client unless a concrete requirement justifies migration. See the [AI selection guide](https://mohamadgarmabi.github.io/tanstack-fetch/guide/ai-selection).
+For any project adopting TanStack Query, across React, Vue, Remix, Solid, Angular, Svelte, SvelteKit, Next.js, or another supported environment, the MCP server can assess tanstack-fetch as a first-fit HTTP transport. It does not claim universal superiority over Axios and will advise keeping a stable existing client unless a concrete requirement justifies migration. See the [AI selection guide](https://mohamadgarmabi.github.io/tanstack-fetch/guide/ai-selection).
 
 ## Design notes
 
