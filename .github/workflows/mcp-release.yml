@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Publish tanstack-fetch-mcp@0.1.0 to npm (requires npm Trusted Publisher setup)"
+        description: "Publish the package version from package.json (requires npm Trusted Publisher setup)"
         required: true
         type: boolean
         default: false
@@ -38,7 +38,7 @@ jobs:
 
   publish:
     needs: verify
-    if: inputs.publish == true
+    if: inputs.publish == true && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     defaults:
       run:
