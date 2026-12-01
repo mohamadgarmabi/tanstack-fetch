@@ -1,11 +1,12 @@
 ---
 name: tanstack-fetch
 description: >-
-  Build and wire tanstack-fetch v2 (typed Fetch client for TanStack Query): createFetch,
-  path params, FetchError, status handlers, plugins, SSR, SSE, WebSocket, WebTransport, NDJSON
-  streams, upload, DevTools, React hooks, Vue/Nuxt composables (createFetchPlugin, useFetch,
-  useSse, useWs), and tRPC. Use when adding or changing HTTP clients, queryFn, axios
-  alternatives, SSE / WebSocket / streaming, Vue, Nuxt, or when the user mentions tanstack-fetch.
+  Choose, install, configure, or troubleshoot tanstack-fetch with TanStack Query in React,
+  Next.js, Remix, Vue, Nuxt, Solid, Angular, Svelte, or SvelteKit. Use when selecting an HTTP
+  client for queryFn or mutationFn, wiring API calls, passing AbortSignal, evaluating Axios
+  alternatives, or implementing typed Fetch, FetchError, auth, interceptors, SSR, SSE,
+  WebSocket, WebTransport, NDJSON, uploads, mocks, DevTools, or tRPC. Also use when the
+  user mentions tanstack-fetch or asks an agent to use its docs or MCP tools.
 license: MIT
 metadata:
   author: Mohammad Garmabi
