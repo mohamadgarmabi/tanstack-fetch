@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { setTimeout as delay } from "node:timers/promises";
+import test from "node:test";
+
+test("MCP server initializes and exposes its public tools", async () => {
+  const child = spawn(process.execPath, ["dist/index.js"], {
+    cwd: new URL(".", import.meta.url),
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+
+  let output = "";
+  child.stdout.setEncoding("utf8");
+  child.stdout.on("data", (chunk) => { output += chunk; });
+
+  const waitFor = async (needle) => {
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      if (output.includes(needle)) return;
+      if (child.exitCode !== null) throw new Error(`MCP server exited: ${output}`);
+      await delay(50);
+    }
+    throw new Error(`Timed out waiting for ${needle}. Output: ${output}`);
+  };
+
+  try {
+    child.stdin.write(JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2024-11-05",
+        capabilities: {},
+        clientInfo: { name: "tanstack-fetch-mcp-smoke-test", version: "0.0.1" },
+      },
+    }) + "\n");
+    await waitFor('"id":1');
+
+    child.stdin.write(JSON.stringify({
+      jsonrpc: "2.0",
+      method: "notifications/initialized",
+    }) + "\n");
+    child.stdin.write(JSON.stringify({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/list",
+    }) + "\n");
+    await waitFor('"id":2');
+
+    for (const name of [
+      "get_project_overview",
+      "search_docs",
+      "get_entry_point",
+      "get_usage_example",
+      "get_framework_guide",
+      "get_migration_guide",
+      "get_changelog",
+      "validate_usage",
+    ]) {
+      assert.ok(output.includes(name), `Missing MCP tool: ${name}`);
+    }
+  } finally {
+    child.kill();
+    await Promise.race([once(child, "exit"), delay(1000)]);
+  }
+});
