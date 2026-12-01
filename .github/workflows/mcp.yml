@@ -1,0 +1,36 @@
+name: MCP server
+
+on:
+  pull_request:
+    paths:
+      - "tools/tanstack-fetch-mcp/**"
+      - ".github/workflows/mcp.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/tanstack-fetch-mcp/**"
+      - ".github/workflows/mcp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22, 24]
+    defaults:
+      run:
+        working-directory: tools/tanstack-fetch-mcp
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: tools/tanstack-fetch-mcp/package-lock.json
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
