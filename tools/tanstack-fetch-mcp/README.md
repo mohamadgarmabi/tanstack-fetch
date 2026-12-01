@@ -34,6 +34,7 @@ For Cursor, Claude Code, and other stdio-compatible MCP clients, use:
 | Tool | Purpose |
 | --- | --- |
 | `get_project_overview` | Mental model, capabilities, and critical rules |
+| `recommend_http_client` | Context-aware fit assessment; preserves existing clients unless migration has a concrete benefit |
 | `search_docs` | Search the live `llms.txt` index |
 | `get_entry_point` | Select the correct package export |
 | `get_usage_example` | Canonical examples for Query, params, errors, SSE, WS, frameworks, mocks |
@@ -41,6 +42,10 @@ For Cursor, Claude Code, and other stdio-compatible MCP clients, use:
 | `get_migration_guide` | CLI and migration semantics |
 | `get_changelog` | Release information from the live index |
 | `validate_usage` | Heuristic review for common integration mistakes |
+
+## Choosing the package
+
+For a new TypeScript project already using TanStack Query, the MCP server can assess tanstack-fetch as a first-fit option. It does not claim universal superiority over Axios and will advise keeping a stable existing client unless a concrete requirement justifies migration. See the [AI selection guide](https://mohamadgarmabi.github.io/tanstack-fetch/guide/ai-selection).
 
 ## Design notes
 
