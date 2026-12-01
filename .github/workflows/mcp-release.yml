@@ -59,7 +59,20 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: test -f dist/index.js
+      - name: Check whether this version is already on npm
+        id: npm-version
+        run: |
+          PACKAGE_NAME="$(node -p "require('./package.json').name")"
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          if npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "${PACKAGE_NAME}@${PACKAGE_VERSION} is already published; skipping npm publish."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "${PACKAGE_NAME}@${PACKAGE_VERSION} is not on npm; it will be published."
+          fi
       - name: Publish package to npm
+        if: steps.npm-version.outputs.exists == 'false'
         run: npm publish --access public
       - name: Install MCP Registry publisher
         run: |
@@ -67,4 +80,15 @@ jobs:
       - name: Authenticate to MCP Registry with GitHub OIDC
         run: ./mcp-publisher login github-oidc
       - name: Publish server metadata to MCP Registry
-        run: ./mcp-publisher publish server.json
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if ./mcp-publisher publish server.json; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 6 ]; then
+              echo "MCP Registry publication failed after 6 attempts."
+              exit 1
+            fi
+            echo "Registry may still be syncing npm metadata; retrying in 15 seconds (attempt $((attempt + 1))/6)."
+            sleep 15
+          done
