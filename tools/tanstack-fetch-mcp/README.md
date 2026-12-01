@@ -2,32 +2,28 @@
 
 An MCP server for AI coding agents. It exposes structured tools for discovering the right package entry point, searching the published documentation index, retrieving examples, framework setup, migration guidance, release notes, and heuristic code checks.
 
-## Requirements
+## Quick start
 
-- Node.js 18+
-- An MCP-compatible client
+Requirements: Node.js 18+ and an MCP-compatible client. Node.js 24 is used by the release workflow.
 
-## Run from this repository
-
-From the repository root:
+Run it directly with npx:
 
 ```bash
-cd tools/tanstack-fetch-mcp
-npm install
-npm run build
-node dist/index.js
+npx -y tanstack-fetch-mcp
 ```
 
-The server uses stdio. Do not add console output to stdout; MCP protocol messages use that stream.
+The server uses stdio. Keep stdout reserved for MCP protocol messages.
 
 ## MCP client configuration
+
+For Cursor, Claude Code, and other stdio-compatible MCP clients, use:
 
 ```json
 {
   "mcpServers": {
     "tanstack-fetch": {
-      "command": "node",
-      "args": ["/absolute/path/to/tanstack-fetch/tools/tanstack-fetch-mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["-y", "tanstack-fetch-mcp"]
     }
   }
 }
@@ -51,13 +47,19 @@ The server uses stdio. Do not add console output to stdout; MCP protocol message
 - The server does not execute user code or modify the user's project.
 - Documentation search and changelog lookup require network access to the published documentation site.
 - Core examples and entry-point guidance are bundled, so those tools work offline.
-- `validate_usage` is intentionally heuristic. It is not a TypeScript compiler, linter, security scanner, or substitute for tests.
-- The package is currently a repository-local preview. Publish it to npm only after CI, compatibility, and package naming checks.
+- `validate_usage` is heuristic. It is not a TypeScript compiler, linter, security scanner, or substitute for tests.
+- This is an independent community project, not an official TanStack package.
 
 ## Development
 
+From this directory:
+
 ```bash
-npm run dev
+npm install
 npm run typecheck
-npm run build
-``
+npm test
+npm pack --dry-run
+```
+
+Source: https://github.com/mohamadgarmabi/tanstack-fetch
+Documentation: https://mohamadgarmabi.github.io/tanstack-fetch/
