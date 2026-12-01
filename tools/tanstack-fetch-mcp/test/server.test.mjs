@@ -6,7 +6,7 @@ import test from "node:test";
 
 test("MCP server initializes and exposes its public tools", async () => {
   const child = spawn(process.execPath, ["dist/index.js"], {
-    cwd: new URL(".", import.meta.url),
+    cwd: new URL("..", import.meta.url),
     stdio: ["pipe", "pipe", "pipe"],
   });
 
