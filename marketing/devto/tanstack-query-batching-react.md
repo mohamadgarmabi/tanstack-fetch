@@ -46,6 +46,8 @@ The client returns parsed response data on success and throws a typed `FetchErro
 A query key identifies a piece of server state:
 
 ```tsx
+type User = { id: string; name: string }
+
 const usersQuery = useQuery({
   queryKey: ['users'],
   queryFn: ({ signal }) => api.get<User[]>('/users', { signal }),
@@ -111,7 +113,9 @@ export function useAnalyticsBatcher() {
 
 This example assumes the backend exposes `POST /analytics/events/batch` and accepts an `{ events }` payload. Twenty events can become one HTTP request, but only because the server endpoint understands that contract. The client cannot turn an arbitrary endpoint into a batch API.
 
-The batcher also exposes state and a manual `flush()`, which is useful when the application needs to send pending work before a user leaves a screen. Do not assume pending items are durable: persist them separately if losing an event is unacceptable.
+The batcher also exposes state and a manual `flush()`, which is useful when the application needs to send pending work before a user leaves a screen. Its default unmount cleanup cancels pending work and aborts active work, so do not treat it as a durable queue. Persist events separately if losing one is unacceptable.
+
+An async batcher does not guarantee that two batch executions will be serialized. If a later batch can start before the previous one finishes and ordering matters, put the batches behind a queue or serialize them in your application. Failed items are exposed for recovery, but they are not automatically re-added to the next batch.
 
 See the [TanStack Pacer async batching guide](https://tanstack.com/pacer/latest/docs/framework/react/guides/async-batching) and the [useAsyncBatcher API](https://tanstack.com/pacer/latest/docs/framework/react/reference/functions/useAsyncBatcher) for lifecycle, error and retry behavior.
 
