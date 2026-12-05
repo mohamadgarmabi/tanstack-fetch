@@ -112,7 +112,7 @@ Do not swallow errors for data the route cannot function without. Use a non-bloc
 
 ## Parallelize independent route data
 
-If two resources are both required, start both before awaiting either. Sequential awaits create a network waterfall.
+If two resources are both required, start both before awaiting either. Sequential awaits create a network waterfall. The example assumes `permissionsQueryOptions` is a typed options factory defined alongside `userQueryOptions`, with a distinct permissions query key.
 
 ```ts
 loader: async ({ context, params }) => {
