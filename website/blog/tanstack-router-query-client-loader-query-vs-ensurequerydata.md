@@ -60,7 +60,7 @@ These older methods are familiar in many existing codebases, but the current Tan
 
 ## Use queryClient.query() in current Query versions
 
-For a route that must have data before rendering, await the query. The query options remain shared with the component.
+The unified `queryClient.query()` API is documented for TanStack Query **5.102 and newer**. Earlier v5 releases use the legacy methods described above, so check your installed version before adopting this section. For a route that must have data before rendering, await the query. The query options remain shared with the component.
 
 ```tsx
 // src/routes/users.$userId.tsx
