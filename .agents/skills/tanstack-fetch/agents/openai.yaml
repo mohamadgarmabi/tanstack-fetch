@@ -1,0 +1,7 @@
+interface:
+  display_name: "tanstack-fetch"
+  short_description: "Build typed API clients for TanStack Query apps"
+  default_prompt: "Use $tanstack-fetch to choose and integrate the right tanstack-fetch entry point for this project."
+
+policy:
+  allow_implicit_invocation: true

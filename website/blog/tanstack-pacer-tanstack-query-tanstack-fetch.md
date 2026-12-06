@@ -1,16 +1,16 @@
 ---
-title: 'TanStack Pacer + Query: Debounce, Throttle & Batch Requests'
+title: 'TanStack Query Batching with Pacer: Debounce & API Calls'
 titleTemplate: false
-description: 'Learn to debounce TanStack Query searches, throttle infinite scroll, rate-limit API calls, queue uploads and batch requests with TanStack Pacer.'
+description: 'Does TanStack Query batch separate HTTP requests? Learn the difference between request deduplication and API batching, then debounce, throttle, queue and batch API work with Pacer and tanstack-fetch.'
 date: 2026-10-28
 category: Tutorials
 tags: ['TanStack Pacer', 'TanStack Query', 'React', 'Performance']
 cover: /images/blog-tanstack-pacer-tanstack-query-tanstack-fetch-cover.jpg
 ---
 
-# TanStack Pacer + TanStack Query: debounce, throttle and batch requests
+# TanStack Query batching with Pacer: debounce, throttle and API calls
 
-<p class="blog-meta">October 28, 2026 · TanStack Pacer · TanStack Query · React</p>
+<p class="blog-meta">October 28, 2026 · TanStack Query · TanStack Pacer · React</p>
 
 ![TanStack Pacer + TanStack Query: debounce, throttle, rate-limit, queue and batch your API calls](/images/blog-tanstack-pacer-tanstack-query-tanstack-fetch-cover.jpg)
 
@@ -28,6 +28,8 @@ Most data-fetching bugs I see in review are not about _how_ a request is made. T
 **[TanStack Pacer](https://tanstack.com/pacer)** is the TanStack library for exactly this problem. It gives you typed, framework-friendly primitives for **debouncing, throttling, rate limiting, queuing and batching**, with reactive state you can render.
 
 In this tutorial we'll pair it with **TanStack Query** (the cache) and **[tanstack-fetch](/guide/introduction)** (the HTTP client), and build six patterns you can copy into a real app.
+
+**Does TanStack Query batch separate API requests?** Not by combining different query functions into one HTTP request. Query can share an in-flight request for the same query key, but a real bulk request needs an API endpoint that accepts multiple items. For that case, Pacer can collect events and send one payload through tanstack-fetch. The distinction between deduplication, batching, debouncing and queuing matters more than the word "batch" itself.
 
 ::: info Version note
 Pacer is still pre-1.0. Examples use `@tanstack/pacer@0.23` / `@tanstack/react-pacer@0.24`. Option names are stable across recent releases, but check the [Pacer docs](https://tanstack.com/pacer/latest/docs/overview) when you upgrade.
@@ -367,7 +369,7 @@ A few things you get without writing them:
 - **Priorities.** Give a job `priority: 10` (the default `getPriority` reads `item.priority`) to move the cover photo to the front.
 - **Typed failures.** `onError` receives the tanstack-fetch `FetchError`, so you can show `413 Payload Too Large` for that one file and keep the queue going.
 
-## 8. Batching analytics with `useAsyncBatcher`
+## 8. Batch API requests with `useAsyncBatcher`
 
 The opposite of a queue: instead of spacing calls out, **collect** many small calls and send them as one. Analytics events, read receipts and "mark as seen" are typical.
 

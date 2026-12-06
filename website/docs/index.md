@@ -53,3 +53,5 @@ Typed Fetch client for TanStack Query. Start here, then jump to the guide that m
 - [Blog](/blog) — latest: [2.2.1 SSE reconnects · relative baseUrl · SSR safety](/blog/tanstack-fetch-2-2-1)
 - [Agent skill](/guide/skill)
 - [MCP server](/guide/mcp) — AI coding agents
+- [AI client selection](/guide/ai-selection)
+- [AI coding agent setup](/guide/ai-agents)
