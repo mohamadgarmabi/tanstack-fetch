@@ -526,6 +526,7 @@ const config = defineConfig({
           { text: 'Examples', link: '/examples/' },
           { text: 'Packages', link: '/packages' },
           { text: 'Agent skill', link: '/guide/skill' },
+          { text: 'MCP server', link: '/guide/mcp' },
           { text: 'Author', link: '/author' },
           { text: 'Changelog', link: `${GITHUB_URL}/blob/main/CHANGELOG.md` },
           // Public .txt is not a VitePress route — base is not applied; use absolute URL.
@@ -561,6 +562,7 @@ const config = defineConfig({
             { text: 'What is tanstack-fetch?', link: '/guide/introduction' },
             { text: 'Getting started', link: '/guide/getting-started' },
             { text: 'Agent skill', link: '/guide/skill' },
+            { text: 'MCP server', link: '/guide/mcp' },
             { text: 'Why this API?', link: '/guide/why' },
             { text: 'Comparison', link: '/guide/comparison' },
             { text: 'Migrate (axios / ky / ofetch / fetch)', link: '/guide/migrate' },

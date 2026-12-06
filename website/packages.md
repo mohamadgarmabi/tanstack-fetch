@@ -31,3 +31,7 @@ Weekly / monthly totals load from the **npm downloads API** when you open this p
 <InstallTabs packages="tanstack-fetch" />
 
 <InstallTabs packages="vite-plugin-react-splash" />
+
+## For AI agents
+
+<InstallTabs kind="mcp" />

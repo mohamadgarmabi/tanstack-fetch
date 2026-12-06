@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const packages = [
   'tanstack-fetch',
+  'tanstack-fetch-mcp',
   'vite-plugin-react-splash',
   'url-validation-query',
   'sse-shared-worker-react-hook',

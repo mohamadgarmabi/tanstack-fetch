@@ -111,6 +111,9 @@ const INSTALL_COMMANDS = [
 
 const INSTALL_COMMAND = INSTALL_COMMANDS[0].command
 
+const MCP_NPM_URL = 'https://www.npmjs.com/package/tanstack-fetch-mcp'
+const MCP_DOCS_URL = '/guide/mcp'
+
 const showcase: ShowcaseItem[] = [
   {
     id: 'query',
@@ -1179,6 +1182,13 @@ const packages: PackageItem[] = [
     tags: ['CLI'],
     href: '/guide/openapi',
   },
+  {
+    title: 'MCP server',
+    spec: 'tanstack-fetch-mcp',
+    text: 'Docs search, entry points, examples, and usage checks for Cursor, Claude Code, and Codex.',
+    tags: ['MCP', 'stdio'],
+    href: '/guide/mcp',
+  },
 ]
 
 const compareRows: CompareRow[] = [
@@ -1465,6 +1475,8 @@ export {
   INSTALL_COMMAND,
   INSTALL_COMMANDS,
   LINKEDIN_URL,
+  MCP_DOCS_URL,
+  MCP_NPM_URL,
   NPM_URL,
   PACKAGE_VERSION,
   RELEASE_POST_URL,

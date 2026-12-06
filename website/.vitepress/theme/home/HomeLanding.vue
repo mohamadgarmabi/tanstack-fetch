@@ -7,6 +7,7 @@ import HomeClose from './HomeClose.vue'
 import HomeCompare from './HomeCompare.vue'
 import HomeFeatures from './HomeFeatures.vue'
 import HomeHero from './HomeHero.vue'
+import HomeAgents from './HomeAgents.vue'
 import HomePackages from './HomePackages.vue'
 import HomePlay from './HomePlay.vue'
 import HomeQuick from './HomeQuick.vue'
@@ -31,7 +32,8 @@ onMounted(() => {
   root.value?.addEventListener('pointermove', onPointerMove, { passive: true })
   // Pause CSS animations in sections that are scrolled out of view.
   observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) entry.target.classList.toggle('is-offscreen', !entry.isIntersecting)
+    for (const entry of entries)
+      entry.target.classList.toggle('is-offscreen', !entry.isIntersecting)
   })
   root.value?.querySelectorAll('.home-wrap > *').forEach((section) => observer?.observe(section))
 })
@@ -53,6 +55,7 @@ onBeforeUnmount(() => {
       <HomeQuick />
       <HomeFeatures />
       <HomePackages />
+      <HomeAgents />
       <HomePlay />
       <HomeBlitz />
       <HomeCompare />

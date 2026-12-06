@@ -51,6 +51,17 @@ npx skills add mohamadgarmabi/tanstack-fetch --skill tanstack-fetch
 Skill page: https://mohamadgarmabi.github.io/tanstack-fetch/guide/skill  
 Raw skill: https://mohamadgarmabi.github.io/tanstack-fetch/skills/tanstack-fetch/SKILL.md
 
+## MCP server (AI coding agents)
+
+```bash
+npx -y tanstack-fetch-mcp
+```
+
+MCP server npm: https://www.npmjs.com/package/tanstack-fetch-mcp  
+MCP docs: https://mohamadgarmabi.github.io/tanstack-fetch/guide/mcp  
+
+Tools: get_project_overview, search_docs, get_entry_point, get_usage_example, get_framework_guide, get_migration_guide, get_changelog, validate_usage.
+
 ## Mental model
 
 1. Return data on success

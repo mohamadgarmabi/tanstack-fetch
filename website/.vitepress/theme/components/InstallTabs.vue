@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-type InstallKind = 'package' | 'skills'
+type InstallKind = 'package' | 'skills' | 'mcp'
 
 const props = withDefaults(
   defineProps<{
     /** Space-separated package names for `package` kind. */
     packages?: string
-    /** `package` = npm/pnpm/yarn/bun add · `skills` = npx/dlx/bunx skills add */
+    /** `package` = npm/pnpm/yarn/bun add · `skills` = npx/dlx/bunx skills add · `mcp` = npx/dlx/bunx tanstack-fetch-mcp */
     kind?: InstallKind
     /** Args after `skills add` when kind is `skills`. */
     skill?: string
@@ -36,6 +36,15 @@ const options = computed((): ManagerOption[] => {
       { id: 'pnpm', label: 'pnpm', command: `pnpm dlx skills add ${args}` },
       { id: 'yarn', label: 'yarn', command: `yarn dlx skills add ${args}` },
       { id: 'bun', label: 'bun', command: `bunx skills add ${args}` },
+    ]
+  }
+
+  if (props.kind === 'mcp') {
+    return [
+      { id: 'npm', label: 'npm', command: 'npx -y tanstack-fetch-mcp' },
+      { id: 'pnpm', label: 'pnpm', command: 'pnpm dlx tanstack-fetch-mcp' },
+      { id: 'yarn', label: 'yarn', command: 'yarn dlx tanstack-fetch-mcp' },
+      { id: 'bun', label: 'bun', command: 'bunx tanstack-fetch-mcp' },
     ]
   }
 
