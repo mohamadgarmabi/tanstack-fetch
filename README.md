@@ -63,7 +63,7 @@ useQuery({
 | `tanstack-fetch/devtools` | Request dock                                             | **9.08KB** |
 | `tanstack-fetch/mock`     | `createMocks()` for HTTP / SSE / NDJSON / WS mocks       | **1.82KB** |
 
-Minified ESM, `gzip` measured locally after `npm run build` (`npm run size`).
+Minified ESM, `gzip` measured locally after `pnpm build` (`pnpm --filter tanstack-fetch run size`).
 
 The core takes auth, status handlers and plugins as interceptors from `tanstack-fetch/plugins`. Option shortcuts (`getToken`, `onUnauthorized`, `plugins: [...]`), `upload()` and progress events live on `tanstack-fetch/sse` / `/live` and the framework providers:
 
@@ -102,11 +102,21 @@ Full write-up: [Comparison](https://mohamadgarmabi.github.io/tanstack-fetch/guid
 ## Try it
 
 - [Playground](https://mohamadgarmabi.github.io/tanstack-fetch/examples/playground)
-- [StackBlitz examples](./examples)
+- [StackBlitz examples](./apps/website/examples)
 - [Migrate from axios / ky / ofetch / fetch](https://mohamadgarmabi.github.io/tanstack-fetch/guide/migrate)
 - [Doctor CLI](https://mohamadgarmabi.github.io/tanstack-fetch/guide/migrate#doctor) — `npx tanstack-fetch doctor`
 - [What's new — 2.2.1](https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-2-1)
 - [Changelog](./CHANGELOG.md)
+
+## Repository
+
+This is a pnpm + Nx monorepo:
+
+- `packages/tanstack-fetch`: the library published to npm
+- `packages/mcp`: the [MCP server](packages/mcp/README.md)
+- `apps/website`: the docs site (TanStack Start), run with `pnpm run dev:web`
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup and checks.
 
 ## Support
 
