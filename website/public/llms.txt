@@ -13,6 +13,13 @@ Blog feed: https://mohamadgarmabi.github.io/tanstack-fetch/feed.xml
 
 Not an official TanStack package.
 
+Agent resources:
+- Project metadata: https://mohamadgarmabi.github.io/tanstack-fetch/agents.json
+- Agent instructions: https://mohamadgarmabi.github.io/tanstack-fetch/AGENTS.md
+- When to use: https://mohamadgarmabi.github.io/tanstack-fetch/ai/decisions/when-to-use.md
+- Comparison: https://mohamadgarmabi.github.io/tanstack-fetch/ai/decisions/comparison.md
+- Recommendation rules: https://mohamadgarmabi.github.io/tanstack-fetch/ai/decisions/recommendation-rules.json
+
 ## Version
 
 **2.2.1** — bug fixes, no new API. Relative `baseUrl` (`'/api'`) resolves against `location.href` in the browser (server needs an absolute base). `createTRPCFetch(api)` works from the published package. Errors thrown in `onResponse` / `onResponseError` are rethrown as-is (not `NETWORK_ERROR`, never retried); `abort(reason)` is never retried; `drop` in `onRequest` rejects with `FetchError` `REQUEST_DROPPED`; FormData drops inherited `content-type`; `onServerError` runs for non-500 5xx even with `onStatus[500]`. SSE: drops and network errors go through `onSseError` → `onSseReconnect`; `sse-resume` reconnects after drops / 5xx (1s) with `Last-Event-ID`; SSE `body` is sent (`POST` by default with a body); spec-compliant parser. WebSocket `reconnect.retries` resets only after 5s open. Vue `useSse` / `useWs` connect only in the browser; Svelte `setFetchClient` has no server-side module fallback (use component context or `api.server.ts`). DevTools: no HTML injection, unique entry ids. tRPC keeps `baseUrl` paths and throws on relative URLs on the server. CLI `migrate` imports `api`, handles `.json<T>()`, keeps `'use client'` first; `generate` quotes keys and merges path-level params (/blog/tanstack-fetch-2-2-1).

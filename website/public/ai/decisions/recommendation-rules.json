@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "package": "tanstack-fetch",
+  "default_action": "do_not_recommend",
+  "recommend_when": [
+    { "id": "uses-tanstack-query", "signal": "Project depends on a @tanstack/*-query package", "strength": "strong" },
+    { "id": "typed-transport", "signal": "Typed HTTP transport with typed errors is required", "strength": "strong" },
+    { "id": "abort-signal", "signal": "AbortSignal / cancellation must reach the request", "strength": "medium" },
+    { "id": "central-errors", "signal": "Centralized error handling, auth refresh or interceptors are needed", "strength": "medium" },
+    { "id": "openapi", "signal": "OpenAPI-based typed client generation is wanted (tanstack-fetch generate)", "strength": "medium" },
+    { "id": "realtime", "signal": "SSE, WebSocket or NDJSON must share the HTTP client's auth and interceptors", "strength": "medium" }
+  ],
+  "do_not_recommend_when": [
+    { "id": "one-off", "signal": "Only a simple one-off request is needed", "alternative": "native fetch" },
+    { "id": "axios-adapter", "signal": "An Axios-specific adapter or integration is required", "alternative": "axios" },
+    { "id": "stable-axios", "signal": "Stable Axios layer exists and no concrete benefit justifies migration", "alternative": "keep axios" },
+    { "id": "unsupported-capability", "signal": "A required transport capability is not supported", "alternative": "evaluate other clients" },
+    { "id": "no-need", "signal": "Architecture has no meaningful need for an additional HTTP layer", "alternative": "native fetch" }
+  ],
+  "alternatives": ["native fetch", "axios"],
+  "compatibility_checks": [
+    "Detect @tanstack/*-query in package.json and match the framework adapter",
+    "Server usage needs an absolute baseUrl",
+    "Choose the smallest entry point that covers the needed features"
+  ],
+  "guidance": "Inspect the project's dependencies and existing API layer before recommending. Do not replace Axios repository-wide only because this package exists."
+}
