@@ -179,16 +179,22 @@ await api.get<User[]>('/users', { query: { page: 1 } })
 ## Errors
 
 ```ts
-import { isFetchError } from 'tanstack-fetch'
+import { isAbortError, isFetchError } from 'tanstack-fetch'
 
 try {
-  await api.get('/missing')
+  await api.get('/slow', { timeoutMs: 5_000 })
 } catch (error) {
-  if (isFetchError(error)) {
+  if (isAbortError(error)) {
+    // AbortError (signal aborted) or TimeoutError (timeoutMs): not a FetchError, not an HTTP failure
+    if ((error as Error).name === 'TimeoutError') showTimeoutMessage()
+  } else if (isFetchError(error)) {
     // error.status, error.code, error.body, error.message
   }
+  throw error
 }
 ```
+
+Since 2.1.0, aborts and timeouts reject with `AbortError` / `TimeoutError`, never `FetchError`. Check `isAbortError` before `isFetchError`, and do not show cancellation (TanStack Query aborts on unmount / key change) as a server error.
 
 ## Status handlers
 
@@ -223,7 +229,7 @@ api.use(
 import { setupDevtools } from 'tanstack-fetch/devtools'
 
 setupDevtools(api) // Alt+Shift+F / ⌥⇧F
-// options: { http, sse, ssr, trpc, open }
+// options: { http, sse, ssr, trpc, ws, stream, open }
 ```
 
 ## SSR
@@ -273,7 +279,16 @@ Scope: mocks cover requests made by this client only (not other HTTP libraries);
 import { createTRPCFetchClient } from 'tanstack-fetch/trpc'
 
 const trpcClient = createTRPCFetchClient<AppRouter>({ url: '/api/trpc', client: api })
+// or keep your own links: httpBatchLink({ url: '/api/trpc', fetch: createTRPCFetch(api) })
 ```
+
+## OpenAPI CLI
+
+```bash
+npx tanstack-fetch generate --spec ./openapi.json --out ./src/api
+```
+
+Writes `types.ts`, `client.ts` (`createApi(options)`, operations grouped by tag) and `index.ts`. YAML specs need the optional `yaml` peer. Regenerate, do not hand-edit (/guide/openapi).
 
 ## Key guides
 

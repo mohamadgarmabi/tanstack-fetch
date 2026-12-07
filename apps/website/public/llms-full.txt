@@ -93,6 +93,120 @@ useMutation({
 
 Use `isFetchError(error)` to narrow HTTP failures and inspect fields such as `status`, `code`, `body`, and `message`. Abort and timeout failures use platform `AbortError` / `TimeoutError` behavior; use `isAbortError(error)` to identify them. Do not treat cancellation as an ordinary server failure.
 
+```ts
+import { isAbortError, isFetchError } from 'tanstack-fetch'
+
+try {
+  await api.get('/slow', { timeoutMs: 5_000 })
+} catch (error) {
+  if (isAbortError(error)) {
+    // AbortError (signal) or TimeoutError (timeoutMs) — never a FetchError
+  } else if (isFetchError(error)) {
+    // error.status (0 for network errors), error.code, error.body, error.message
+  }
+  throw error
+}
+```
+
+In a TanStack Query `retry` callback, do not retry `isAbortError(error)` or 4xx `FetchError`s.
+
+`FetchError.code` values include `HTTP_ERROR` (non-2xx), `NETWORK_ERROR`, `PARSE_ERROR` (2xx with an unparseable body) and `REQUEST_DROPPED` (an `onRequest` interceptor dropped the request).
+
+## Request options
+
+- `params`: values for `:id` / `{id}` path segments; keys are typed from the path literal. `:name` is a param only at the start of a segment (`/models/gemini:generateContent` is a literal path).
+- `query`: query string; arrays repeat the key (`{ ids: [1, 2] }` → `?ids=1&ids=2`).
+- `body`: JSON-encoded objects; `FormData`, `Blob`, typed arrays and `ReadableStream` are sent as-is.
+- `parseAs`: `'json' | 'text' | 'blob' | 'arrayBuffer' | 'stream'`.
+- `timeoutMs`, `signal`, `headers`, `credentials`.
+- Relative `baseUrl` (`'/api'`) resolves against `location.href` in the browser; on the server use an absolute URL.
+
+## Feature reference
+
+### Realtime (`tanstack-fetch/live`)
+
+```ts
+import { createFetch } from 'tanstack-fetch/live'
+
+const api = createFetch({ baseUrl: 'https://api.example.com', getToken: () => auth.token })
+
+// WebSocket: browsers cannot send headers, so authIn is required when a token exists
+const room = api.ws<ChatMessage, { id: string }, Outgoing>('/rooms/:id', {
+  params: { id },
+  authIn: 'query', // or 'protocol'
+  onMessage: (message) => render(message),
+})
+room.send({ text: 'hi' })
+
+// NDJSON stream (works with TanStack Query streamedQuery)
+for await (const chunk of api.stream<Token>('/chat', { body: { prompt }, signal })) {
+  answer += chunk.text
+}
+```
+
+`api.transport()` offers the same API over WebTransport. Framework hooks: `useSse` and `useWs` in `/react`, `/vue`, `/solid`, `/svelte`, `/angular` return `{ data, status, error, send, close }`.
+
+### Mocks (`tanstack-fetch/mock`)
+
+```ts
+import { createMocks } from 'tanstack-fetch/mock'
+
+const api = createFetch({
+  baseUrl,
+  mocks: createMocks({
+    enabled: import.meta.env.VITE_USE_API_MOCK === 'true',
+    delayMs: 300,
+    routes: [
+      { method: 'GET', path: '/users/:id', handler: ({ params }) => ({ id: params.id }) },
+      { method: 'POST', path: '/login', handler: () => new Response('{}', { status: 401 }) },
+      { path: '/ticks', sse: true, handler: async function* () { yield { price: 1 } } },
+      { ws: true, path: '/rooms/:id', handler: (conn) => conn.onMessage((m) => conn.send(m)) },
+    ],
+  }),
+})
+```
+
+Works on every entry, including the slim core. Interceptors still run; unmatched requests hit the real API. Mocks cover only this client; use MSW for app-wide interception. Load the module with a dynamic import behind an env flag to keep fixtures out of production.
+
+### tRPC (`tanstack-fetch/trpc`)
+
+```ts
+import { createTRPCFetch, createTRPCFetchClient } from 'tanstack-fetch/trpc'
+
+const trpc = createTRPCFetchClient<AppRouter>({ url: '/api/trpc', client: api })
+// or keep existing links: httpBatchLink({ url: '/api/trpc', fetch: createTRPCFetch(api) })
+```
+
+tRPC calls go through the same interceptors (auth, refresh token, status handlers).
+
+### DevTools (`tanstack-fetch/devtools`)
+
+```ts
+import { setupDevtools } from 'tanstack-fetch/devtools'
+
+if (import.meta.env.DEV) setupDevtools(api) // toggle with Alt+Shift+F
+// options: { http, sse, ssr, trpc, ws, stream, open }
+```
+
+### Upload and download progress (`tanstack-fetch/sse` or `/live`)
+
+```ts
+await api.upload('/files', { body: { file }, onUploadProgress: ({ progress }) => setProgress(progress) })
+await api.get('/report.pdf', { parseAs: 'blob', onDownloadProgress: ({ progress }) => setProgress(progress) })
+```
+
+## CLI
+
+The CLI ships with the package; no extra install is needed.
+
+```bash
+npx tanstack-fetch generate --spec ./openapi.json --out ./src/api   # typed client from OpenAPI 3 (JSON, or YAML with the optional yaml peer)
+npx tanstack-fetch doctor [--dir ./src]                              # health check: deps, createFetch usage, missing signal
+npx tanstack-fetch migrate --from axios|ky|ofetch|fetch|all [--framework <name>] [--write]
+```
+
+`generate` writes `types.ts`, `client.ts` (`createApi(options)`, operations grouped by tag) and `index.ts`. Regenerate when the spec changes instead of editing the output. `migrate` without `--write` only reports.
+
 ## Axios comparison
 
 | Concern | tanstack-fetch | Axios |
@@ -161,6 +275,11 @@ MCP tools expose package overview, docs search, entry-point selection, examples,
 - Migration: https://mohamadgarmabi.github.io/tanstack-fetch/guide/migrate
 - AI selection: https://mohamadgarmabi.github.io/tanstack-fetch/guide/ai-selection
 - AI agents: https://mohamadgarmabi.github.io/tanstack-fetch/guide/ai-agents
+- Errors: https://mohamadgarmabi.github.io/tanstack-fetch/guide/errors
+- Mocking: https://mohamadgarmabi.github.io/tanstack-fetch/guide/mocking
+- WebSocket / NDJSON: https://mohamadgarmabi.github.io/tanstack-fetch/guide/websocket
+- tRPC: https://mohamadgarmabi.github.io/tanstack-fetch/guide/trpc
+- OpenAPI CLI: https://mohamadgarmabi.github.io/tanstack-fetch/guide/openapi
 - API reference: https://mohamadgarmabi.github.io/tanstack-fetch/api/create-fetch
 - Changelog: https://github.com/mohamadgarmabi/tanstack-fetch/blob/main/CHANGELOG.md
 

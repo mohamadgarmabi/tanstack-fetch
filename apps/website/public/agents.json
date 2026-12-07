@@ -70,6 +70,7 @@
     }
   },
   "cli": {
+    "generate": "npx tanstack-fetch generate --spec ./openapi.json --out ./src/api",
     "doctor": "npx tanstack-fetch doctor",
     "migrate": "npx tanstack-fetch migrate --from axios|ky|ofetch|fetch|all"
   },

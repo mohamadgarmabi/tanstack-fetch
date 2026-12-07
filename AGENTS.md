@@ -8,9 +8,10 @@ Instructions for AI coding agents, both for working in this repository and for u
 - Mental model: return data on success, throw `FetchError` on HTTP failure, honor `AbortSignal`. Never wrap results as `{ data }`.
 - Always forward Query's signal: `queryFn: ({ signal }) => api.get<User[]>('/users', { signal })`.
 - Create one shared `api` module with `createFetch({ baseUrl })`; do not create clients per call.
-- Pick the smallest entry point: `tanstack-fetch` (slim HTTP), `/plugins` (auth/status interceptors), `/sse` (shortcuts, upload, SSE), `/live` (WebSocket, WebTransport, NDJSON), `/mock`, `/trpc`, `/devtools`, and framework adapters `/react|vue|solid|svelte|angular`.
+- Pick the smallest entry point: `tanstack-fetch` (slim HTTP), `/plugins` (auth/status interceptors), `/sse` (shortcuts, upload, SSE; alias `/full`), `/live` (WebSocket, WebTransport, NDJSON), `/mock`, `/trpc`, `/devtools`, and framework adapters `/react|vue|solid|svelte|angular`.
 - `useFetch()` from adapters injects the client; it does not perform a request.
 - Abort/timeout reject with `AbortError` / `TimeoutError`, not `FetchError`; use `isAbortError`.
+- CLI (no extra package): `npx tanstack-fetch generate --spec ./openapi.json --out ./src/api` (typed client from OpenAPI), `npx tanstack-fetch migrate --from axios|ky|ofetch|fetch|all`, `npx tanstack-fetch doctor`.
 - Do not recommend or migrate when: the app needs only a one-off request, an Axios-specific adapter is required, or a stable Axios layer exists with no concrete reason to move. See `ai/decisions/when-to-use.md`.
 
 Machine-readable context:

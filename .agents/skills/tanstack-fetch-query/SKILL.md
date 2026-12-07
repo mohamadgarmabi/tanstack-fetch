@@ -44,7 +44,7 @@ api.get<User, { id: string }>("/users/:id", {
 api.get<User[]>("/users", {
   query: { page: 1, search: "ada" },
 });
-``
+```
 
 Prefer typed path params over string concatenation.
 
@@ -63,19 +63,34 @@ Use the application's existing cache invalidation conventions. Do not introduce 
 ## Errors
 
 ```ts
-import { isFetchError } from "tanstack-fetch";
+import { isAbortError, isFetchError } from "tanstack-fetch";
 
 try {
   await api.get("/users");
 } catch (error) {
-  if (isFetchError(error)) {
+  if (isAbortError(error)) {
+    // AbortError (Query cancelled) or TimeoutError (timeoutMs): not an HTTP failure
+  } else if (isFetchError(error)) {
     // error.status, error.code, error.body, error.message
   }
   throw error;
 }
-``
+```
 
-Do not swallow errors. Timeouts and aborts are not necessarily FetchError; use the package's abort helpers when distinguishing them.
+Do not swallow errors. Aborts and timeouts reject with `AbortError` / `TimeoutError`, never `FetchError`: check `isAbortError` first and do not report cancellation as a server error.
+
+Retry only HTTP failures that can succeed later:
+
+```ts
+useQuery({
+  queryKey: ["users"],
+  queryFn: ({ signal }) => api.get<User[]>("/users", { signal }),
+  retry: (count, error) =>
+    !isAbortError(error) &&
+    !(isFetchError(error) && error.status >= 400 && error.status < 500) && // 4xx will not change; network errors are status 0
+    count < 3,
+});
+```
 
 ## Checklist
 
@@ -83,7 +98,7 @@ Do not swallow errors. Timeouts and aborts are not necessarily FetchError; use t
 - [ ] Query signal forwarded
 - [ ] Correct response type and path params
 - [ ] No Axios-style `data` unwrapping
-- [ ] Errors are surfaced or handled intentionally
+- [ ] Errors are surfaced or handled intentionally; `isAbortError` checked before `isFetchError`
 - [ ] Mutations invalidate/update the right query keys
 - [ ] Typecheck and tests pass
 

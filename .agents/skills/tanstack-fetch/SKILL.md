@@ -128,16 +128,22 @@ useMutation({
 ## Errors
 
 ```ts
-import { isFetchError } from 'tanstack-fetch'
+import { isAbortError, isFetchError } from 'tanstack-fetch'
 
 try {
-  await api.get('/missing')
+  await api.get('/slow', { timeoutMs: 5_000 })
 } catch (error) {
-  if (isFetchError(error)) {
+  if (isAbortError(error)) {
+    // AbortError (signal aborted) or TimeoutError (timeoutMs): not a FetchError, not an HTTP failure
+    if ((error as Error).name === 'TimeoutError') showTimeoutMessage()
+  } else if (isFetchError(error)) {
     // error.status, error.code, error.body, error.message
   }
+  throw error
 }
 ```
+
+Since 2.1.0, aborts and timeouts reject with `AbortError` / `TimeoutError`, never `FetchError`. Check `isAbortError` before `isFetchError`, and do not show cancellation (TanStack Query aborts on unmount / key change) as a server error.
 
 ## React
 
@@ -371,11 +377,21 @@ setupDevtools(api) // toggle: Alt+Shift+F (macOS ⌥⇧F)
 ```ts
 import { createFetch } from 'tanstack-fetch'
 import { createAuthInterceptor } from 'tanstack-fetch/plugins'
-import { createTRPCFetchClient } from 'tanstack-fetch/trpc'
+import { createTRPCFetch, createTRPCFetchClient } from 'tanstack-fetch/trpc'
 
 const api = createFetch({ interceptors: [createAuthInterceptor({ getToken: () => token })] })
 const trpcClient = createTRPCFetchClient<AppRouter>({ url: '/api/trpc', client: api })
+
+// or keep your own links: httpBatchLink({ url: '/api/trpc', fetch: createTRPCFetch(api) })
 ```
+
+## OpenAPI client generator
+
+```bash
+npx tanstack-fetch generate --spec ./openapi.json --out ./src/api
+```
+
+Writes `types.ts` (one type per `components.schemas` entry), `client.ts` (`createApi(options)`, operations grouped by tag) and `index.ts`. YAML specs need the optional `yaml` peer. Regenerate when the spec changes; do not hand-edit the output. Guide: https://mohamadgarmabi.github.io/tanstack-fetch/guide/openapi
 
 ## Do / don’t
 
@@ -384,6 +400,7 @@ const trpcClient = createTRPCFetchClient<AppRouter>({ url: '/api/trpc', client: 
 | One shared `api`                       | New `createFetch()` per call site          |
 | Pass `{ signal }` from Query           | Ignore abort                               |
 | `isFetchError` for branches            | Catch and swallow blindly                  |
+| `isAbortError` for abort / timeout     | Treat `AbortError` as a `FetchError`       |
 | `tanstack-fetch/sse` for auth streams  | Browser `EventSource` when you need Bearer |
 | `api.ws` + explicit `authIn` (browser) | Raw `new WebSocket()` + token glue         |
 | `api.stream` + `streamedQuery`         | Hand-parse NDJSON with `fetch` readers     |
@@ -402,6 +419,9 @@ const trpcClient = createTRPCFetchClient<AppRouter>({ url: '/api/trpc', client: 
 - Solid: https://mohamadgarmabi.github.io/tanstack-fetch/guide/solid
 - Angular: https://mohamadgarmabi.github.io/tanstack-fetch/guide/angular
 - Svelte: https://mohamadgarmabi.github.io/tanstack-fetch/guide/svelte
+- Errors guide: https://mohamadgarmabi.github.io/tanstack-fetch/guide/errors
+- Release 2.2.1: https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-2-1
+- Release 2.2.0: https://mohamadgarmabi.github.io/tanstack-fetch/blog/mock-api-http-sse-websocket-tanstack-fetch
 - Release 2.1.0: https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-1-0
 - Release 2.0.0: https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-0-0
 - Release 1.8.0: https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-1-8-0
