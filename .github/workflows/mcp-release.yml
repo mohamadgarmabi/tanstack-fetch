@@ -21,6 +21,9 @@ jobs:
         working-directory: packages/mcp
     steps:
       - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -31,9 +34,6 @@ jobs:
           npm --version
           node -e "const [major, minor] = process.versions.node.split('.').map(Number); if (major < 22 || (major === 22 && minor < 14)) process.exit(1)"
           npm --version
-      - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: package.json
       - run: pnpm install --frozen-lockfile
         working-directory: .
       - run: pnpm run typecheck
@@ -55,14 +55,14 @@ jobs:
         working-directory: packages/mcp
     steps:
       - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
       - uses: actions/setup-node@v5
         with:
           node-version: 24
       - name: Ensure npm supports trusted publishing
         run: npm install --global npm@latest
-      - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: package.json
       - run: pnpm install --frozen-lockfile
         working-directory: .
       - run: pnpm run build
