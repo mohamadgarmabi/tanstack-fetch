@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-HTML="$ROOT/docs/assets/hero-frames.html"
-OUT_DIR="$ROOT/docs/assets/gif-frames"
-GIF="$ROOT/docs/assets/tanstack-fetch-hero.gif"
-PNG="$ROOT/docs/assets/tanstack-fetch-hero.png"
+HTML="$ROOT/apps/website/docs/assets/hero-frames.html"
+OUT_DIR="$ROOT/apps/website/docs/assets/gif-frames"
+GIF="$ROOT/apps/website/docs/assets/tanstack-fetch-hero.gif"
+PNG="$ROOT/apps/website/docs/assets/tanstack-fetch-hero.png"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 rm -rf "$OUT_DIR"

@@ -1,14 +1,11 @@
 name: Deploy Docs
 
-# Deploys the VitePress site straight from Actions — no gh-pages branch.
+# Deploys the TanStack Start site (apps/website, static prerender) straight from Actions — no gh-pages branch.
 # Requires Settings → Pages → Build and deployment → Source: "GitHub Actions".
 
 on:
   push:
     branches: [main]
-  # Daily rebuild refreshes the npm download snapshot and README badge JSON.
-  schedule:
-    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,23 +27,22 @@ jobs:
         with:
           fetch-depth: 0 # full history so each page gets its own git last-modified date
 
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-          cache: npm
-          cache-dependency-path: website/package-lock.json
+          cache: pnpm
 
       - uses: actions/configure-pages@v5
 
-      - name: Install and build VitePress
-        working-directory: website
-        run: |
-          npm ci
-          npm run build
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build website
+        run: pnpm exec nx build tanstack-fetch-website
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: website/.vitepress/dist
+          path: apps/website/dist/client
 
   deploy:
     needs: build

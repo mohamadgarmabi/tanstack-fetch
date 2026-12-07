@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: tools/tanstack-fetch-mcp
+        working-directory: packages/mcp
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -31,9 +31,13 @@ jobs:
           npm --version
           node -e "const [major, minor] = process.versions.node.split('.').map(Number); if (major < 22 || (major === 22 && minor < 14)) process.exit(1)"
           npm --version
-      - run: npm install
-      - run: npm run typecheck
-      - run: npm test
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: pnpm run typecheck
+      - run: pnpm test
       - run: test -f dist/index.js
       - run: npm pack --dry-run
       - name: Install MCP Registry publisher
@@ -48,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: tools/tanstack-fetch-mcp
+        working-directory: packages/mcp
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -56,8 +60,12 @@ jobs:
           node-version: 24
       - name: Ensure npm supports trusted publishing
         run: npm install --global npm@latest
-      - run: npm install
-      - run: npm run build
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: pnpm run build
       - run: test -f dist/index.js
       - name: Check whether this version is already on npm
         id: npm-version

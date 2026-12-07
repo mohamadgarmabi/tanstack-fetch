@@ -1,11 +1,11 @@
-// Exports the 5 "Everything around the request" diagrams (HomeBlocks.vue) as standalone animated SVGs in docs/assets/blocks/.
+// Exports the 5 "Everything around the request" diagrams (HomeBlocks.vue) as standalone animated SVGs in apps/website/docs/assets/blocks/.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
 const root = new URL('..', import.meta.url).pathname
 const homeDir = join(root, 'website/.vitepress/theme/home')
-const outDir = join(root, 'docs/assets/blocks')
+const outDir = join(root, 'apps/website/docs/assets/blocks')
 const require = createRequire(join(root, 'website/package.json'))
 const { parse, compileScript } = require('@vue/compiler-sfc')
 

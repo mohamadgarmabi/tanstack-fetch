@@ -3,12 +3,12 @@ name: MCP server
 on:
   pull_request:
     paths:
-      - "tools/tanstack-fetch-mcp/**"
+      - "packages/mcp/**"
       - ".github/workflows/mcp.yml"
   push:
     branches: [main]
     paths:
-      - "tools/tanstack-fetch-mcp/**"
+      - "packages/mcp/**"
       - ".github/workflows/mcp.yml"
 
 permissions:
@@ -23,12 +23,16 @@ jobs:
         node-version: [20, 22, 24]
     defaults:
       run:
-        working-directory: tools/tanstack-fetch-mcp
+        working-directory: packages/mcp
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node-version }}
-      - run: npm install
-      - run: npm run typecheck
-      - run: npm test
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: pnpm run typecheck
+      - run: pnpm test

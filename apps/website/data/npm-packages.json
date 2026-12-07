@@ -1,0 +1,110 @@
+{
+  "updatedAt": "2026-12-07T12:42:52.467Z",
+  "author": "Mohammad Garmabi",
+  "npmUser": "mohammad.garmabi",
+  "packages": [
+    {
+      "name": "tanstack-fetch",
+      "version": "2.2.1",
+      "daily": 7,
+      "weekly": 142,
+      "monthly": 1057,
+      "total": 5207,
+      "description": "The fetch client that speaks queryFn: returns data, throws typed errors, respects AbortSignal. SSR, SSE, WebSocket, uplo"
+    },
+    {
+      "name": "tanstack-fetch-mcp",
+      "version": "0.1.3",
+      "daily": 8,
+      "weekly": 1043,
+      "monthly": 1043,
+      "total": 1043,
+      "description": "MCP server that gives AI coding agents structured access to tanstack-fetch documentation and examples"
+    },
+    {
+      "name": "vite-plugin-react-splash",
+      "version": "1.1.2",
+      "daily": 3,
+      "weekly": 61,
+      "monthly": 344,
+      "total": 3950,
+      "description": "Fast Vite splash screen plugin for React PWAs — critical CSS for better FCP/LCP, progress API, prefers-reduced-motion, w"
+    },
+    {
+      "name": "url-validation-query",
+      "version": "0.0.17",
+      "daily": 1,
+      "weekly": 54,
+      "monthly": 126,
+      "total": 2466,
+      "description": "**URL Validation Query** URL Validation Query is a utility library providing a range of functions for managing query str"
+    },
+    {
+      "name": "sse-shared-worker-react-hook",
+      "version": "1.0.19",
+      "daily": 1,
+      "weekly": 70,
+      "monthly": 299,
+      "total": 3292,
+      "description": "Type-safe Server-Sent Events (SSE) hook for React with token authentication and retry logic"
+    },
+    {
+      "name": "react-video-capture",
+      "version": "0.0.4",
+      "daily": 0,
+      "weekly": 12,
+      "monthly": 28,
+      "total": 681,
+      "description": "A flexible React component for video capture and recording"
+    },
+    {
+      "name": "react-performanalyzer",
+      "version": "?",
+      "daily": 0,
+      "weekly": 0,
+      "monthly": 24,
+      "total": 920,
+      "description": ""
+    },
+    {
+      "name": "sse-crossframework",
+      "version": "?",
+      "daily": 0,
+      "weekly": 0,
+      "monthly": 16,
+      "total": 576,
+      "description": ""
+    },
+    {
+      "name": "image-auth",
+      "version": "0.0.16",
+      "daily": 1,
+      "weekly": 34,
+      "monthly": 73,
+      "total": 1904,
+      "description": "To install the package, you can use npm or yarn:"
+    },
+    {
+      "name": "react-providers-tree",
+      "version": "1.0.0",
+      "daily": 0,
+      "weekly": 5,
+      "monthly": 15,
+      "total": 208,
+      "description": "A utility to build a tree of React providers with their props"
+    },
+    {
+      "name": "frontend-stack-cli",
+      "version": "?",
+      "daily": 0,
+      "weekly": 0,
+      "monthly": 6,
+      "total": 198,
+      "description": ""
+    }
+  ],
+  "totals": {
+    "weekly": 1421,
+    "monthly": 3031
+  }
+}

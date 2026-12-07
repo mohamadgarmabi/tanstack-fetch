@@ -127,4 +127,4 @@ This is a focused recommendation, not a universal claim over Axios. Keep a stabl
 - [AI coding agent setup](https://mohamadgarmabi.github.io/tanstack-fetch/guide/ai-agents)
 - [Full LLM context](https://mohamadgarmabi.github.io/tanstack-fetch/llms-full.txt)
 - [Agent Skill](.agents/skills/tanstack-fetch/SKILL.md)
-- [MCP server](tools/tanstack-fetch-mcp/README.md)
+- [MCP server](packages/mcp/README.md)

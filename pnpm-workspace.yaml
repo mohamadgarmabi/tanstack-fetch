@@ -1,5 +1,11 @@
+packages:
+  - packages/*
+  - apps/*
+
 allowBuilds:
-  esbuild: false
+  esbuild: true
+  nx: true
+
 permissions:
   '@trpc/client':
     skills: [client-setup, links, superjson]

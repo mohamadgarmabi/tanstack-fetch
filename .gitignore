@@ -8,11 +8,17 @@ coverage
 example/generated
 
 # hero gif source frames (regenerate via scripts/make-hero-gif.sh)
-docs/assets/gif-frames/
+apps/website/docs/assets/gif-frames/
 
-# VitePress
-website/.vitepress/dist
-website/.vitepress/cache
+# Nx / build output
+.nx/
+.output/
+.tanstack/
 .pnpm-store
 # Locally cloned Claude Code skills (installed to ~/.claude/skills)
 claude-code-frontend-skills/
+
+# copied from repo root at build time
+packages/tanstack-fetch/README.md
+packages/tanstack-fetch/LICENSE
+packages/tanstack-fetch/CHANGELOG.md

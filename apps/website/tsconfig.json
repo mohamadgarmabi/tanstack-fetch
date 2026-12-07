@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "types": ["vite/client", "node"],
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@/*": ["./src/*"],
+      "tanstack-fetch": ["../../packages/tanstack-fetch/src/index.ts"],
+      "tanstack-fetch/sse": ["../../packages/tanstack-fetch/src/sse/index.ts"],
+      "tanstack-fetch/live": ["../../packages/tanstack-fetch/src/live/index.ts"],
+      "tanstack-fetch/react": ["../../packages/tanstack-fetch/src/react/index.ts"],
+      "tanstack-fetch/plugins": ["../../packages/tanstack-fetch/src/plugins-entry.ts"],
+      "tanstack-fetch/devtools": ["../../packages/tanstack-fetch/src/devtools/index.ts"],
+      "tanstack-fetch/mock": ["../../packages/tanstack-fetch/src/mock.ts"]
+    }
+  },
+  "include": ["src", "plugins", "vite.config.ts"]
+}

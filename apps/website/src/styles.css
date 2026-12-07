@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Home page CSS - must be imported before other rules for tailwind compatibility */
+@import './styles/home.css';
+@import './styles/hero.css';
+@import './styles/sections.css';
+@import './styles/blocks.css';
+@import './styles/components.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --card-foreground: #fafafa;
+  --popover: #111113;
+  --popover-foreground: #fafafa;
+  --primary: #f05a12;
+  --primary-foreground: #fff7ed;
+  --secondary: #141416;
+  --secondary-foreground: #fafafa;
+  --muted: #141416;
+  --muted-foreground: #a1a1aa;
+  --accent: rgba(255, 122, 24, 0.14);
+  --accent-foreground: #ffb347;
+  --destructive: #ef4444;
+  --border: rgba(255, 122, 24, 0.16);
+  --input: rgba(255, 122, 24, 0.2);
+  --ring: #ff7a18;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Compatibility variables so the carried-over class-based CSS (blog, home) keeps working. */
+:root {
+  --vp-c-text-1: #fafafa;
+  --vp-c-text-2: #c4c4cc;
+  --vp-c-text-3: #8b8b95;
+  --vp-c-brand-1: #ff7a18;
+  --vp-c-brand-2: #f05a12;
+  --vp-c-brand-3: #d9430d;
+  --vp-c-brand-soft: rgba(255, 122, 24, 0.16);
+  --vp-c-bg: #09090b;
+  --vp-c-bg-alt: #09090b;
+  --vp-c-bg-soft: #141416;
+  --vp-c-bg-elv: #111113;
+  --vp-c-divider: rgba(255, 122, 24, 0.12);
+  --vp-c-border: rgba(255, 122, 24, 0.18);
+  --vp-c-danger-1: #f87171;
+  --vp-c-yellow-1: #facc15;
+  --vp-c-purple-1: #a78bfa;
+  --vp-c-green-1: #4ade80;
+  --vp-font-family-base: Inter, ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --vp-nav-height: 64px;
+  --vp-layout-top-height: 0px;
+  --brand-olive: #6b7c3a;
+  --brand-fetch-red: #c62818;
+  --brand-sunset: #ffb347;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Prose for rendered markdown */
+.doc { line-height: 1.75; }
+.doc h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 1rem; }
+.doc h2 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; margin: 2.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.doc h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 0.75rem; }
+.doc h4 { font-weight: 600; margin: 1.5rem 0 0.5rem; }
+.doc p, .doc ul, .doc ol { margin: 1rem 0; }
+.doc ul { list-style: disc; padding-left: 1.4rem; }
+.doc ol { list-style: decimal; padding-left: 1.4rem; }
+.doc li + li { margin-top: 0.3rem; }
+.doc a { color: var(--primary); text-underline-offset: 3px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent); }
+.doc a:hover { text-decoration-color: var(--primary); }
+.doc blockquote { border-left: 3px solid var(--primary); padding-left: 1rem; color: var(--muted-foreground); margin: 1rem 0; }
+.doc hr { border-color: var(--border); margin: 2rem 0; }
+.doc code:not(pre code) { font-family: var(--font-mono); font-size: 0.875em; background: var(--secondary); border: 1px solid var(--border); border-radius: 6px; padding: 0.1em 0.4em; }
+.doc .doc-pre { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.65; overflow-x: auto; padding: 1rem 1.1rem; margin: 1.25rem 0; border: 1px solid var(--border); border-radius: 0.75rem; background: #0d1117 !important; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.doc th, .doc td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.8rem; text-align: left; vertical-align: top; }
+.doc th { font-weight: 600; background: var(--secondary); }
+.doc img, .doc video { max-width: 100%; border-radius: 0.75rem; margin: 1.25rem 0; }
+.doc .callout-body > :first-child { margin-top: 0; }
+.doc .callout-body > :last-child { margin-bottom: 0; }
+.doc .callout-body a { color: inherit; }
+.fw-section[hidden] { display: none; }
+
+@import './styles/blog.css';

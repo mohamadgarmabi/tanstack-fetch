@@ -1,17 +1,17 @@
-// Builds docs/assets/tanstack-fetch-hero.svg: same timeline as make-hero-gif.sh (21 steps @ 3fps), pure CSS animation.
+// Builds apps/website/docs/assets/tanstack-fetch-hero.svg: same timeline as make-hero-gif.sh (21 steps @ 3fps), pure CSS animation.
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const root = new URL('..', import.meta.url).pathname
-const out = join(root, 'docs/assets/tanstack-fetch-hero.svg')
+const out = join(root, 'apps/website/docs/assets/tanstack-fetch-hero.svg')
 const STEPS = 21
 const DURATION = STEPS / 3
 
 // SVG-as-<img> cannot load external files, so the logo is inlined (downscaled with macOS sips to keep it small).
 const tmp = join(mkdtempSync(join(tmpdir(), 'hero-')), 'logo.jpg')
-execFileSync('sips', ['-Z', '144', join(root, 'docs/assets/tanstack-fetch-logo.jpg'), '--out', tmp], { stdio: 'ignore' })
+execFileSync('sips', ['-Z', '144', join(root, 'apps/website/docs/assets/tanstack-fetch-logo.jpg'), '--out', tmp], { stdio: 'ignore' })
 const logo = `data:image/jpeg;base64,${readFileSync(tmp).toString('base64')}`
 
 const leftLines = [

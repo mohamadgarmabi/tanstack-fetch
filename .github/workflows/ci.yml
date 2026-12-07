@@ -18,34 +18,26 @@ jobs:
         node-version: [20, 22, 24]
     steps:
       - uses: actions/checkout@v5
-
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node-version }}
-          cache: npm
+          cache: pnpm
 
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-      - run: npm run size
-      - run: npx --yes publint --pack npm
-      - run: npx --yes @arethetypeswrong/cli --pack . --profile node16
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec nx run-many -t typecheck lint test build --projects=tanstack-fetch,tanstack-fetch-mcp
+      - run: pnpm --filter tanstack-fetch run size
+      - run: npx --yes publint --pack npm packages/tanstack-fetch
+      - run: npx --yes @arethetypeswrong/cli --pack packages/tanstack-fetch --profile node16
 
   docs-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-          cache: npm
-          cache-dependency-path: website/package-lock.json
-
-      - name: Install and build documentation
-        working-directory: website
-        run: |
-          npm ci
-          npm run build
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec nx build tanstack-fetch-website

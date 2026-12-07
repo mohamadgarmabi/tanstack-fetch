@@ -8,8 +8,8 @@ name: Publish Package
 #
 # Do NOT add NPM_TOKEN — empty _authToken from setup-node blocks OIDC.
 #
-# Publishes on every push to main when package.json version is new on npm.
-# Bump the version in package.json before merging to main to release.
+# Publishes on every push to main when packages/tanstack-fetch/package.json has a version
+# that is not on npm yet. Bump that version (and add a CHANGELOG.md section) to release.
 
 on:
   push:
@@ -29,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
 
       # Do NOT set registry-url here — it writes
       #   //registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}
@@ -48,17 +49,14 @@ jobs:
             exit 1
           }
 
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec nx run-many -t typecheck lint test build --projects=tanstack-fetch
 
       - name: Skip if version already published
         id: version
         run: |
-          PACKAGE_NAME="$(node -p "require('./package.json').name")"
-          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          PACKAGE_NAME="$(node -p "require('./packages/tanstack-fetch/package.json').name")"
+          PACKAGE_VERSION="$(node -p "require('./packages/tanstack-fetch/package.json').version")"
           echo "Package: ${PACKAGE_NAME}@${PACKAGE_VERSION}"
 
           if npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" version >/dev/null 2>&1; then
@@ -82,6 +80,7 @@ jobs:
 
       - name: Publish to npm via OIDC
         if: steps.version.outputs.should_publish == 'true'
+        working-directory: packages/tanstack-fetch
         run: npm publish --access public --ignore-scripts
 
       - name: Create GitHub Release from CHANGELOG
@@ -89,7 +88,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION="$(node -p "require('./package.json').version")"
+          VERSION="$(node -p "require('./packages/tanstack-fetch/package.json').version")"
           # notes = the "## $VERSION" section of CHANGELOG.md, up to the next "## "
           awk -v v="## ${VERSION}" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
           gh release create "v${VERSION}" --target "${GITHUB_SHA}" --title "v${VERSION}" --notes-file notes.md

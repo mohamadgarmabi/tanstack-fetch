@@ -7,19 +7,19 @@ Thanks for helping out! Bug reports, docs fixes and PRs are all welcome.
 ```bash
 git clone https://github.com/mohamadgarmabi/tanstack-fetch.git
 cd tanstack-fetch
-npm install
+pnpm install
 ```
 
 ## Before you open a PR
 
 ```bash
-npm run typecheck && npm run lint && npm test && npm run build
-npm run size   # the HTTP core must stay small
+pnpm exec nx run-many -t typecheck lint test build
+pnpm --filter tanstack-fetch run size   # the HTTP core must stay small
 ```
 
-- Add or update a test in `test/` for any behavior change.
+- Add or update a test in `packages/tanstack-fetch/test/` for any behavior change.
 - Add a line to `CHANGELOG.md` under the next version.
-- Docs live in `website/` (`npm run docs:dev`).
+- Docs live in `apps/website/content/` (`pnpm run dev:web`).
 - Keep PRs focused: one fix or feature per PR.
 
 ## Where to start
