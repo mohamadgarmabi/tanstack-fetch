@@ -1,7 +1,6 @@
-import { createRootRoute, HeadContent, Outlet, Scripts, useLocation } from '@tanstack/react-router'
+import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
-import { FrameworkProvider } from '@/lib/framework'
 import { QueryProvider } from '@/lib/providers/QueryProvider'
 import { KEYWORDS } from '@/lib/keywords'
 import {
@@ -23,7 +22,7 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: SITE_NAME },
       { name: 'description', content: DEFAULT_DESCRIPTION },
-      { name: 'theme-color', content: '#09090b' },
+      { name: 'theme-color', content: '#000000' },
       { name: 'msapplication-TileColor', content: '#f05a12' },
       { name: 'author', content: AUTHOR_NAME },
       { name: 'creator', content: AUTHOR_NAME },
@@ -56,7 +55,7 @@ export const Route = createRootRoute({
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Cal+Sans&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap',
       },
     ],
   }),
@@ -64,21 +63,22 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
-  const location = useLocation()
-  const isHome = location.pathname === '/'
-
   return (
     <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
         <QueryProvider>
-          <FrameworkProvider>
-            <Header />
-            <Outlet />
-            {!isHome && <Footer />}
-          </FrameworkProvider>
+          <Header />
+          <Outlet />
+          <Footer />
         </QueryProvider>
         <Scripts />
       </body>

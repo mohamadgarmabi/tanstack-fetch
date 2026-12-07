@@ -9,9 +9,9 @@ export function HomeBlitz() {
         <p className="home-eyebrow">Open in StackBlitz · v{PACKAGE_VERSION}</p>
         <h2>Run the examples in the browser.</h2>
         <p className="home-lead">
-          StackBlitz for React demos (Query, Next.js, SSE, tRPC, upload). Docs cover the same
-          <code>api.sse</code> / <code>api.ws</code> / <code>api.stream</code> /
-          <code>createTRPCFetchClient</code> patterns on Vue, Nuxt, Solid, Angular, Svelte, and
+          Open the React demos in StackBlitz: Query, Next.js, SSE, tRPC and upload. The docs show
+          the same <code>api.sse</code>, <code>api.ws</code>, <code>api.stream</code> and{' '}
+          <code>createTRPCFetchClient</code> patterns for Vue, Nuxt, Solid, Angular, Svelte and
           SvelteKit.
         </p>
       </div>

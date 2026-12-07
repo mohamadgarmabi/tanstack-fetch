@@ -247,7 +247,7 @@
 }
 
 .blog-sort option {
-  background: #111113;
+  background: var(--card);
 }
 
 @media (max-width: 520px) {

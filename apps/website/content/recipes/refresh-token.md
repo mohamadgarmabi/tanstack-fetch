@@ -1,5 +1,5 @@
 ---
-title: Refresh token
+title: 'Refresh token on 401: single-flight recipe'
 description: Prevent duplicate refresh-token calls with createRefreshTokenInterceptor — single-flight 401 refresh for TanStack Query.
 ---
 

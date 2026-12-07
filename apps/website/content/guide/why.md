@@ -1,5 +1,5 @@
 ---
-title: Why this API?
+title: 'Why not axios? Built for the queryFn contract'
 description: Why tanstack-fetch matches TanStack Query’s queryFn contract better than axios, ky, or ofetch — data in, FetchError out, AbortSignal honored.
 ---
 

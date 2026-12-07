@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
 import { useState } from 'react'
-import { linkMatches, useFramework } from '@/lib/framework'
 import { normalizePath } from '@/lib/content'
 import { cn } from '@/lib/utils'
 import { sidebar, type SidebarItem } from '@/site.config'
@@ -13,13 +12,13 @@ export const sidebarFor = (path: string): SidebarItem[] | undefined => {
   return key ? sidebar[key] : undefined
 }
 
-/** Flat, framework-filtered list of links for prev/next. */
-export const flatLinks = (groups: SidebarItem[], framework: Parameters<typeof linkMatches>[1]) => {
+/** Flat list of links for prev/next. */
+export const flatLinks = (groups: SidebarItem[]) => {
   const seen = new Set<string>()
   const out: { text: string; link: string }[] = []
   const walk = (items: SidebarItem[]) => {
     for (const item of items) {
-      if (item.link && !seen.has(normalizePath(item.link)) && linkMatches(item.link, framework)) {
+      if (item.link && !seen.has(normalizePath(item.link))) {
         seen.add(normalizePath(item.link))
         out.push({ text: item.text, link: normalizePath(item.link) })
       }
@@ -30,24 +29,16 @@ export const flatLinks = (groups: SidebarItem[], framework: Parameters<typeof li
   return out
 }
 
-function Group({
-  group,
-  current,
-  framework,
-}: {
-  group: SidebarItem
-  current: string
-  framework: Parameters<typeof linkMatches>[1]
-}) {
+function Group({ group, current }: { group: SidebarItem; current: string }) {
   const containsCurrent = group.items?.some((i) => i.link && normalizePath(i.link) === current)
   const [open, setOpen] = useState(!group.collapsed || Boolean(containsCurrent))
-  const items = (group.items ?? []).filter((i) => !i.link || linkMatches(i.link, framework))
+  const items = group.items ?? []
   if (!items.length) return null
   return (
     <div className="mb-5">
       <button
         type="button"
-        className="mb-1 flex w-full items-center justify-between px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+        className="mb-1 flex w-full items-center justify-between px-2 text-sm font-medium text-foreground"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
       >
@@ -81,11 +72,10 @@ function Group({
 }
 
 export function Sidebar({ groups, current }: { groups: SidebarItem[]; current: string }) {
-  const { framework } = useFramework()
   return (
     <nav aria-label="Sidebar" className="text-sm">
       {groups.map((group) => (
-        <Group key={group.text} group={group} current={current} framework={framework} />
+        <Group key={group.text} group={group} current={current} />
       ))}
     </nav>
   )

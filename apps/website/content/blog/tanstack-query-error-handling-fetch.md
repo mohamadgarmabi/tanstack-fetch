@@ -1,7 +1,7 @@
 ---
-title: 'TanStack Query Error Handling with fetch: Typed 4xx and 5xx Errors'
+title: 'TanStack Query Error Handling: Typed 4xx and 5xx Errors'
 titleTemplate: false
-description: 'TanStack Query error handling with fetch: why fetch never throws on 404 or 500, typed errors with Register, global toasts, error boundaries, form errors and retry rules.'
+description: 'Why fetch never throws on 404 or 500 in TanStack Query, and how to fix it: typed errors with Register, global toasts, error boundaries and retry rules.'
 date: 2026-11-16
 category: Tutorials
 tags: ['TanStack Query', 'Errors', 'TypeScript', 'React']

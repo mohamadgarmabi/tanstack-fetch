@@ -36,5 +36,7 @@ export function useGithubStars(owner = 'mohamadgarmabi', repo = 'tanstack-fetch'
     queryFn: () => fetchRepo(owner, repo),
     placeholderData: name === snapshot.repo ? snapshot : undefined,
   })
-  return { stars: data?.stars ?? null, repo: name }
+  // placeholderData is dropped on error (e.g. GitHub's 403 rate limit): keep the snapshot.
+  const fallback = name === snapshot.repo ? snapshot.stars : null
+  return { stars: data?.stars ?? fallback, repo: name }
 }

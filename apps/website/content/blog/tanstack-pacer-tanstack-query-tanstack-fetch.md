@@ -1,7 +1,7 @@
 ---
 title: 'TanStack Query Batching with Pacer: Debounce & API Calls'
 titleTemplate: false
-description: 'Does TanStack Query batch separate HTTP requests? Learn the difference between request deduplication and API batching, then debounce, throttle, queue and batch API work with Pacer and tanstack-fetch.'
+description: 'Does TanStack Query batch HTTP requests? Deduplication vs API batching, and how to debounce, throttle, queue and batch API calls with Pacer and tanstack-fetch.'
 date: 2026-10-28
 category: Tutorials
 tags: ['TanStack Pacer', 'TanStack Query', 'React', 'Performance']

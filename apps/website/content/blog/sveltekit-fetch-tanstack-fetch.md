@@ -1,7 +1,7 @@
 ---
 title: 'SvelteKit event.fetch vs tanstack-fetch: SSR, Query & SSE'
 titleTemplate: false
-description: 'Compare SvelteKit event.fetch with tanstack-fetch for TanStack Query, SSR cookie forwarding, typed errors and authenticated SSE. Includes practical Svelte examples.'
+description: 'Compare SvelteKit event.fetch with tanstack-fetch for TanStack Query: SSR cookie forwarding, typed errors and authenticated SSE, with Svelte examples.'
 date: 2026-10-12
 category: Framework guides
 tags: ['Svelte', 'SSR']

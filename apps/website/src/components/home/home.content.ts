@@ -1,13 +1,10 @@
 import type {
-  CompareRow,
   FeatureItem,
   FooterColumn,
   PackageItem,
-  PillLink,
   ReleaseItem,
   ShowcaseItem,
   StackBlitzLink,
-  WhyItem,
 } from './home.type'
 import rootPackage from '../../../../../packages/tanstack-fetch/package.json'
 
@@ -110,9 +107,6 @@ const INSTALL_COMMANDS = [
 ] as const
 
 const INSTALL_COMMAND = INSTALL_COMMANDS[0].command
-
-const MCP_NPM_URL = 'https://www.npmjs.com/package/tanstack-fetch-mcp'
-const MCP_DOCS_URL = '/guide/mcp'
 
 const showcase: ShowcaseItem[] = [
   {
@@ -1191,120 +1185,6 @@ const packages: PackageItem[] = [
   },
 ]
 
-const compareRows: CompareRow[] = [
-  {
-    feature: 'queryFn returns data, throws, and takes signal',
-    href: '/guide/tanstack-query',
-    fetch: 'yes',
-    axios: 'partial',
-    ky: 'partial',
-    ofetch: 'yes',
-  },
-  {
-    feature: 'Typed error with status and body',
-    href: '/guide/errors',
-    fetch: 'yes',
-    axios: 'yes',
-    ky: 'yes',
-    ofetch: 'yes',
-  },
-  {
-    feature: 'Handlers for 401 through 429',
-    href: '/guide/configuration',
-    fetch: 'yes',
-    axios: 'no',
-    ky: 'no',
-    ofetch: 'no',
-  },
-  {
-    feature: 'Refresh before expiry + after first 401',
-    href: '/recipes/refresh-token',
-    fetch: 'yes',
-    axios: 'partial',
-    ky: 'no',
-    ofetch: 'no',
-  },
-  {
-    feature: 'Next.js cookie forwarding',
-    href: '/guide/ssr',
-    fetch: 'yes',
-    axios: 'no',
-    ky: 'no',
-    ofetch: 'no',
-  },
-  {
-    feature: 'SSE that can send Authorization',
-    href: '/guide/sse',
-    fetch: 'yes',
-    axios: 'no',
-    ky: 'no',
-    ofetch: 'no',
-  },
-  {
-    feature: 'WebSocket with auth, reconnect, and send queue',
-    href: '/guide/websocket',
-    fetch: 'yes',
-    axios: 'no',
-    ky: 'no',
-    ofetch: 'no',
-  },
-  {
-    feature: 'NDJSON streaming (POST body + headers)',
-    href: '/guide/websocket#ndjson-streams-api-stream',
-    fetch: 'yes',
-    axios: 'partial',
-    ky: 'partial',
-    ofetch: 'partial',
-  },
-  {
-    feature: 'Upload progress',
-    href: '/guide/upload',
-    fetch: 'yes',
-    axios: 'yes',
-    ky: 'no',
-    ofetch: 'no',
-  },
-  {
-    feature: 'Request DevTools for HTTP, SSE, SSR, tRPC',
-    href: '/examples/devtools',
-    fetch: 'yes',
-    axios: 'no',
-    ky: 'no',
-    ofetch: 'no',
-  },
-  {
-    feature: 'Mocks for HTTP, SSE and WebSocket',
-    href: '/guide/mocking',
-    fetch: 'yes',
-    axios: 'partial',
-    ky: 'no',
-    ofetch: 'no',
-  },
-  {
-    feature: 'tRPC link on the same client',
-    href: '/guide/trpc',
-    fetch: 'yes',
-    axios: 'no',
-    ky: 'no',
-    ofetch: 'no',
-  },
-]
-
-const whyAxios: WhyItem[] = [
-  {
-    title: 'Built for queryFn',
-    text: 'axios wraps responses. tanstack-fetch returns data, throws FetchError, and takes signal.',
-  },
-  {
-    title: 'SSR cookies without glue',
-    text: 'ssr-forward ships cookie and auth headers from the incoming request. No hand-rolled adapter.',
-  },
-  {
-    title: 'Realtime that can authenticate',
-    text: 'SSE over fetch sends Authorization. api.ws, api.transport, and api.stream reuse the same token and refresh-token. No second socket library.',
-  },
-]
-
 const quickstartCode = `import { createFetch } from 'tanstack-fetch'
 import { useQuery } from '@tanstack/react-query'
 
@@ -1376,35 +1256,6 @@ const stackBlitzLinks: StackBlitzLink[] = [
   },
 ]
 
-const runtimes: PillLink[] = [
-  { label: 'Node.js', href: '/guide/getting-started' },
-  { label: 'Bun', href: '/guide/getting-started' },
-  { label: 'Deno', href: '/guide/getting-started' },
-  { label: 'Cloudflare Workers', href: '/guide/getting-started' },
-  { label: 'Browsers', href: '/guide/getting-started' },
-  { label: 'Next.js', href: '/guide/ssr#nextjs' },
-  { label: 'Nuxt', href: '/guide/ssr#nuxt' },
-  { label: 'Edge', href: '/guide/ssr' },
-]
-
-const integrations: PillLink[] = [
-  { label: 'TanStack Query', href: '/guide/tanstack-query' },
-  { label: 'TanStack Start', href: '/recipes/trpc' },
-  { label: 'TanStack Router', href: '/recipes/trpc' },
-  { label: 'React', href: '/guide/react' },
-  { label: 'Remix', href: '/recipes/trpc' },
-  { label: 'Vue', href: '/guide/vue' },
-  { label: 'Nuxt', href: '/guide/vue' },
-  { label: 'Next.js', href: '/guide/ssr' },
-  { label: 'Solid', href: '/guide/solid' },
-  { label: 'SolidStart', href: '/recipes/trpc' },
-  { label: 'tRPC', href: '/guide/trpc' },
-  { label: 'OpenAPI', href: '/guide/openapi' },
-  { label: 'WebSocket', href: '/guide/websocket' },
-  { label: 'WebTransport', href: '/guide/websocket#webtransport-api-transport' },
-  { label: 'NDJSON / LLM streams', href: '/guide/websocket#ndjson-streams-api-stream' },
-]
-
 const footerColumns: FooterColumn[] = [
   {
     title: 'Documentation',
@@ -1414,10 +1265,10 @@ const footerColumns: FooterColumn[] = [
       { label: 'Configuration', href: '/guide/configuration' },
       { label: 'Errors', href: '/guide/errors' },
       { label: 'TanStack Query', href: '/guide/tanstack-query' },
+      { label: 'Why not axios', href: '/guide/why' },
       { label: 'Comparison', href: '/guide/comparison' },
+      { label: 'AI coding agents', href: '/guide/ai-agents' },
       { label: 'Migrate', href: '/guide/migrate' },
-      // Public .txt — use absolute URL so GitHub Pages base path is never dropped.
-      { label: 'LLM context', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/llms.txt' },
     ],
   },
   {
@@ -1454,41 +1305,40 @@ const footerColumns: FooterColumn[] = [
       { label: 'GitHub', href: GITHUB_URL },
       { label: 'npm', href: NPM_URL },
       { label: 'Blog', href: '/blog/' },
-      { label: '2.2.1 Bug-fix release', href: '/blog/tanstack-fetch-2-2-1' },
-      { label: '2.2.0 API mocks', href: '/blog/mock-api-http-sse-websocket-tanstack-fetch' },
-      { label: '2.1.0 Abortable retries · safer refresh', href: '/blog/tanstack-fetch-2-1-0' },
-      { label: '2.0.0 Slim core · typed live params', href: '/blog/tanstack-fetch-2-0-0' },
-      { label: '1.8.0 WebSocket · WebTransport', href: '/blog/tanstack-fetch-1-8-0' },
-      { label: '1.7.0 doctor · Solid · Svelte', href: '/blog/tanstack-fetch-1-7-0' },
-      { label: '1.6.3 migrate CLI', href: '/blog/tanstack-fetch-1-6-3' },
       { label: 'Author', href: '/author' },
       { label: 'Packages', href: '/packages' },
       { label: 'Changelog', href: CHANGELOG_URL },
+    ],
+  },
+  {
+    title: 'For AI agents',
+    // Public files: absolute URLs so the GitHub Pages base path is never dropped.
+    links: [
+      { label: 'AI coding agents guide', href: '/guide/ai-agents' },
+      { label: 'Agent skill', href: '/guide/skill' },
+      { label: 'MCP server', href: '/guide/mcp' },
+      { label: 'llms.txt', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/llms.txt' },
+      { label: 'llms-full.txt', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/llms-full.txt' },
+      { label: 'agents.json', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/agents.json' },
+      { label: 'AGENTS.md', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/AGENTS.md' },
     ],
   },
 ]
 
 export {
   AUTHOR_URL,
-  CHANGELOG_URL,
   GITHUB_URL,
   INSTALL_COMMAND,
   INSTALL_COMMANDS,
   LINKEDIN_URL,
-  MCP_DOCS_URL,
-  MCP_NPM_URL,
   NPM_URL,
   PACKAGE_VERSION,
   RELEASE_POST_URL,
-  compareRows,
   features,
   footerColumns,
-  integrations,
   packages,
   quickstartCode,
   releases,
-  runtimes,
   showcase,
   stackBlitzLinks,
-  whyAxios,
 }

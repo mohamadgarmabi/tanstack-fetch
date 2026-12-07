@@ -1,5 +1,5 @@
 ---
-title: Agent skill
+title: 'Agent skill for Cursor and Claude Code'
 description: Install the tanstack-fetch Cursor / Agent Skills package so coding agents follow the correct createFetch patterns.
 ---
 

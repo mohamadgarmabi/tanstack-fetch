@@ -5,32 +5,35 @@
 @import './styles/home.css';
 @import './styles/hero.css';
 @import './styles/sections.css';
-@import './styles/blocks.css';
 @import './styles/components.css';
+@import './styles/playground.css';
+@import './styles/blocks.css';
+@import './styles/home-theme.css';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   color-scheme: dark;
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #111113;
-  --card-foreground: #fafafa;
-  --popover: #111113;
-  --popover-foreground: #fafafa;
-  --primary: #f05a12;
-  --primary-foreground: #fff7ed;
-  --secondary: #141416;
-  --secondary-foreground: #fafafa;
-  --muted: #141416;
-  --muted-foreground: #a1a1aa;
-  --accent: rgba(255, 122, 24, 0.14);
-  --accent-foreground: #ffb347;
+  /* One token set for every page: black and grey like nextjs.org; tanstack-fetch orange is the only accent. */
+  --background: #000000;
+  --foreground: #ededed;
+  --card: #0a0a0a;
+  --card-foreground: #ededed;
+  --popover: #0a0a0a;
+  --popover-foreground: #ededed;
+  --primary: #ff7a18;
+  --primary-foreground: #000000;
+  --secondary: #111111;
+  --secondary-foreground: #ededed;
+  --muted: #111111;
+  --muted-foreground: #a1a1a1;
+  --accent: rgba(255, 255, 255, 0.06);
+  --accent-foreground: #ededed;
   --destructive: #ef4444;
-  --border: rgba(255, 122, 24, 0.16);
-  --input: rgba(255, 122, 24, 0.2);
+  --border: #1f1f1f;
+  --input: #2e2e2e;
   --ring: #ff7a18;
-  --radius: 0.75rem;
+  --radius: 0.375rem;
 }
 
 @theme inline {
@@ -56,8 +59,8 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
 @layer base {
@@ -66,7 +69,7 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -76,25 +79,25 @@
 
 /* Compatibility variables so the carried-over class-based CSS (blog, home) keeps working. */
 :root {
-  --vp-c-text-1: #fafafa;
-  --vp-c-text-2: #c4c4cc;
-  --vp-c-text-3: #8b8b95;
+  --vp-c-text-1: #ededed;
+  --vp-c-text-2: #c9c9c9;
+  --vp-c-text-3: #a1a1a1;
   --vp-c-brand-1: #ff7a18;
   --vp-c-brand-2: #f05a12;
   --vp-c-brand-3: #d9430d;
   --vp-c-brand-soft: rgba(255, 122, 24, 0.16);
-  --vp-c-bg: #09090b;
-  --vp-c-bg-alt: #09090b;
-  --vp-c-bg-soft: #141416;
-  --vp-c-bg-elv: #111113;
-  --vp-c-divider: rgba(255, 122, 24, 0.12);
-  --vp-c-border: rgba(255, 122, 24, 0.18);
+  --vp-c-bg: #000000;
+  --vp-c-bg-alt: #000000;
+  --vp-c-bg-soft: #111111;
+  --vp-c-bg-elv: #0a0a0a;
+  --vp-c-divider: #1f1f1f;
+  --vp-c-border: #2e2e2e;
   --vp-c-danger-1: #f87171;
   --vp-c-yellow-1: #facc15;
   --vp-c-purple-1: #a78bfa;
   --vp-c-green-1: #4ade80;
-  --vp-font-family-base: Inter, ui-sans-serif, system-ui, sans-serif;
-  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-mono);
   --vp-nav-height: 64px;
   --vp-layout-top-height: 0px;
   --brand-olive: #6b7c3a;
@@ -113,9 +116,9 @@
 
 /* Prose for rendered markdown */
 .doc { line-height: 1.75; }
-.doc h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 1rem; }
-.doc h2 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; margin: 2.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-.doc h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 0.75rem; }
+.doc h1 { font-size: 2.5rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.045em; margin: 0 0 1rem; }
+.doc h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.035em; margin: 2.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.doc h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; margin: 2rem 0 0.75rem; }
 .doc h4 { font-weight: 600; margin: 1.5rem 0 0.5rem; }
 .doc p, .doc ul, .doc ol { margin: 1rem 0; }
 .doc ul { list-style: disc; padding-left: 1.4rem; }
@@ -126,7 +129,7 @@
 .doc blockquote { border-left: 3px solid var(--primary); padding-left: 1rem; color: var(--muted-foreground); margin: 1rem 0; }
 .doc hr { border-color: var(--border); margin: 2rem 0; }
 .doc code:not(pre code) { font-family: var(--font-mono); font-size: 0.875em; background: var(--secondary); border: 1px solid var(--border); border-radius: 6px; padding: 0.1em 0.4em; }
-.doc .doc-pre { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.65; overflow-x: auto; padding: 1rem 1.1rem; margin: 1.25rem 0; border: 1px solid var(--border); border-radius: 0.75rem; background: #0d1117 !important; }
+.doc .doc-pre { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.65; overflow-x: auto; padding: 1rem 1.1rem; margin: 1.25rem 0; border: 1px solid var(--border); border-radius: 0.75rem; background: #0a0a0a !important; }
 .doc table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .doc th, .doc td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.8rem; text-align: left; vertical-align: top; }
 .doc th { font-weight: 600; background: var(--secondary); }

@@ -1,0 +1,425 @@
+/* Home page layer, in the style of nextjs.org: black, grey hairlines, Geist, tight headings,
+   orange as the only accent. Imported last so it overrides the older home rules. */
+
+.home-landing {
+  /* Home reads the site tokens (styles.css), so it matches docs and blog. */
+  --home-bg: var(--background);
+  --home-text: var(--foreground);
+  --home-muted: var(--muted-foreground);
+  --home-faint: var(--muted-foreground);
+  --home-line: var(--border);
+  --home-line-strong: var(--input);
+  --home-rail: var(--border);
+  --home-ring: var(--ring);
+  --home-accent: var(--primary);
+  --home-accent-2: var(--primary);
+  --home-card: var(--card);
+  --home-panel: var(--card);
+  --home-display: var(--font-sans);
+  --home-mono: var(--font-mono);
+  background: var(--home-bg);
+  font-family: var(--font-sans);
+}
+
+.home-landing .home-wrap {
+  width: min(1200px, calc(100% - 3rem));
+}
+
+.home-landing * {
+  backdrop-filter: none;
+}
+
+/* Bands: one hairline between sections, generous spacing. */
+.home-landing .home-wrap > * {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--home-rail);
+}
+
+.home-landing .home-wrap > .home-hero {
+  border-top: 0;
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.home-landing .home-samples > section {
+  padding-block: 0;
+  border: 0;
+}
+
+.home-landing .home-samples > section + section {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* One spacing scale: 2.5rem from a section head to its content, 1.25rem between cards. */
+.home-landing .home-section-head {
+  margin-bottom: 2.5rem !important;
+}
+
+/* Type: Geist, medium weight, tight tracking. */
+.home-landing h1,
+.home-landing h2,
+.home-landing h3 {
+  font-family: var(--home-display);
+  font-weight: 600;
+  color: var(--home-text);
+}
+
+.home-landing .home-section-head {
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+
+/* Solid headings: drop the older gradient text fill. */
+.home-landing h1,
+.home-landing h2 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.home-landing .home-section-head h2,
+.home-landing .home-close h2 {
+  /* Older rules paint these with transparent colour and a gradient: make them solid. */
+  color: var(--home-text);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  max-width: 44rem;
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.home-landing .home-close h2 {
+  margin-inline: auto;
+}
+
+.home-landing .home-lead,
+.home-landing .home-close > p {
+  max-width: 38rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--home-muted);
+}
+
+.home-landing .home-close > p {
+  margin-inline: auto;
+}
+
+.home-landing .home-eyebrow,
+.home-landing .home-hero-note,
+.home-landing pre,
+.home-landing code {
+  font-family: var(--home-mono);
+}
+
+/* ---------- Hero: centered, outlined wordmark behind the headline ---------- */
+
+.home-landing .home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-landing .hero-wordmark {
+  display: block;
+  width: min(920px, 100%);
+  margin: 1.5rem auto clamp(-4.5rem, -6vw, -2rem);
+  overflow: visible;
+}
+
+.home-landing .hero-wordmark text {
+  /* Fill with the page colour and paint the stroke underneath: hides the font's overlapping inner contours. */
+  fill: var(--home-bg);
+  stroke-width: 3;
+  paint-order: stroke;
+  font-family: var(--font-sans);
+  font-size: 210px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.home-landing .hero-wordmark .wordmark-base {
+  stroke: url(#hero-wordmark-fade);
+  stroke-dasharray: 1600;
+  animation: wordmark-draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+/* Hidden unless animating: with reduced motion only the static outline shows. */
+.home-landing .hero-wordmark .wordmark-trace {
+  stroke: url(#hero-wordmark-glow);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 90 1510;
+  opacity: 0;
+  animation:
+    wordmark-trace 5s linear 2.6s infinite,
+    wordmark-show 0.6s ease 2.6s forwards;
+}
+
+@keyframes wordmark-draw {
+  from {
+    stroke-dashoffset: 1600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wordmark-trace {
+  to {
+    stroke-dashoffset: -1600;
+  }
+}
+
+@keyframes wordmark-show {
+  to {
+    opacity: 1;
+  }
+}
+
+.home-landing .home-hero h1 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(2.75rem, 6.2vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-align: center;
+}
+
+.home-landing .home-hero-lead {
+  max-width: 40rem;
+  margin: 1.75rem auto 0 !important;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.55;
+  color: var(--home-muted);
+  text-align: center;
+}
+
+.home-landing .home-hero-lead strong {
+  font-weight: 500;
+  color: var(--home-text);
+}
+
+.home-landing .home-hero .home-actions {
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.home-landing .hero-command {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.65rem 0.75rem 0.65rem 1.1rem;
+  border: 1px solid var(--home-line-strong);
+  border-radius: 999px;
+  background: var(--home-panel);
+  color: var(--home-text);
+  font-family: var(--home-mono);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.home-landing .hero-command:hover {
+  border-color: var(--home-muted);
+}
+
+.home-landing .hero-command > span {
+  color: var(--home-muted);
+}
+
+.home-landing .hero-command-copy {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.home-landing .home-hero-note {
+  margin: 1rem 0 0 !important;
+  font-size: 0.75rem;
+  color: var(--home-muted);
+}
+
+.home-landing .hero-visual {
+  width: min(52rem, 100%);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  text-align: left;
+}
+
+.home-landing .hero-visual::before {
+  display: none;
+}
+
+/* ---------- Badge and buttons ---------- */
+
+.home-landing .home-badge {
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border: 1px solid var(--home-line-strong);
+  background: var(--home-panel);
+  box-shadow: none;
+  color: var(--home-muted) !important;
+  font-size: 0.8125rem;
+}
+
+.home-landing .home-badge span {
+  background: var(--home-accent);
+  color: #000;
+}
+
+.home-landing .home-btn {
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--home-line-strong);
+  border-radius: 999px;
+  background: var(--home-panel);
+  box-shadow: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transform: none;
+}
+
+.home-landing .home-btn:hover {
+  border-color: var(--home-muted);
+  background: #111;
+  transform: none;
+}
+
+.home-landing .home-btn-primary {
+  border-color: var(--home-text);
+  background: var(--home-text);
+  color: #000 !important;
+}
+
+.home-landing .home-btn-primary:hover {
+  border-color: #ccc;
+  background: #ccc;
+  box-shadow: none;
+}
+
+/* ---------- Panels: one surface, hairline border, 12px radius ---------- */
+
+.home-landing .hero-console,
+.home-landing .sc-window,
+.home-landing .home-install-wrap,
+.home-landing .home-code {
+  border: 1px solid var(--home-line);
+  border-radius: 12px;
+  background: var(--home-panel);
+  box-shadow: none;
+}
+
+/* Small controls: mono tabs with a 6px radius. */
+.home-landing .home-install-manager,
+.home-landing .sc-nav-item {
+  font-family: var(--home-mono);
+  font-size: 0.75rem;
+  border-radius: 6px;
+}
+
+/* ---------- Building blocks (blocks.css): hairline panels on black ---------- */
+
+.home-landing .blk-grid {
+  margin-top: 0;
+  gap: 1.25rem;
+}
+
+.home-landing .blk {
+  border: 1px solid var(--home-line);
+  border-radius: 12px;
+  background: var(--home-panel);
+  transition: border-color 150ms ease;
+}
+
+.home-landing .blk:hover {
+  border-color: var(--home-line-strong);
+}
+
+.home-landing .blk-stage {
+  border: 1px solid var(--home-line);
+  border-radius: 8px;
+  background-color: var(--home-bg);
+}
+
+.home-landing .blk h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 900px) {
+  .home-landing .blk,
+  .home-landing .blk-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Install block above the quickstart ---------- */
+
+.home-landing .home-quick .home-install-wrap {
+  position: relative;
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem;
+}
+
+.home-landing .home-quick .home-install-managers {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-landing .home-quick .home-install {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--home-line);
+  border-radius: 8px;
+  background: var(--home-bg);
+  color: var(--home-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-landing .home-quick .home-install code {
+  flex: 1;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+}
+
+.home-landing .home-quick .home-install-prompt,
+.home-landing .home-quick .home-install-copy {
+  font-family: var(--home-mono);
+  font-size: 0.75rem;
+  color: var(--home-muted);
+}
+
+/* ---------- Accessibility ---------- */
+
+.home-landing a:focus-visible,
+.home-landing button:focus-visible,
+.home-landing [role='tab']:focus-visible {
+  outline: 2px solid var(--home-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-landing *,
+  .home-landing *::before,
+  .home-landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* overflow-x:auto makes these one-line strips y-scrollers too; a 1px overflow then traps the wheel. */
+.home-landing :is(.sc-files, .sc-nav, .home-install code) {
+  overflow-y: hidden;
+}

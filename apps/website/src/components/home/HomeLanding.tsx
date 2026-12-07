@@ -1,16 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { HomeHero } from './HomeHero'
-import { HomeShowcase } from './HomeShowcase'
 import { HomeBlocks } from './HomeBlocks'
-import { HomeBand } from './HomeBand'
-import { HomeWhy } from './HomeWhy'
 import { HomeQuick } from './HomeQuick'
-import { HomeFeatures } from './HomeFeatures'
-import { HomePackages } from './HomePackages'
-import { HomeAgents } from './HomeAgents'
+import { HomeShowcase } from './HomeShowcase'
 import { HomePlay } from './HomePlay'
 import { HomeBlitz } from './HomeBlitz'
-import { HomeCompare } from './HomeCompare'
 import { HomeClose } from './HomeClose'
 
 export function HomeLanding() {
@@ -46,21 +40,18 @@ export function HomeLanding() {
     }
   }, [])
 
+  // Five bands: hero, highlights, install, mocks and samples, close and footer.
   return (
-    <main ref={rootRef} className="home-landing">
+    <main id="main" ref={rootRef} className="home-landing">
       <div className="home-wrap">
         <HomeHero />
-        <HomeShowcase />
         <HomeBlocks />
-        <HomeBand />
-        <HomeWhy />
         <HomeQuick />
-        <HomeFeatures />
-        <HomePackages />
-        <HomeAgents />
-        <HomePlay />
-        <HomeBlitz />
-        <HomeCompare />
+        <div className="home-samples">
+          <HomeShowcase />
+          <HomePlay />
+          <HomeBlitz />
+        </div>
         <HomeClose />
       </div>
     </main>

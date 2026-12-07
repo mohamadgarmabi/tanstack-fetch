@@ -1,7 +1,6 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ExternalLink, Menu } from 'lucide-react'
+import { Download, ExternalLink, Menu, Star } from 'lucide-react'
 import { useState } from 'react'
-import { GlassBadge } from '@/components/liquid-glass'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import {
   DropdownMenu,
@@ -10,10 +9,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { withBase } from '@/lib/content'
-import { linkMatches } from '@/lib/framework'
-import { useFramework } from '@/lib/framework'
-import { nav, SITE_NAME, SITE_URL, type NavItem } from '@/site.config'
-import { FrameworkPicker } from './FrameworkPicker'
+import { useGithubStars } from '@/lib/queries/github'
+import { formatCount, useNpmPackageStats } from '@/lib/queries/npm'
+import { GITHUB_URL, nav, NPM_URL, SITE_NAME, SITE_URL, type NavItem } from '@/site.config'
 import { SearchDialog, SearchTrigger } from './SearchDialog'
 
 const isExternal = (link: string) => /^https?:/.test(link)
@@ -43,75 +41,101 @@ function NavLink({ item, className }: { item: NavItem; className?: string }) {
   )
 }
 
+/** GitHub stars and npm downloads: build-time snapshot first, live numbers in the browser. */
+function RepoStats() {
+  const { stars } = useGithubStars()
+  const { pkg } = useNpmPackageStats('tanstack-fetch')
+  const statClass =
+    'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs tabular-nums text-muted-foreground transition hover:border-input hover:text-foreground'
+  return (
+    <div className="hidden items-center gap-1.5 sm:flex">
+      <a
+        href={GITHUB_URL}
+        target="_blank"
+        rel="noreferrer"
+        className={statClass}
+        aria-label={stars === null ? 'GitHub' : `${formatCount(stars)} stars on GitHub`}
+      >
+        <Star className="size-3.5" aria-hidden="true" />
+        {stars === null ? 'GitHub' : `${formatCount(stars)} stars`}
+      </a>
+      <a
+        href={NPM_URL}
+        target="_blank"
+        rel="noreferrer"
+        className={statClass}
+        aria-label={`${formatCount(pkg.weekly)}/week npm downloads`}
+      >
+        <Download className="size-3.5" aria-hidden="true" />
+        {formatCount(pkg.weekly)}/week
+      </a>
+    </div>
+  )
+}
+
 export function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
-  const { framework } = useFramework()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const visible = nav.filter((item) => !item.link || linkMatches(strip(item.link), framework))
   const linkClass =
-    'rounded-full px-3 py-1.5 text-sm text-muted-foreground transition hover:text-foreground'
+    'rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition hover:text-foreground'
 
   return (
-    <header className="sticky top-3 z-40 mx-auto mt-3 flex w-[min(1200px,calc(100%-1.5rem))] items-center gap-3 rounded-full border border-border bg-background/60 px-3 py-2 shadow-lg shadow-black/30 backdrop-blur-xl">
-      <Link to="/" className="flex items-center gap-2 pl-1 font-semibold tracking-tight">
-        <img
-          src={withBase('/images/logo.jpg')}
-          alt=""
-          className="size-8 rounded-full border border-primary/50 object-cover"
-        />
-        <span className="hidden sm:inline">{SITE_NAME}</span>
-      </Link>
-      <GlassBadge className="hidden lg:inline-flex">v2</GlassBadge>
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="flex h-16 w-full items-center gap-3 px-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-2 pl-1 font-semibold tracking-tight">
+          <img
+            src={withBase('/images/logo.jpg')}
+            alt=""
+            className="size-7 rounded-md object-cover"
+          />
+          <span className="hidden sm:inline">{SITE_NAME}</span>
+        </Link>
 
-      <nav className="ml-2 hidden items-center gap-0.5 md:flex" aria-label="Main">
-        {visible.map((item) =>
-          item.items ? (
-            <DropdownMenu key={item.text}>
-              <DropdownMenuTrigger className={linkClass}>{item.text}</DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                {item.items.map((sub) => (
-                  <DropdownMenuItem key={sub.text} asChild>
-                    <NavLink item={sub} className="cursor-pointer" />
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <NavLink key={item.text} item={item} className={linkClass} />
-          ),
-        )}
-      </nav>
+        <nav className="ml-2 hidden items-center gap-0.5 md:flex" aria-label="Main">
+          {nav.map((item) =>
+            item.items ? (
+              <DropdownMenu key={item.text}>
+                <DropdownMenuTrigger className={linkClass}>{item.text}</DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                  {item.items.map((sub) => (
+                    <DropdownMenuItem key={sub.text} asChild>
+                      <NavLink item={sub} className="cursor-pointer" />
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <NavLink key={item.text} item={item} className={linkClass} />
+            ),
+          )}
+        </nav>
 
-      <div className="ml-auto flex items-center gap-2">
-        <SearchTrigger onClick={() => setSearchOpen(true)} />
-        <div className="hidden lg:block">
-          <FrameworkPicker />
-        </div>
-        <Sheet>
-          <SheetTrigger
-            className="rounded-full border border-border p-2 md:hidden"
-            aria-label="Open menu"
-          >
-            <Menu className="size-4" />
-          </SheetTrigger>
-          <SheetContent side="right" className="w-72 overflow-y-auto">
-            <SheetTitle className="px-4 pt-4">Menu</SheetTitle>
-            <div className="flex flex-col gap-1 p-4" data-path={pathname}>
-              {nav
-                .flatMap((item) => item.items ?? [item])
-                .map((item) => (
-                  <NavLink
-                    key={item.text}
-                    item={item}
-                    className="rounded-md px-2 py-2 text-sm hover:bg-accent"
-                  />
-                ))}
-              <div className="pt-3">
-                <FrameworkPicker />
+        <div className="ml-auto flex items-center gap-2">
+          <SearchTrigger onClick={() => setSearchOpen(true)} />
+          <RepoStats />
+          <Sheet>
+            <SheetTrigger
+              className="rounded-md border border-border p-2 md:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="size-4" />
+            </SheetTrigger>
+            <SheetContent side="right" className="w-72 overflow-y-auto">
+              <SheetTitle className="px-4 pt-4">Menu</SheetTitle>
+              <div className="flex flex-col gap-1 p-4" data-path={pathname}>
+                {nav
+                  .flatMap((item) => item.items ?? [item])
+                  .map((item) => (
+                    <NavLink
+                      key={item.text}
+                      item={item}
+                      className="rounded-md px-2 py-2 text-sm hover:bg-accent"
+                    />
+                  ))}
               </div>
-            </div>
-          </SheetContent>
-        </Sheet>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </header>

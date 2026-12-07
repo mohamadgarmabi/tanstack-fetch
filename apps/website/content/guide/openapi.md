@@ -1,5 +1,5 @@
 ---
-title: OpenAPI CLI
+title: 'OpenAPI CLI: generate a typed fetch client'
 description: Generate a typed tanstack-fetch client from an OpenAPI document, or migrate from axios / ky / ofetch / fetch.
 ---
 

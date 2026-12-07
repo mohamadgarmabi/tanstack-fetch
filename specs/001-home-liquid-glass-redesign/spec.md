@@ -118,11 +118,12 @@ element with a visible focus indicator.
 
 ### Functional Requirements
 
-- **FR-001**: The home page MUST adopt the reference site's visual language: translucent glass
-  surfaces that refract the page behind them, a sparse editorial layout with generous spacing, short
-  copy, and numbered figure-style labels for feature items.
+- **FR-001**: The home page MUST use a plain, developer-first look: solid dark panels with visible
+  borders and no glass, blur or refraction; the reference site's sparse editorial layout, type,
+  generous spacing, short copy, and numbered figure-style labels for feature items. (Amended
+  2026-12-07: glass removed.)
 - **FR-002**: The hero MUST contain a headline, a one-line description, a primary action to get
-  started, a secondary action to the docs, and one interactive glass demo.
+  started, a secondary action to the docs, and one interactive request demo (the live console).
 - **FR-003**: The home page MUST keep the Playground section (HTTP status, WebSocket, WebTransport and
   NDJSON demos running against in-browser mock servers) with unchanged behavior.
 - **FR-004**: The home page MUST keep the code-sample sections, including the Mocks sample and the
@@ -139,16 +140,19 @@ element with a visible focus indicator.
 - **FR-007**: The kept mock and sample content MUST be exactly: the Playground, the What-you-get
   code-sample tabs (including Mocks), the StackBlitz examples, and the 30-second quickstart code,
   each with unchanged code content and behavior.
-- **FR-008**: Every glass surface MUST have a static fallback used when the glass effect is
-  unavailable or reduced motion is on, with identical content.
-- **FR-009**: The page MUST meet WCAG 2.2 AA, including text contrast on glass surfaces, visible focus
+- **FR-008**: With reduced motion on, no decorative animation plays; all content stays visible.
+- **FR-009**: The page MUST meet WCAG 2.2 AA, including text contrast on panels, visible focus
   indicators and keyboard access to all controls.
 - **FR-010**: The page MUST remain fully prerendered: all text, links and code samples are present in
   the initial HTML.
 - **FR-011**: The page MUST keep existing SEO metadata (title, description, social preview) and all
   existing outbound links that remain on the page (docs, guides, blog, npm, GitHub, changelog).
-- **FR-012**: The page MUST support the site's existing light and dark themes.
+- **FR-012**: The page MUST use the site's dark theme (the site has no light theme).
 - **FR-013**: Page copy MUST NOT describe the project as an official TanStack package.
+- **FR-014**: The site header MUST show the GitHub star count and monthly npm downloads, each linking
+  to its source, with build-time values in the prerendered HTML and live values in the browser.
+- **FR-015**: The site MUST NOT filter content by framework: the framework picker is removed and every
+  page shows the sections for all frameworks.
 
 ### Key Entities
 
@@ -181,6 +185,9 @@ element with a visible focus indicator.
 
 - Q: Keep all 13 sections restyled, or condense to the reference structure? → A: Condense (B):
   hero, 3 numbered features, install, playground and samples, footer.
+- Change request: remove the liquid glass effect site-wide for a plain UI suited to developers and AI
+  agents; remove the framework filter so content shows for every framework; show GitHub stars and
+  downloads in the header. → FR-001, FR-002, FR-008, FR-012 amended; FR-014, FR-015 added.
 - Q: Which sections count as "mock and sample"? → A: Playground, code-sample tabs with Mocks,
   StackBlitz examples, and the 30-second quickstart (B).
 

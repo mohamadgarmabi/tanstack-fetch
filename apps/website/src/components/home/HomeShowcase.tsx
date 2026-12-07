@@ -3,7 +3,6 @@ import { withBase } from '@/lib/content'
 import { highlightTypeScript } from './home-highlight'
 import { showcase } from './home.content'
 import { HomeIcon } from './HomeIcon'
-import { LiquidGlass } from './LiquidGlass'
 
 const ICON_BY_TAB: Record<
   string,
@@ -81,12 +80,10 @@ export function HomeShowcase() {
         <p className="home-eyebrow">What you get</p>
         <h2>One client, every call site.</h2>
         <p className="home-lead">
-          Replace axios, ky, ofetch, or raw fetch with one
-          <code>createFetch</code>
-          client — same
-          <code>queryFn</code>
-          shape on React, Vue, Nuxt, Next.js, Solid, Angular, Svelte, and SvelteKit.
-          <a href={withBase('/guide/migrate')}>Migrate guide + CLI</a>
+          Swap axios, ky, ofetch or raw fetch for one <code>createFetch</code> client. Every call
+          site keeps the same <code>queryFn</code> shape in React, Vue, Nuxt, Next.js, Solid,
+          Angular, Svelte and SvelteKit.{' '}
+          <a href={withBase('/guide/migrate')}>Read the migration guide</a>
         </p>
       </div>
 
@@ -116,13 +113,11 @@ export function HomeShowcase() {
           ))}
         </div>
 
-        <LiquidGlass
+        <div
           id="sc-panel"
           className="sc-window"
           role="tabpanel"
           aria-labelledby={`tab-${activeId}`}
-          radius={22}
-          scale={-70}
         >
           <div className="sc-window-bar">
             <span className="sc-dots" aria-hidden="true">
@@ -164,7 +159,7 @@ export function HomeShowcase() {
               </pre>
             </div>
           </div>
-        </LiquidGlass>
+        </div>
       </div>
     </section>
   )

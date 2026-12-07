@@ -1,0 +1,238 @@
+/* Status playground and realtime demos (home Playground, /examples/playground).
+   Carried over from legacy-custom.css, which is not imported. */
+
+.VPHero .name,
+.VPHero .text,
+.packages-featured-title,
+.status-playground h2,
+.live-query-demo h2 {
+  font-family: Inter, var(--vp-font-family-base);
+  letter-spacing: -0.04em;
+}
+.status-playground,
+.live-query-demo {
+  margin: 1.75rem 0 2.5rem;
+  padding: 1.35rem 1.4rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 122, 24, 0.28);
+  background:
+    linear-gradient(165deg, rgba(255, 122, 24, 0.08), transparent 42%), var(--vp-c-bg-soft);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+}
+
+.status-playground-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.status-playground-eyebrow {
+  margin: 0 0 0.35rem !important;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.status-playground h2,
+.live-query-demo h2 {
+  margin: 0 0 0.4rem !important;
+  border: 0 !important;
+  font-family: Inter, var(--vp-font-family-base);
+  font-size: 1.45rem !important;
+  letter-spacing: -0.02em;
+}
+
+.status-playground-lead {
+  margin: 0 !important;
+  color: var(--vp-c-text-2);
+  max-width: 52ch;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.status-clear {
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 122, 24, 0.35);
+  background: transparent;
+  color: var(--vp-c-text-1);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.status-clear:hover:not(:disabled) {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.status-grid,
+.live-query-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0.85rem;
+}
+
+.status-chip {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.8rem;
+  font-family: var(--vp-font-family-mono);
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--vp-c-text-1);
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.status-chip:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.status-chip:disabled,
+.status-clear:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.status-chip.tone-ok {
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #86efac;
+}
+
+.status-chip.tone-auth {
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fcd34d;
+}
+
+.status-chip.tone-client {
+  border-color: rgba(255, 122, 24, 0.5);
+  color: #fdba74;
+}
+
+.status-chip.tone-rate {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fca5a5;
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.15);
+}
+
+.status-chip.tone-server {
+  border-color: rgba(168, 85, 247, 0.35);
+  color: #d8b4fe;
+}
+
+.status-result {
+  margin: 0 0 1rem !important;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 122, 24, 0.15);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.status-result[data-busy='1'] {
+  opacity: 0.75;
+}
+
+.status-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+@media (max-width: 860px) {
+  .status-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .status-playground-head {
+    flex-direction: column;
+  }
+}
+
+.status-log,
+.status-code {
+  margin: 0 !important;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 122, 24, 0.16);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.status-log {
+  padding: 0.85rem 1rem;
+  min-height: 180px;
+}
+
+.status-log h3 {
+  margin: 0 0 0.55rem !important;
+  border: 0 !important;
+  font-size: 0.85rem !important;
+  color: var(--vp-c-text-2);
+}
+
+.status-log ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.status-log li {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.status-log li.kind-handler {
+  color: #fdba74;
+}
+
+.status-log li.kind-result {
+  color: #86efac;
+}
+
+.status-log li.kind-error {
+  color: #fca5a5;
+}
+
+.status-empty {
+  margin: 0 !important;
+  color: var(--vp-c-text-3);
+  font-size: 0.85rem;
+}
+
+.status-code {
+  padding: 0.9rem 1rem;
+  overflow: auto;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #e7e5e4;
+}
+
+.live-query-users {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.live-query-users li {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: #86efac;
+  font-size: 0.85rem;
+}

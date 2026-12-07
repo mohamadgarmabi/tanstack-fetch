@@ -1,5 +1,5 @@
 ---
-title: Live playground
+title: 'Live playground: run createFetch in the browser'
 description: 'Run real createFetch demos in the browser: status handlers, React Query, Next.js SSR, upload, SSE, WebSocket, WebTransport and NDJSON streams.'
 ---
 

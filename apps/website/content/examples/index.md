@@ -1,5 +1,5 @@
 ---
-title: Examples
+title: 'Live examples for React, Vue, SSR and streams'
 description: Live createFetch demos for React, Vue, Next.js, Nuxt, Solid, Angular, Svelte, upload, SSE, WebSocket, WebTransport, NDJSON, tRPC, and status handlers.
 ---
 

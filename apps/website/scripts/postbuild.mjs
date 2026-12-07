@@ -166,7 +166,33 @@ function copyDir(src, dst) {
   }
 }
 
+/** Every page as raw Markdown at `<route>.md` (e.g. /guide/react.md), for agents and "Copy as Markdown". */
+function copyMarkdownPages(dir = contentDir) {
+  let count = 0
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name)
+    if (statSync(full).isDirectory()) {
+      count += copyMarkdownPages(full)
+      continue
+    }
+    if (!name.endsWith('.md')) continue
+    // Same mapping as plugins/content.ts toRoutePath: guide/index.md -> guide.md
+    const route = full
+      .slice(contentDir.length + 1)
+      .replace(/\.md$/, '')
+      .replace(/(^|\/)index$/, '')
+    if (!route) continue
+    const out = join(dist, `${route}.md`)
+    mkdirSync(join(out, '..'), { recursive: true })
+    copyFileSync(full, out)
+    count += 1
+  }
+  if (dir === contentDir) console.log(`Copied ${count} pages as .md`)
+  return count
+}
+
 generateFeed()
+copyMarkdownPages()
 copySitemap()
 create404()
 copyStaticFiles()

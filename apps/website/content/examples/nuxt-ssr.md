@@ -1,5 +1,5 @@
 ---
-title: Nuxt SSR
+title: 'Nuxt SSR example: forward cookies and auth'
 description: Nuxt + ssr-forward — forward cookies and auth headers on the server, skip in the browser.
 ---
 

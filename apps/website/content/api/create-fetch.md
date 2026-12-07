@@ -1,5 +1,5 @@
 ---
-title: createFetch
+title: 'createFetch API: options and typed client'
 description: API reference for createFetch — options, return type, and how to build a typed tanstack-fetch client.
 ---
 

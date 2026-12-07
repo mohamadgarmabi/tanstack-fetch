@@ -1,5 +1,5 @@
 ---
-title: Configuration
+title: 'Configuration: baseUrl, auth and status handlers'
 description: Configure createFetch — baseUrl, auth, status handlers for 401–429, plugins, and interceptors for tanstack-fetch.
 ---
 

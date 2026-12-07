@@ -1,5 +1,5 @@
 ---
-title: Comparison
+title: 'Comparison with axios, ky and ofetch'
 description: Compare tanstack-fetch with axios, ky, and ofetch for TanStack Query, SSR cookies, SSE with Authorization, upload progress, and tRPC.
 ---
 

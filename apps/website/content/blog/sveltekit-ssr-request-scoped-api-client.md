@@ -1,7 +1,7 @@
 ---
 title: 'SvelteKit SSR: Keep User Cookies Out of Shared API Clients'
 titleTemplate: false
-description: 'Prevent cross-request cookie and token leaks in SvelteKit SSR. Build request-scoped tanstack-fetch clients, forward cookies safely, and keep browser clients separate.'
+description: 'Stop cross-request cookie and token leaks in SvelteKit SSR: build request-scoped tanstack-fetch clients, forward cookies safely, keep browser clients apart.'
 date: 2026-11-26
 category: Tutorials
 tags: ['SvelteKit', 'SSR', 'Security', 'TypeScript']

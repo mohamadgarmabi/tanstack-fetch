@@ -21,9 +21,7 @@ export function Toc({ items }: { items: TocItem[] }) {
   if (items.length < 2) return null
   return (
     <nav aria-label="On this page" className="text-sm">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        On this page
-      </p>
+      <p className="mb-2 text-sm font-medium text-foreground">On this page</p>
       <ul className="space-y-1 border-l border-border">
         {items.map((item) => (
           <li key={item.id}>

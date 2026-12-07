@@ -1,5 +1,5 @@
 ---
-title: Plugin API
+title: 'Plugin and interceptor API reference'
 description: Plugin and interceptor API for tanstack-fetch — built-in names and createRefreshTokenInterceptor.
 ---
 

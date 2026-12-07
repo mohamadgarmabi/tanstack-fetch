@@ -6,7 +6,7 @@ import { AUTHOR_NAME, AUTHOR_URL, SITE_NAME, SITE_URL } from '@/site.config'
 const OG_IMAGE = `${SITE_URL}/images/docs-og-banner.png`
 export const HOME_TITLE = 'tanstack-fetch: typed fetch client for TanStack Query'
 const HOME_DESCRIPTION =
-  'Typed fetch client for TanStack Query: returns data, throws typed errors, respects AbortSignal. 3.97KB core; SSR, SSE, WebSocket and adapters are optional.'
+  'Typed fetch client for TanStack Query: returns data, throws a typed FetchError and honors AbortSignal. 3.97KB core; SSR, SSE and WebSocket are opt-in.'
 
 export const absoluteUrl = (path: string) => (path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`)
 
@@ -79,7 +79,7 @@ export const buildHead = (page: PageSeo) => {
 export const entryHead = (entry: ContentEntry, canonical?: string) => {
   const cover = coverFor(entry)
   const isBlogPost = entry.section === 'blog' && entry.path !== '/blog'
-  return buildHead({
+  const head = buildHead({
     path: entry.path,
     title: entry.title,
     description: entry.description || DEFAULT_DESCRIPTION,
@@ -97,6 +97,9 @@ export const entryHead = (entry: ContentEntry, canonical?: string) => {
     noindex: entry.noindex,
     canonical: canonical ?? entry.canonical,
   })
+  // Raw Markdown copy written by scripts/postbuild.mjs, for agents.
+  const markdown = { rel: 'alternate', type: 'text/markdown', href: `${SITE_URL}${entry.path}.md` }
+  return { ...head, links: [...head.links, markdown] }
 }
 
 export const homeHead = () =>

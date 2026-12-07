@@ -1,5 +1,5 @@
 ---
-title: FetchClient
+title: 'FetchClient API: get, post, upload and params'
 description: FetchClient methods — get, post, put, patch, delete, upload, request — and typed path params.
 ---
 

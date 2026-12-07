@@ -1,6 +1,6 @@
 ---
-title: SSE resume
-description: Resume SSE stream after reconnect with Last-Event-ID — sse-resume plugin.
+title: 'Resume SSE after reconnect with Last-Event-ID'
+description: 'Resume a Server-Sent Events stream after a reconnect with Last-Event-ID, using the sse-resume plugin in tanstack-fetch.'
 ---
 
 # SSE resume (Last-Event-ID)

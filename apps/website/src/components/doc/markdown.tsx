@@ -5,7 +5,6 @@ import { Children, isValidElement, useRef, useState, type ComponentProps, type R
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime'
 import { Check, Copy, Info, Lightbulb, TriangleAlert, OctagonAlert } from 'lucide-react'
 import { demoComponents } from '@/components/demos'
-import { useFramework, matchesSelection } from '@/lib/framework'
 import { getEntry, hasEntry, withBase } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
@@ -79,7 +78,7 @@ function Pre({ children, node: _node, className, ...props }: ComponentProps<'pre
   return (
     <div className="group/code relative">
       {lang && lang !== 'text' && (
-        <span className="pointer-events-none absolute right-3 top-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground/60 group-hover/code:opacity-0">
+        <span className="pointer-events-none absolute right-3 top-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground group-hover/code:opacity-0">
           {lang}
         </span>
       )}
@@ -124,10 +123,10 @@ function CodeGroup({ children }: { children?: ReactNode }) {
   )
 }
 
+// Every framework section is shown: the site has no framework filter.
 function FrameworkSection({ fw, children }: { fw: string; children?: ReactNode }) {
-  const { framework } = useFramework()
   return (
-    <div className="fw-section" data-fw={fw} hidden={!matchesSelection(fw, framework)}>
+    <div className="fw-section" data-fw={fw}>
       {children}
     </div>
   )

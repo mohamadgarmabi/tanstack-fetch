@@ -1,5 +1,5 @@
 ---
-title: SSE live demo
+title: 'SSE live demo: Server-Sent Events with auth'
 description: Live Server-Sent Events demos — api.sse (core) plus React, Vue, Next, Solid, Angular, and Svelte patterns.
 ---
 

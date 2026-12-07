@@ -13,7 +13,7 @@ import pkg from '../../../../packages/tanstack-fetch/package.json'
 
 const PACKAGE_VERSION = String(pkg.version)
 export const DEFAULT_DESCRIPTION =
-  'The fetch client that speaks queryFn: returns data, throws typed errors, respects AbortSignal. Tiny core; SSR, SSE, WebSocket and React, Vue, Solid, Angular, Svelte adapters are optional.'
+  'The fetch client built for queryFn: returns data, throws typed errors, honors AbortSignal. Adapters for React, Vue, Solid, Angular and Svelte.'
 
 export type JsonLdPage = {
   url: string

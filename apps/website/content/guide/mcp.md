@@ -1,5 +1,5 @@
 ---
-title: MCP server
+title: 'MCP server for AI coding agents'
 description: Install the tanstack-fetch MCP server so AI coding agents (Cursor, Claude Code, Codex) can search the docs, pick the right entry point, and validate usage.
 ---
 

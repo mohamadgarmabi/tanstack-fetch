@@ -1,7 +1,7 @@
 ---
 title: 'TanStack Query streamedQuery: NDJSON Streaming in React'
 titleTemplate: false
-description: 'Stream NDJSON responses into TanStack Query with experimental_streamedQuery and tanstack-fetch. Learn cancellation, refetch behavior, and reliability trade-offs.'
+description: 'Stream NDJSON into TanStack Query with experimental_streamedQuery and tanstack-fetch: cancellation, refetch behavior and reliability trade-offs.'
 date: 2026-11-28
 category: Tutorials
 tags: ['TanStack Query', 'NDJSON', 'Streaming', 'React', 'TypeScript']

@@ -1,6 +1,7 @@
 ---
 title: "TanStack Query Retry: Why It Stops and How to Fix It"
-description: "Fix TanStack Query retry that stops, never fires or doubles requests: causes in production, SSR, background tabs and cancellation, with the setting for..."
+titleTemplate: false
+description: 'Fix TanStack Query retry that stops, never fires or doubles requests: causes in production, SSR, background tabs and cancellation, and the settings to change.'
 date: 2026-11-10
 category: Framework guides
 tags: ["tanstack query retry"]

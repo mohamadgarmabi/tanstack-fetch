@@ -1,7 +1,7 @@
 ---
-title: 'TanStack Router Loaders: query() vs ensureQueryData and fetchQuery'
+title: 'TanStack Router Loaders: query() vs ensureQueryData'
 titleTemplate: false
-description: 'Choose the right TanStack Query loader strategy: understand cached data, staleTime, errors, and the newer queryClient.query API with typed tanstack-fetch requests.'
+description: 'Pick a TanStack Router loader strategy: cached data, staleTime, errors, and the newer queryClient.query API, with typed tanstack-fetch requests.'
 date: 2026-12-05
 category: Tutorials
 tags: ['TanStack Query', 'TanStack Router', 'TanStack Start', 'TypeScript', 'Data Loading']

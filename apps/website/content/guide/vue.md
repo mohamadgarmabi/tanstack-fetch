@@ -1,5 +1,5 @@
 ---
-title: Vue & Nuxt
+title: 'Vue and Nuxt: plugin, useFetch and Vue Query'
 description: Vue 3 and Nuxt helpers for tanstack-fetch — createFetchPlugin, useFetch, useSse, and Vue Query.
 ---
 

@@ -112,11 +112,13 @@ export function SearchTrigger({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex h-9 items-center gap-2 rounded-full border border-border bg-white/5 px-3 text-sm text-muted-foreground backdrop-blur transition hover:text-foreground"
+      className="flex h-8 items-center gap-2 rounded-md border border-border bg-card px-2.5 text-sm text-muted-foreground transition hover:border-input hover:text-foreground sm:w-56"
     >
       <Search className="size-4" />
-      <span className="hidden sm:inline">Search</span>
-      <kbd className="hidden rounded border border-border px-1.5 text-[10px] sm:inline">⌘K</kbd>
+      <span className="hidden sm:inline">Search docs…</span>
+      <kbd className="ml-auto hidden rounded border border-border bg-background px-1.5 font-mono text-[10px] sm:inline">
+        ⌘K
+      </kbd>
     </button>
   )
 }

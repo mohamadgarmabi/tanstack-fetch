@@ -1,5 +1,5 @@
 ---
-title: tRPC helpers
+title: 'tRPC helpers API: createTRPCFetch and links'
 description: tRPC helpers API — createTRPCFetch, createTRPCFetchLink, and createTRPCFetchClient.
 ---
 

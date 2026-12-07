@@ -1,5 +1,5 @@
 ---
-title: TanStack Query
+title: 'TanStack Query setup: queryFn with createFetch'
 description: Use createFetch with TanStack Query — Start + Router context first, then React, Vue, Solid, and more.
 ---
 

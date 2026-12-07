@@ -6,45 +6,36 @@ import { BlogRelated } from '@/components/blog/BlogRelated'
 import { findPost } from '@/components/blog/blog'
 import { Markdown } from '@/components/doc/markdown'
 import type { ContentEntry } from '@/lib/content'
-import { useFramework, matchesSelection } from '@/lib/framework'
 import { GITHUB_URL } from '@/site.config'
 import type { RenderedMarkdown } from '../../../plugins/markdown'
+import { PageActions } from './PageActions'
 import { flatLinks, Sidebar, sidebarFor } from './Sidebar'
 import { Toc } from './Toc'
 
 export function DocPage({ entry, page }: { entry: ContentEntry; page: RenderedMarkdown }) {
-  const { framework } = useFramework()
   const groups = sidebarFor(entry.path)
   const post = entry.section === 'blog' && entry.path !== '/blog' ? findPost(entry.path) : undefined
   const isBlogIndex = entry.path === '/blog'
-  const links = groups ? flatLinks(groups, framework) : []
+  const links = groups ? flatLinks(groups) : []
   const index = links.findIndex((l) => l.link === entry.path)
   const prev = index > 0 ? links[index - 1] : undefined
   const next = index >= 0 ? links[index + 1] : undefined
-  const hasSections = JSON.stringify(page.tree).includes('"dataFw"')
-  const noneVisible =
-    framework !== 'all' &&
-    hasSections &&
-    !Array.from(JSON.stringify(page.tree).matchAll(/"dataFw":"([\w-]+)"/g)).some((m) =>
-      matchesSelection(m[1], framework),
-    )
 
   return (
     <div className="mx-auto flex w-[min(1400px,100%-2rem)] gap-10 pt-10">
       {groups && (
-        <aside className="sticky top-24 hidden h-[calc(100vh-7rem)] w-60 shrink-0 overflow-y-auto pr-2 lg:block">
+        <aside className="sticky top-20 hidden h-[calc(100vh-6rem)] w-60 shrink-0 overflow-y-auto pr-2 lg:block">
           <Sidebar groups={groups} current={entry.path} />
         </aside>
       )}
-      <main className="min-w-0 flex-1">
+      <main id="main" className="min-w-0 flex-1">
         {post && <BlogPostHeader post={post} />}
+        {!isBlogIndex && (
+          <div className="mx-auto max-w-3xl">
+            <PageActions path={entry.path} />
+          </div>
+        )}
         <article className={isBlogIndex ? '' : 'doc mx-auto max-w-3xl'}>
-          {noneVisible && (
-            <p className="my-4 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm">
-              No sections for this framework on this page. Pick <strong>All</strong> or open the
-              framework guide from the sidebar.
-            </p>
-          )}
           {isBlogIndex ? <BlogIndex /> : <Markdown tree={page.tree} />}
         </article>
         {post && <BlogRelated post={post} />}
@@ -93,7 +84,7 @@ export function DocPage({ entry, page }: { entry: ContentEntry; page: RenderedMa
         )}
       </main>
       {!isBlogIndex && (
-        <aside className="sticky top-24 hidden h-[calc(100vh-7rem)] w-56 shrink-0 overflow-y-auto xl:block">
+        <aside className="sticky top-20 hidden h-[calc(100vh-6rem)] w-56 shrink-0 overflow-y-auto xl:block">
           <Toc items={page.toc} />
         </aside>
       )}

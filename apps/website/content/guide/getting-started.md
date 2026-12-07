@@ -1,5 +1,5 @@
 ---
-title: Getting started
+title: 'Getting started: install and first request'
 description: Install tanstack-fetch and make your first typed request with React Query or Vue Query. Shared client setup, errors, and next steps.
 ---
 

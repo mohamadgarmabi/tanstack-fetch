@@ -1,5 +1,5 @@
 ---
-title: React API
+title: 'React API: FetchProvider, useFetch, useSse'
 description: React API reference for tanstack-fetch — FetchProvider, useFetch, useSse, and useWs options and return values.
 ---
 

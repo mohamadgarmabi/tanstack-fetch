@@ -122,7 +122,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   /* Nested inside the nav's backdrop root, so blur can't see the page — stay opaque. */
-  background: linear-gradient(180deg, #18181b, #111113);
+  background: var(--card);
   box-shadow:
     var(--fx-glass-edge),
     0 24px 60px rgba(0, 0, 0, 0.55);
@@ -505,89 +505,6 @@
 }
 
 /* home/HomeReleases.vue */
-.hero-releases {
-  position: relative;
-  margin-top: clamp(2.5rem, 6vw, 4rem);
-}
-
-.hero-releases-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.85rem;
-}
-
-.hero-releases-title {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 176, 106, 0.85);
-}
-
-.hero-releases-nav {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.hero-releases-nav button {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: inherit;
-  cursor: pointer;
-  transition:
-    border-color 0.3s var(--fx-ease),
-    opacity 0.3s var(--fx-ease);
-}
-
-.hero-releases-nav button:hover:not(:disabled) {
-  border-color: rgba(255, 176, 106, 0.45);
-}
-
-.hero-releases-nav button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.hero-releases-nav svg,
-.hero-release-more svg {
-  width: 0.9rem;
-  height: 0.9rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.hero-releases-track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(15.5rem, calc((100% - 3 * 0.75rem) / 4));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0.25rem 0.1rem 0.6rem;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  mask-image: linear-gradient(90deg, #000 92%, transparent);
-}
-
-.hero-releases-track::-webkit-scrollbar {
-  display: none;
-}
-
-.hero-releases-track li {
-  scroll-snap-align: start;
-}
 
 .hero-release {
   display: flex;
@@ -617,75 +534,13 @@
   outline-offset: 3px;
 }
 
-.hero-release.is-latest {
-  border-color: rgba(255, 176, 106, 0.3);
-  background: linear-gradient(160deg, rgba(255, 122, 24, 0.12), rgba(255, 255, 255, 0.02));
-}
-
-.hero-release-top {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-}
-
-.hero-release-version {
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  background: rgba(255, 122, 24, 0.16);
-  color: #ffb06a;
-  font-family: var(--vp-font-family-mono);
-  font-weight: 600;
-}
-
-.hero-release-new {
-  color: #ffb06a;
-  font-weight: 600;
-}
-
-.hero-release-top time {
-  margin-left: auto;
-  opacity: 0.55;
-}
-
 .hero-release strong {
   font-size: 0.98rem;
   line-height: 1.3;
 }
 
-.hero-release-text {
-  flex: 1;
-  font-size: 0.83rem;
-  line-height: 1.5;
-  opacity: 0.68;
-}
-
-.hero-release-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #ffb06a;
-}
-
-.hero-release:hover .hero-release-more svg {
-  transform: translateX(2px);
-}
-
-.hero-release-more svg {
-  transition: transform 0.3s var(--fx-ease);
-}
-
-@media (max-width: 640px) {
-  .hero-releases-track {
-    grid-auto-columns: 82%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-release,
-  .hero-release-more svg {
+  .hero-release {
     transition: none;
   }
 
@@ -780,13 +635,13 @@
 
 .lamp-beam-fade {
   position: absolute;
-  background: linear-gradient(180deg, transparent, #09090b);
+  background: linear-gradient(180deg, transparent, var(--background));
 }
 
 .lamp-beam-fade-y {
   inset: auto 0 0;
   height: 55%;
-  background: linear-gradient(180deg, transparent, #09090b 88%);
+  background: linear-gradient(180deg, transparent, var(--background) 88%);
   mask-image: linear-gradient(to top, black, transparent);
   -webkit-mask-image: linear-gradient(to top, black, transparent);
 }
@@ -794,7 +649,7 @@
 .lamp-beam-left .lamp-beam-fade-x {
   inset: 0 auto 0 0;
   width: 55%;
-  background: #09090b;
+  background: var(--background);
   mask-image: linear-gradient(to right, black, transparent);
   -webkit-mask-image: linear-gradient(to right, black, transparent);
 }
@@ -802,7 +657,7 @@
 .lamp-beam-right .lamp-beam-fade-x {
   inset: 0 0 0 auto;
   width: 55%;
-  background: #09090b;
+  background: var(--background);
   mask-image: linear-gradient(to left, black, transparent);
   -webkit-mask-image: linear-gradient(to left, black, transparent);
 }
