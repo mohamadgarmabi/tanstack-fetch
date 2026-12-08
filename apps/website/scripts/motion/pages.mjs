@@ -77,10 +77,10 @@ const PAGES = [
   ['examples/sse.md', 'Live demo', 'SSE', 'live demos', ['api.sse', 'useSse', 'Last-Event-ID'], A.amber],
   ['examples/upload.md', 'Live demo', 'Upload & download', 'progress', ['api.upload', 'onUploadProgress', 'onDownloadProgress'], A.amber],
   ['examples/devtools.md', 'Live demo', 'DevTools', 'preview', ['setupDevtools', 'call graph', 'SSE events'], A.olive],
-  ['packages.md', 'Open source', 'npm packages', 'by Mohammad Garmabi', ['tanstack-fetch', 'vite-plugin-react-splash', 'SSE hooks'], A.amber, [
+  ['packages.md', 'Open source', 'npm packages', 'by Mohammad Garmabi', ['tanstack-fetch', 'tanstack-fetch-mcp', 'vite-plugin-react-splash'], A.amber, [
     '$ npm i tanstack-fetch',
     '$ npm i vite-plugin-react-splash',
-    '$ npm i sse-shared-worker-react-hook',
+    '$ npm i tanstack-fetch-mcp',
     '$ npm i react-providers-tree',
     '$ npm i image-auth',
   ]],

@@ -7,13 +7,9 @@ const packages = [
   'tanstack-fetch-mcp',
   'vite-plugin-react-splash',
   'url-validation-query',
-  'sse-shared-worker-react-hook',
   'react-video-capture',
-  'react-performanalyzer',
-  'sse-crossframework',
   'image-auth',
   'react-providers-tree',
-  'frontend-stack-cli',
 ]
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')

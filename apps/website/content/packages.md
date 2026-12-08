@@ -1,10 +1,10 @@
 ---
 title: npm packages by Mohammad Garmabi
-description: Download stats for npm packages by Mohammad Garmabi — tanstack-fetch, vite-plugin-react-splash, SSE hooks, and more.
+description: Download stats for npm packages by Mohammad Garmabi — tanstack-fetch, tanstack-fetch-mcp, vite-plugin-react-splash, and more.
 head:
   - - meta
     - name: keywords
-      content: Mohammad Garmabi npm, tanstack-fetch downloads, npm packages Mohammad Garmabi, mohammad.garmabi, 429, SSR, SSE
+      content: Mohammad Garmabi npm, tanstack-fetch downloads, npm packages Mohammad Garmabi, mohammad.garmabi, tanstack-fetch-mcp, vite-plugin-react-splash
 ---
 
 # npm packages
