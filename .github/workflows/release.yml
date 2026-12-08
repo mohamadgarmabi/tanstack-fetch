@@ -79,12 +79,30 @@ jobs:
           fi
 
       - name: Publish to npm via OIDC
+        id: publish
         if: steps.version.outputs.should_publish == 'true'
         working-directory: packages/tanstack-fetch
-        run: npm publish --access public --ignore-scripts
+        run: |
+          # npm stages a publish before `npm view` can see it, so a second run started by a quick
+          # follow-up push can pass the check above and then hit 409 "previously staged" (or 403
+          # "cannot publish over the previously published versions"). The version is already
+          # out in that case: skip instead of failing, and leave the GitHub Release to that run.
+          set +e
+          OUTPUT="$(npm publish --access public --ignore-scripts 2>&1)"
+          STATUS=$?
+          set -e
+          echo "$OUTPUT"
+          if [ "$STATUS" -eq 0 ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          elif echo "$OUTPUT" | grep -qiE "E409|previously staged|cannot publish over the previously published"; then
+            echo "::notice::This version was already published or staged by another run; skipping."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          else
+            exit "$STATUS"
+          fi
 
       - name: Create GitHub Release from CHANGELOG
-        if: steps.version.outputs.should_publish == 'true'
+        if: steps.publish.outputs.published == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

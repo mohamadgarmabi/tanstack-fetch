@@ -40,7 +40,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "tanstack-fetch": "./dist/cli.js"
+    "tanstack-fetch": "dist/cli.js"
   },
   "exports": {
     ".": {
