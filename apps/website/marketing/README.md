@@ -44,3 +44,11 @@ Keep the project site as the canonical source. External versions should be adapt
 | TanStack Query WebSocket in React | Medium | https://medium.com/@sadboy7m/your-websocket-is-not-your-cache-real-time-react-with-tanstack-query-310ec0b326ee | 2026-11-30 |
 | TanStack Query SSE in React | DEV.to | https://dev.to/mwmdgmb/tanstack-query-sse-in-react-authenticated-live-updates-joj | 2026-11-30 |
 | TanStack Pacer + Query | Medium | https://medium.com/@sadboy7m/tanstack-pacer-tanstack-query-6-ways-to-control-when-your-api-calls-run-c1b01c89744a | 2026-11-29 |
+
+
+## Share one SSE connection across browser tabs
+
+- Canonical: https://mohamadgarmabi.github.io/tanstack-fetch/blog/share-sse-connection-across-tabs
+- DEV.to: [draft](./devto/tanstack-fetch-sse-shared-tabs.md)
+- Medium: [draft](./medium/tanstack-fetch-sse-shared-tabs.md)
+- Both drafts use the project-site article as the canonical source and retain npm / GitHub calls to action.
