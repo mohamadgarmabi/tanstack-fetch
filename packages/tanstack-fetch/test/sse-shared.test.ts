@@ -50,6 +50,9 @@ const createStream = () => {
       new Response(body, { status: 200, headers: { 'content-type': 'text/event-stream' } }),
     push: (id: number, data: unknown) =>
       controller.enqueue(encoder.encode(`id: ${id}\ndata: ${JSON.stringify(data)}\n\n`)),
+    /** A chat-style token with no `id:` line, so there is nothing to resume from. */
+    token: (data: unknown) =>
+      controller.enqueue(encoder.encode(`data: ${JSON.stringify(data)}\n\n`)),
     end: () => controller.close(),
   }
 }
@@ -139,6 +142,67 @@ describe('sse-shared plugin', () => {
     second.push(8, { n: 8 })
     await tick()
     expect(b).toEqual([7, 8])
+    subB.close()
+  })
+
+  it('does not send a POST stream without ids again when the leader leaves', async () => {
+    const first = createStream()
+    const fetchA = vi.fn().mockResolvedValue(first.response())
+    const fetchB = vi.fn().mockImplementation(async () => createStream().response())
+    const tabA = createSseTestClient(fetchA, { plugins: ['sse-shared'] })
+    const tabB = createSseTestClient(fetchB, { plugins: ['sse-shared'] })
+    let text = ''
+    const errors: Error[] = []
+    const body = { prompt: 'Say hello' }
+
+    const subA = tabA.sse<string>('/chat', { body, onMessage: () => undefined })
+    await tick()
+    tabB.sse<string>('/chat', {
+      body,
+      onMessage: (token) => (text += token),
+      onError: (error) => errors.push(error as Error),
+    })
+    await tick()
+    first.token('Hello')
+    first.token(' there')
+    await tick()
+
+    subA.close() // leader tab closes mid-answer
+    await tick(400)
+
+    expect(fetchB).not.toHaveBeenCalled() // the answer is not requested (and billed) twice
+    expect(text).toBe('Hello there')
+    expect(errors).toHaveLength(1)
+    expect(errors[0]?.name).toBe('SseLeaderLostError')
+  })
+
+  it('still resumes a POST stream that sends ids', async () => {
+    const first = createStream()
+    const second = createStream()
+    const fetchA = vi.fn().mockResolvedValue(first.response())
+    const fetchB = vi.fn().mockResolvedValue(second.response())
+    const tabA = createSseTestClient(fetchA, { plugins: ['sse-shared'] })
+    const tabB = createSseTestClient(fetchB, { plugins: ['sse-shared'] })
+    const b: number[] = []
+    const body = { prompt: 'Say hello' }
+
+    const subA = tabA.sse('/chat', { body, onMessage: () => undefined })
+    await tick()
+    const subB = tabB.sse<{ n: number }>('/chat', { body, onMessage: (d) => b.push(d.n) })
+    await tick()
+    first.push(3, { n: 3 })
+    await tick()
+
+    subA.close()
+    await tick()
+    expect(fetchB).toHaveBeenCalledTimes(1)
+    const init = fetchB.mock.calls[0]?.[1] as RequestInit
+    expect(init.method).toBe('POST')
+    expect(new Headers(init.headers).get('last-event-id')).toBe('3')
+
+    second.push(4, { n: 4 })
+    await tick()
+    expect(b).toEqual([3, 4])
     subB.close()
   })
 

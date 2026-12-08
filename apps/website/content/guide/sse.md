@@ -78,6 +78,7 @@ How it works:
 
 - One tab holds a [Web Lock](https://developer.mozilla.org/docs/Web/API/Web_Locks_API) for the stream and opens the real connection. The other tabs get its `open`, events, error and close over a `BroadcastChannel`.
 - When that tab closes or its last subscriber leaves, the browser hands the lock to the next tab, which reconnects with `Last-Event-ID` from the last event. With `sse-resume`, no event is lost.
+- Handover resumes only when the server sends `id:` lines. A GET stream without ids is simply opened again. A stream with a body (for example a POST chat answer) without ids is not sent again, because the server would start over and the tabs would show the answer twice: every tab gets `onError` with `error.name === 'SseLeaderLostError'` (since 2.3.1). Show a "Connection interrupted. Retry?" message for it.
 - No worker file: nothing to copy into `public/`, no bundler setup, and it works on Chrome for Android, which has no `SharedWorker`. The connection runs in a normal tab, so `getToken`, refresh token, interceptors, mocks and DevTools work as usual.
 - Subscribers in the same tab share it too: two components on one stream open one connection.
 - A 4xx or a server close ends the stream for every tab, like a normal connection. No tab reconnects.

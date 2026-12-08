@@ -11,13 +11,13 @@ license: MIT
 metadata:
   author: Mohammad Garmabi
   package: tanstack-fetch
-  version: '2.3.0'
+  version: '2.3.1'
   docs: https://mohamadgarmabi.github.io/tanstack-fetch/
   npm: https://www.npmjs.com/package/tanstack-fetch
   llm: https://mohamadgarmabi.github.io/tanstack-fetch/llms.txt
 ---
 
-# tanstack-fetch (v2.3.0)
+# tanstack-fetch (v2.3.1)
 
 Typed Fetch client shaped for TanStack Query. Not an official TanStack package.
 

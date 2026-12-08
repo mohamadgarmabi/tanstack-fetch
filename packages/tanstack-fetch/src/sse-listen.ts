@@ -110,6 +110,8 @@ const listenShared = <T>(
           return listenSse({ ...args, requestOptions: { ...shared, headers } }, leaderHandlers)
         },
         signal,
+        // Repeating a GET is harmless; a request with a body only resumes with Last-Event-ID.
+        { reconnectWithoutId: shared.body === undefined },
       ) ?? listenSse(args, handlers)
   })
 

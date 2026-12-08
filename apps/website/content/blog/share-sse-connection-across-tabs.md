@@ -80,6 +80,8 @@ There is no worker. One tab becomes the **leader** and holds the real connection
 3. It relays the stream's open, events, error and close over a [`BroadcastChannel`](https://developer.mozilla.org/docs/Web/API/BroadcastChannel). Every other tab delivers them to its own subscribers.
 4. When the leader tab closes, crashes or stops listening, the browser releases the lock and gives it to the next tab in the queue. That tab reconnects with `Last-Event-ID` set to the last event it saw, so with `sse-resume` the server resends anything missed.
 
+Handover only resumes when the server sends `id:` lines. A GET stream without ids is just opened again, which is harmless. A stream with a body, like a POST chat answer, is different: sending it again would make the server start the answer over and bill it twice. Since 2.3.1 such a stream is not sent again; every tab gets `onError` with `error.name === 'SseLeaderLostError'`, so you can show a "Connection interrupted. Retry?" message.
+
 ```
 Tab 1 (leader) ──── GET /orders/stream ────▶ server
    │  BroadcastChannel

@@ -1,4 +1,4 @@
-# tanstack-fetch v2.3.0
+# tanstack-fetch v2.3.1
 
 > Typed Fetch client designed for TanStack Query. Return data, throw `FetchError`, honor `AbortSignal`. TanStack Start, React, Remix, Vue/Nuxt, Solid, SolidStart, Angular, Svelte/SvelteKit. SSR, SSE, WebSocket, WebTransport, NDJSON streams, upload, tRPC, DevTools, API mocks.
 
@@ -23,7 +23,7 @@ Agent resources:
 
 ## Version
 
-**2.3.0** — `sse-shared` plugin: `plugins: ['sse-resume', 'sse-shared']` gives one SSE connection per stream across browser tabs and components (Web Locks leader + `BroadcastChannel`, no worker file, next tab takes over with `Last-Event-ID`). Only `api.sse` with handlers and `useSse`; HTTP, tRPC, `ws`, `stream` are never shared. Falls back to a normal connection without Web Locks (/guide/sse#share-one-connection-across-tabs).
+**2.3.0** — `sse-shared` plugin: `plugins: ['sse-resume', 'sse-shared']` gives one SSE connection per stream across browser tabs and components (Web Locks leader + `BroadcastChannel`, no worker file, next tab takes over with `Last-Event-ID`; a POST stream without `id:` lines is not resent and fails with `SseLeaderLostError` instead, since 2.3.1). Only `api.sse` with handlers and `useSse`; HTTP, tRPC, `ws`, `stream` are never shared. Falls back to a normal connection without Web Locks (/guide/sse#share-one-connection-across-tabs).
 
 **2.2.1** — bug fixes, no new API. Relative `baseUrl` (`'/api'`) resolves against `location.href` in the browser (server needs an absolute base). `createTRPCFetch(api)` works from the published package. Errors thrown in `onResponse` / `onResponseError` are rethrown as-is (not `NETWORK_ERROR`, never retried); `abort(reason)` is never retried; `drop` in `onRequest` rejects with `FetchError` `REQUEST_DROPPED`; FormData drops inherited `content-type`; `onServerError` runs for non-500 5xx even with `onStatus[500]`. SSE: drops and network errors go through `onSseError` → `onSseReconnect`; `sse-resume` reconnects after drops / 5xx (1s) with `Last-Event-ID`; SSE `body` is sent (`POST` by default with a body); spec-compliant parser. WebSocket `reconnect.retries` resets only after 5s open. Vue `useSse` / `useWs` connect only in the browser; Svelte `setFetchClient` has no server-side module fallback (use component context or `api.server.ts`). DevTools: no HTML injection, unique entry ids. tRPC keeps `baseUrl` paths and throws on relative URLs on the server. CLI `migrate` imports `api`, handles `.json<T>()`, keeps `'use client'` first; `generate` quotes keys and merges path-level params (/blog/tanstack-fetch-2-2-1).
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.1
+
+Bug-fix release for `sse-shared`. No breaking changes.
+
+### Fixed
+
+- `sse-shared`: when the leader tab closed during a stream with a request body (e.g. a POST chat answer) whose events carry no `id:` lines, the next tab sent the same request again without `Last-Event-ID`. The server restarted the answer, the other tabs appended it after the text they already showed ("Hello thereHello there friend"), and the request was billed twice. Such a stream is no longer sent again: every tab gets an error named `SseLeaderLostError` through `onError`, so the app can offer a retry
+- GET streams still reconnect after a handover as before, and streams with a body that send `id:` lines still resume with `Last-Event-ID`
+
 ## 2.3.0
 
 One SSE connection for every browser tab. No breaking changes. See [the walkthrough](https://mohamadgarmabi.github.io/tanstack-fetch/blog/share-sse-connection-across-tabs).

@@ -118,7 +118,7 @@ Drops `ping` and `heartbeat` events, reconnects after network errors, mid-stream
 
 ### `createSseSharedInterceptor()`
 
-Since 2.3.0. A marker with no hooks. When it is in the list, `api.sse(path, { onMessage })` and `useSse` share one connection per stream across tabs and components: one tab holds a Web Lock and relays events over a `BroadcastChannel`; the next tab takes over with `Last-Event-ID` when it leaves. No worker file. See [Share one connection across tabs](/guide/sse#share-one-connection-across-tabs).
+Since 2.3.0. A marker with no hooks. When it is in the list, `api.sse(path, { onMessage })` and `useSse` share one connection per stream across tabs and components: one tab holds a Web Lock and relays events over a `BroadcastChannel`; the next tab takes over with `Last-Event-ID` when it leaves. A stream with a body and no `id:` lines is not sent again; it fails in every tab with `SseLeaderLostError` (since 2.3.1). No worker file. See [Share one connection across tabs](/guide/sse#share-one-connection-across-tabs).
 
 ### `pluginFactories` and `resolvePlugins`
 
