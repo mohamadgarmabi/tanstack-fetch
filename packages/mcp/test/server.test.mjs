@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import test from "node:test";
@@ -36,6 +37,10 @@ test("MCP server initializes and exposes its public tools", async () => {
     }) + "\n");
     await waitFor('"id":1');
 
+    // serverInfo.version comes from package.json, so the two can't drift apart
+    const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    assert.ok(output.includes(`"version":"${version}"`), `serverInfo.version should be ${version}`);
+
     child.stdin.write(JSON.stringify({
       jsonrpc: "2.0",
       method: "notifications/initialized",
@@ -60,6 +65,15 @@ test("MCP server initializes and exposes its public tools", async () => {
     ]) {
       assert.ok(output.includes(name), `Missing MCP tool: ${name}`);
     }
+
+    child.stdin.write(JSON.stringify({
+      jsonrpc: "2.0",
+      id: 3,
+      method: "tools/call",
+      params: { name: "get_usage_example", arguments: { topic: "sse" } },
+    }) + "\n");
+    await waitFor('"id":3');
+    assert.ok(output.includes("sse-shared"), "SSE example should mention the sse-shared plugin");
   } finally {
     child.kill();
     await Promise.race([once(child, "exit"), delay(1000)]);

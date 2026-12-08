@@ -7,12 +7,12 @@
     "url": "https://github.com/mohamadgarmabi/tanstack-fetch",
     "source": "github"
   },
-  "version": "0.1.3",
+  "version": "0.1.4",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tanstack-fetch-mcp",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "transport": {
         "type": "stdio"
       }
