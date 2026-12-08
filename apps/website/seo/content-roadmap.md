@@ -176,14 +176,27 @@
 
 ## Added 2026-11-16 — TanStack Query error handling (done)
 
-| Field               | Value                                                                                                                       |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Status**          | ✅ Done — `/blog/tanstack-query-error-handling-fetch`                                                                       |
-| **Primary keyword** | tanstack query error handling                                                                                               |
-| **Secondary**       | TanStack Query error handling fetch (P0); TypeScript fetch error handling; fetch client typed HTTP errors                   |
-| **Why**             | SERPs for "tanstack query fetch instead of axios" are dominated by the "fetch does not throw on 4xx/5xx" pain point         |
-| **Internal links**  | ↔ `/guide/errors` (Related), → `/api/errors`, `/recipes/refresh-token`, `/recipes/rate-limit`, retry post, comparison       |
-| **Note**            | Blog = problem-first tutorial; `/guide/errors` stays the reference page for "TypeScript fetch error handling"               |
+| Field               | Value                                                                                                                 |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Status**          | ✅ Done — `/blog/tanstack-query-error-handling-fetch`                                                                 |
+| **Primary keyword** | tanstack query error handling                                                                                         |
+| **Secondary**       | TanStack Query error handling fetch (P0); TypeScript fetch error handling; fetch client typed HTTP errors             |
+| **Why**             | SERPs for "tanstack query fetch instead of axios" are dominated by the "fetch does not throw on 4xx/5xx" pain point   |
+| **Internal links**  | ↔ `/guide/errors` (Related), → `/api/errors`, `/recipes/refresh-token`, `/recipes/rate-limit`, retry post, comparison |
+| **Note**            | Blog = problem-first tutorial; `/guide/errors` stays the reference page for "TypeScript fetch error handling"         |
+
+## Added 2026-12-08 — Cross-tab SSE (`sse-shared` plugin)
+
+| Field               | Value                                                                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pages**           | `/blog/share-sse-connection-across-tabs` (tutorial), `/guide/sse#share-one-connection-across-tabs` (reference), `/guide/plugins`, `/api/plugins`                     |
+| **Primary keyword** | share SSE connection across tabs                                                                                                                                     |
+| **Secondary**       | SSE multiple tabs connection limit; SharedWorker SSE alternative; BroadcastChannel SSE                                                                               |
+| **Intent**          | informational (problem: 6 HTTP/1.1 connections per domain across tabs) → product answer `plugins: ['sse-shared']`                                                    |
+| **Positioning**     | Honest: SharedWorker is a valid approach; the plugin's advantages are no worker file, Chrome for Android, and the full client (getToken, interceptors) in the leader |
+| **Internal links**  | guide/sse ↔ tutorial; plugins tables → tutorial; `/recipes/sse-resume` and the SSE + Query live-updates post → tutorial                                              |
+| **Social**          | X launch video `x-sse-shared` (1920×1080, 18s) from `scripts/motion`, plus the blog cover `blog-sse-shared`                                                          |
+| **Note**            | Ships in 2.3.0; the post pins `npm install tanstack-fetch@2.3.0`                                                    |
 
 ## Prioritized page plan (one primary keyword each)
 

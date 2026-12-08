@@ -152,4 +152,5 @@ You don't need the plugin to resume: `api.sse` sends `Last-Event-ID` on every re
 - [SSE](/guide/sse): `api.sse`, `useSse` and POST streams
 - [Plugin API](/api/plugins): `createSseResumeInterceptor` and the SSE hooks
 - [EventSource auth headers](/recipes/eventsource-auth-headers)
+- [Share one SSE connection across tabs](/blog/share-sse-connection-across-tabs): `sse-shared` hands over to the next tab with `Last-Event-ID`
 - [Realtime example](/examples/realtime)

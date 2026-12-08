@@ -4,6 +4,17 @@ Index of platform drafts. Covers live under [`assets/`](./assets/) and on the si
 
 ---
 
+## 2.3.0 — `sse-shared` (one SSE connection for every tab): publish after `npm publish`
+
+Video: `public/images/x-sse-shared.mp4` (render: `scripts/motion/render.mjs x-sse-shared`)  
+Canonical: https://mohamadgarmabi.github.io/tanstack-fetch/blog/share-sse-connection-across-tabs
+
+| Platform | File |
+| --- | --- |
+| X (thread + single post + alt text) | [`social/sse-shared-x.md`](./social/sse-shared-x.md) |
+
+---
+
 ## 1.7.0 (Solid / Angular / Svelte + doctor) — ready to publish
 
 Cover: [`assets/blog-1-7-0-cover.jpg`](./assets/blog-1-7-0-cover.jpg)  

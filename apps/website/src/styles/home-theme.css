@@ -423,3 +423,35 @@
 .home-landing :is(.sc-files, .sc-nav, .home-install code) {
   overflow-y: hidden;
 }
+
+/* ---------- Phones: every call-to-action spans the column ---------- */
+
+@media (max-width: 640px) {
+  .home-landing .home-actions,
+  .home-landing .home-hero .home-actions,
+  .home-landing .home-close .home-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: none;
+  }
+
+  .home-landing .home-btn,
+  .home-landing .home-quick-side .home-btn {
+    width: 100%;
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .home-landing .hero-command {
+    display: flex;
+    width: 100%;
+  }
+
+  .home-landing .hero-command code {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

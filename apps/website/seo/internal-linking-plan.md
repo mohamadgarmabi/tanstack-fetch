@@ -111,12 +111,13 @@ introduction → getting-started → tanstack-query → why
 
 ## 5. SSE cluster
 
-| From                           | To                                                                                                                                                                                                |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/guide/sse`                   | `/guide/plugins` (`sse-resume`), `/guide/tanstack-query`, `/recipes/refresh-token`, proposed `/recipes/eventsource-auth-headers`, proposed `/recipes/sse-resume`, React/Vue SSE sections in blogs |
-| Proposed EventSource recipe    | `/guide/sse`, `/recipes/refresh-token`, `/guide/tanstack-query`                                                                                                                                   |
-| Proposed SSE resume recipe     | `/guide/sse`, `/guide/plugins`                                                                                                                                                                    |
-| Framework blogs (SSE sections) | Always link **up** to `/guide/sse`                                                                                                                                                                |
+| From                                     | To                                                                                                                                                                                                                                                   |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/guide/sse`                             | `/guide/plugins` (`sse-resume`), `/guide/tanstack-query`, `/recipes/refresh-token`, proposed `/recipes/eventsource-auth-headers`, proposed `/recipes/sse-resume`, React/Vue SSE sections in blogs                                                    |
+| Proposed EventSource recipe              | `/guide/sse`, `/recipes/refresh-token`, `/guide/tanstack-query`                                                                                                                                                                                      |
+| Proposed SSE resume recipe               | `/guide/sse`, `/guide/plugins`                                                                                                                                                                                                                       |
+| Framework blogs (SSE sections)           | Always link **up** to `/guide/sse`                                                                                                                                                                                                                   |
+| `/blog/share-sse-connection-across-tabs` | Up to `/guide/sse#share-one-connection-across-tabs`; `/recipes/sse-resume`, `/recipes/eventsource-auth-headers`, `/guide/mocking`, `/guide/plugins`; linked from `/guide/sse`, `/guide/plugins`, `/recipes/sse-resume` and the SSE live-updates post |
 
 ---
 

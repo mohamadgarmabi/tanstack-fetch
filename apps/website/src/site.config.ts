@@ -203,6 +203,10 @@ export const sidebar: Record<string, SidebarItem[]> = {
       collapsed: true,
       items: [
         {
+          text: '2.3.0 — one SSE connection for every tab',
+          link: '/blog/share-sse-connection-across-tabs',
+        },
+        {
           text: '2.2.1 — SSE reconnects · relative baseUrl · SSR safety',
           link: '/blog/tanstack-fetch-2-2-1',
         },
@@ -236,6 +240,7 @@ export const sidebar: Record<string, SidebarItem[]> = {
         { text: 'Upload', link: '/examples/upload' },
         { text: 'SSE', link: '/examples/sse' },
         { text: 'WebSocket · WebTransport · NDJSON', link: '/examples/realtime' },
+        { text: 'Real-world problems', link: '/examples/real-world' },
         { text: 'Cookbook — every feature', link: '/examples/cookbook' },
         { text: 'DevTools', link: '/examples/devtools' },
       ],

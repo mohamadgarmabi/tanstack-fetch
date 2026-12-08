@@ -29,6 +29,10 @@ export const KEYWORDS = [
   'MSW alternative',
   'mock SSE',
   'mock WebSocket',
+  'share SSE connection across tabs',
+  'SSE multiple tabs',
+  'SharedWorker alternative',
+  'BroadcastChannel SSE',
   'Mohammad Garmabi LinkedIn',
   'mohammad garmabi linkedin',
 ].join(', ')

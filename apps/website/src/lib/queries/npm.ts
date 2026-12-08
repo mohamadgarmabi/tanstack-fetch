@@ -63,37 +63,41 @@ const downloadsRange = (days: number) => {
   return `${formatDay(start)}:${formatDay(end)}`
 }
 
+type DownloadsRange = {
+  downloads?: { day: string; downloads: number }[]
+}
+
+const getJson = <T>(url: string): Promise<T | null> =>
+  fetch(url)
+    .then((r) => (r.ok ? (r.json() as Promise<T>) : null))
+    // CORS-less 429s and network errors reject: fall back to the snapshot instead of failing
+    .catch(() => null)
+
 const fetchTotalDownloads = async (name: string, createdAt: string) => {
   const end = Date.now() - DAY
   const chunk = 500 * DAY
   let total = 0
   for (let start = new Date(createdAt).getTime(); start <= end; start += chunk) {
     const stop = Math.min(start + chunk - DAY, end)
-    const response = await fetch(
+    const point = await getJson<DownloadsPoint>(
       `https://api.npmjs.org/downloads/point/${formatDay(new Date(start))}:${formatDay(new Date(stop))}/${name}`,
     )
-    if (!response.ok) continue
-    const point = (await response.json()) as DownloadsPoint
-    total += point.downloads ?? 0
+    total += point?.downloads ?? 0
   }
   return total
 }
 
 const fetchPackageRow = async (pkg: NpmPackageRow): Promise<NpmPackageRow> => {
-  const [daily, weekly, monthly, meta] = await Promise.all([
-    fetch(`https://api.npmjs.org/downloads/point/${downloadsRange(1)}/${pkg.name}`).then((r) =>
-      r.ok ? r.json() : { downloads: pkg.daily },
+  // One range request gives the last 30 days; daily and weekly are its tail.
+  const [range, meta] = await Promise.all([
+    getJson<DownloadsRange>(
+      `https://api.npmjs.org/downloads/range/${downloadsRange(30)}/${pkg.name}`,
     ),
-    fetch(`https://api.npmjs.org/downloads/point/${downloadsRange(7)}/${pkg.name}`).then((r) =>
-      r.ok ? r.json() : { downloads: pkg.weekly },
-    ),
-    fetch(`https://api.npmjs.org/downloads/point/${downloadsRange(30)}/${pkg.name}`).then((r) =>
-      r.ok ? r.json() : { downloads: pkg.monthly },
-    ),
-    fetch(`https://registry.npmjs.org/${pkg.name}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null),
+    getJson<RegistryMeta>(`https://registry.npmjs.org/${pkg.name}`),
   ])
+  const days = range?.downloads
+  const sumLast = (count: number) =>
+    days?.length ? days.slice(-count).reduce((sum, day) => sum + day.downloads, 0) : undefined
 
   const registryLatest = meta?.['dist-tags']?.latest ?? pkg.version
   const version = compareSemver(pkg.version, registryLatest) > 0 ? pkg.version : registryLatest
@@ -105,10 +109,10 @@ const fetchPackageRow = async (pkg: NpmPackageRow): Promise<NpmPackageRow> => {
   return {
     name: pkg.name,
     version,
-    daily: (daily as DownloadsPoint).downloads ?? pkg.daily,
-    weekly: (weekly as DownloadsPoint).downloads ?? pkg.weekly,
-    monthly: (monthly as DownloadsPoint).downloads ?? pkg.monthly,
-    total,
+    daily: sumLast(1) ?? pkg.daily,
+    weekly: sumLast(7) ?? pkg.weekly,
+    monthly: sumLast(30) ?? pkg.monthly,
+    total: total || pkg.total,
     description: String(meta?.description ?? pkg.description).slice(0, 120),
   }
 }
@@ -146,7 +150,8 @@ export function useNpmPackages() {
   })
   const mounted = useMounted()
   return {
-    data: query.data ?? snapshot,
+    // The persisted cache can be newer than the prerendered HTML: keep the snapshot for the hydration render
+    data: mounted ? (query.data ?? snapshot) : snapshot,
     loading: mounted && query.isFetching,
     live: mounted && !query.isPlaceholderData && !query.isError,
     error: query.isError
@@ -164,7 +169,9 @@ export function useNpmPackageStats(packageName: string) {
     queryFn: () => fetchPackageRow(snapshotRow(packageName)),
     placeholderData: () => snapshotRow(packageName),
   })
-  return { pkg: data ?? snapshotRow(packageName) }
+  const mounted = useMounted()
+  // The persisted cache can be newer than the prerendered HTML: keep the snapshot for the hydration render
+  return { pkg: (mounted && data) || snapshotRow(packageName) }
 }
 
 export function formatCount(value: number) {

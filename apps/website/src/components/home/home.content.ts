@@ -20,6 +20,13 @@ const STACKBLITZ_BASE =
 // Newest first. The hero badge shows releases[0]; add the new release here with its blog post.
 const releases: ReleaseItem[] = [
   {
+    version: '2.3.0',
+    title: 'One SSE connection for every tab',
+    text: "Add 'sse-shared' to plugins and every tab shares one SSE connection. No worker file, and the next tab takes over when the first one closes.",
+    date: '2026-12-08',
+    href: '/blog/share-sse-connection-across-tabs',
+  },
+  {
     version: '2.2.1',
     title: 'Bug-fix release · 31 fixes',
     text: 'Relative baseUrl works again, createTRPCFetch(api) works from npm, SSE reconnects after drops, no SSR client leaks in Svelte, and a DevTools XSS fix.',
@@ -1318,7 +1325,10 @@ const footerColumns: FooterColumn[] = [
       { label: 'Agent skill', href: '/guide/skill' },
       { label: 'MCP server', href: '/guide/mcp' },
       { label: 'llms.txt', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/llms.txt' },
-      { label: 'llms-full.txt', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/llms-full.txt' },
+      {
+        label: 'llms-full.txt',
+        href: 'https://mohamadgarmabi.github.io/tanstack-fetch/llms-full.txt',
+      },
       { label: 'agents.json', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/agents.json' },
       { label: 'AGENTS.md', href: 'https://mohamadgarmabi.github.io/tanstack-fetch/AGENTS.md' },
     ],

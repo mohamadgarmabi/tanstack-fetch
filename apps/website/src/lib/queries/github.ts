@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import snapshotJson from '../../../data/github-repo.json'
 import { queryKeys } from './keys'
+import { useMounted } from './use-mounted'
 
 type RepoSnapshot = {
   repo: string
@@ -38,5 +39,7 @@ export function useGithubStars(owner = 'mohamadgarmabi', repo = 'tanstack-fetch'
   })
   // placeholderData is dropped on error (e.g. GitHub's 403 rate limit): keep the snapshot.
   const fallback = name === snapshot.repo ? snapshot.stars : null
-  return { stars: data?.stars ?? fallback, repo: name }
+  // Same text as the prerendered HTML until hydration is done.
+  const mounted = useMounted()
+  return { stars: (mounted ? data?.stars : null) ?? fallback, repo: name }
 }

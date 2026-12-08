@@ -64,7 +64,11 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["/guide/why", "/guide/tanstack-query", "/guide/introduction"],
+      "secondary_urls": [
+        "/guide/why",
+        "/guide/tanstack-query",
+        "/guide/introduction"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "high",
       "confidence": "high",
@@ -90,7 +94,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["/guide/tanstack-query", "/guide/getting-started"],
+      "secondary_urls": [
+        "/guide/tanstack-query",
+        "/guide/getting-started"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "high",
       "confidence": "high",
@@ -116,7 +123,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/tanstack-query",
-      "secondary_urls": ["/", "/guide/why"],
+      "secondary_urls": [
+        "/",
+        "/guide/why"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -142,7 +152,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/introduction",
-      "secondary_urls": ["/", "/guide/getting-started"],
+      "secondary_urls": [
+        "/",
+        "/guide/getting-started"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -168,7 +181,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/tanstack-query",
-      "secondary_urls": ["/guide/getting-started", "/guide/why"],
+      "secondary_urls": [
+        "/guide/getting-started",
+        "/guide/why"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -194,7 +210,11 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/react-axios-tanstack-fetch",
-      "secondary_urls": ["/", "/guide/react", "/guide/tanstack-query"],
+      "secondary_urls": [
+        "/",
+        "/guide/react",
+        "/guide/tanstack-query"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "high",
@@ -214,7 +234,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/introduction",
-      "secondary_urls": ["/guide/tanstack-query"],
+      "secondary_urls": [
+        "/guide/tanstack-query"
+      ],
       "recommended_action": "monitor",
       "cannibalization_risk": "low",
       "confidence": "low",
@@ -240,7 +262,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/errors",
-      "secondary_urls": ["/api/errors", "/guide/tanstack-query"],
+      "secondary_urls": [
+        "/api/errors",
+        "/guide/tanstack-query"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -266,7 +291,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/tanstack-query",
-      "secondary_urls": ["/", "/guide/why"],
+      "secondary_urls": [
+        "/",
+        "/guide/why"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -292,7 +320,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["/guide/why", "/guide/comparison"],
+      "secondary_urls": [
+        "/guide/why",
+        "/guide/comparison"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "high",
       "confidence": "high",
@@ -322,7 +353,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/comparison",
-      "secondary_urls": ["/guide/migrate", "/blog/react-axios-tanstack-fetch"],
+      "secondary_urls": [
+        "/guide/migrate",
+        "/blog/react-axios-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "high",
@@ -348,7 +382,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/comparison",
-      "secondary_urls": ["/guide/migrate"],
+      "secondary_urls": [
+        "/guide/migrate"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -374,7 +410,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/comparison",
-      "secondary_urls": ["/guide/migrate"],
+      "secondary_urls": [
+        "/guide/migrate"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -399,7 +437,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/comparison",
-      "secondary_urls": ["/blog/nuxt-ofetch-tanstack-fetch", "/blog/vue-ofetch-tanstack-fetch"],
+      "secondary_urls": [
+        "/blog/nuxt-ofetch-tanstack-fetch",
+        "/blog/vue-ofetch-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -425,7 +466,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/comparison",
-      "secondary_urls": ["/guide/migrate"],
+      "secondary_urls": [
+        "/guide/migrate"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -445,7 +488,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/comparison",
-      "secondary_urls": ["/guide/migrate"],
+      "secondary_urls": [
+        "/guide/migrate"
+      ],
       "recommended_action": "monitor",
       "cannibalization_risk": "low",
       "confidence": "low",
@@ -470,7 +515,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/react-axios-tanstack-fetch",
-      "secondary_urls": ["/guide/comparison", "/guide/react"],
+      "secondary_urls": [
+        "/guide/comparison",
+        "/guide/react"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "high",
@@ -495,7 +543,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/nextjs-fetch-tanstack-fetch",
-      "secondary_urls": ["/guide/ssr", "/guide/migrate"],
+      "secondary_urls": [
+        "/guide/ssr",
+        "/guide/migrate"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "high",
@@ -520,7 +571,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/blog/tanstack-fetch-1-6-3", "/guide/openapi"],
+      "secondary_urls": [
+        "/blog/tanstack-fetch-1-6-3",
+        "/guide/openapi"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -545,7 +599,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/guide/comparison"],
+      "secondary_urls": [
+        "/guide/comparison"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -570,7 +626,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/plugins",
-      "secondary_urls": ["/recipes/refresh-token", "/guide/configuration"],
+      "secondary_urls": [
+        "/recipes/refresh-token",
+        "/guide/configuration"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -596,7 +655,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["/guide/comparison", "/guide/why"],
+      "secondary_urls": [
+        "/guide/comparison",
+        "/guide/why"
+      ],
       "recommended_action": "monitor",
       "cannibalization_risk": "low",
       "confidence": "low",
@@ -622,7 +684,11 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["/guide/introduction", "/guide/getting-started", "/api/fetch-client"],
+      "secondary_urls": [
+        "/guide/introduction",
+        "/guide/getting-started",
+        "/api/fetch-client"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -647,7 +713,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["/guide/introduction"],
+      "secondary_urls": [
+        "/guide/introduction"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "high",
       "confidence": "high",
@@ -673,7 +741,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/introduction",
-      "secondary_urls": ["/"],
+      "secondary_urls": [
+        "/"
+      ],
       "recommended_action": "monitor",
       "cannibalization_risk": "low",
       "confidence": "low",
@@ -693,7 +763,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/openapi",
-      "secondary_urls": ["/guide/introduction", "/api/fetch-client"],
+      "secondary_urls": [
+        "/guide/introduction",
+        "/api/fetch-client"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -713,7 +786,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/api/fetch-client",
-      "secondary_urls": ["/guide/getting-started", "/blog/tanstack-fetch-1-6"],
+      "secondary_urls": [
+        "/guide/getting-started",
+        "/blog/tanstack-fetch-1-6"
+      ],
       "recommended_action": "create_new",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -733,7 +809,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/errors",
-      "secondary_urls": ["/api/errors"],
+      "secondary_urls": [
+        "/api/errors"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -753,7 +831,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/api/fetch-client",
-      "secondary_urls": ["/blog/tanstack-fetch-1-6"],
+      "secondary_urls": [
+        "/blog/tanstack-fetch-1-6"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -773,7 +853,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/getting-started",
-      "secondary_urls": ["/api/create-fetch", "/api/fetch-client"],
+      "secondary_urls": [
+        "/api/create-fetch",
+        "/api/fetch-client"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -793,7 +876,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/plugins",
-      "secondary_urls": ["/guide/configuration", "/recipes/refresh-token"],
+      "secondary_urls": [
+        "/guide/configuration",
+        "/recipes/refresh-token"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -813,7 +899,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["/guide/why"],
+      "secondary_urls": [
+        "/guide/why"
+      ],
       "recommended_action": "monitor",
       "cannibalization_risk": "low",
       "confidence": "low",
@@ -839,7 +927,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/sse",
-      "secondary_urls": ["/guide/tanstack-query", "/examples/sse"],
+      "secondary_urls": [
+        "/guide/tanstack-query",
+        "/examples/sse"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -865,7 +956,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/sse",
-      "secondary_urls": ["/guide/react", "/blog/react-axios-tanstack-fetch"],
+      "secondary_urls": [
+        "/guide/react",
+        "/blog/react-axios-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -885,7 +979,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/sse",
-      "secondary_urls": ["/guide/tanstack-query", "/blog/react-axios-tanstack-fetch"],
+      "secondary_urls": [
+        "/guide/tanstack-query",
+        "/blog/react-axios-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -911,7 +1008,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/sse",
-      "secondary_urls": ["/guide/plugins"],
+      "secondary_urls": [
+        "/guide/plugins"
+      ],
       "recommended_action": "create_new",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -931,7 +1030,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/sse",
-      "secondary_urls": ["/guide/plugins"],
+      "secondary_urls": [
+        "/guide/plugins"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -957,7 +1058,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": null,
-      "secondary_urls": ["/guide/sse", "/recipes/refresh-token"],
+      "secondary_urls": [
+        "/guide/sse",
+        "/recipes/refresh-token"
+      ],
       "recommended_action": "create_new",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1003,7 +1107,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/sse",
-      "secondary_urls": ["/guide/tanstack-query"],
+      "secondary_urls": [
+        "/guide/tanstack-query"
+      ],
       "recommended_action": "monitor",
       "cannibalization_risk": "low",
       "confidence": "low",
@@ -1043,7 +1149,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/sse",
-      "secondary_urls": ["/guide/tanstack-query"],
+      "secondary_urls": [
+        "/guide/tanstack-query"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1069,7 +1177,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": null,
-      "secondary_urls": ["/guide/sse"],
+      "secondary_urls": [
+        "/guide/sse"
+      ],
       "recommended_action": "create_new",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1089,7 +1199,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/sse",
-      "secondary_urls": ["/guide/plugins"],
+      "secondary_urls": [
+        "/guide/plugins"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1114,7 +1226,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/ssr",
-      "secondary_urls": ["/blog/nextjs-fetch-tanstack-fetch", "/examples/next-ssr"],
+      "secondary_urls": [
+        "/blog/nextjs-fetch-tanstack-fetch",
+        "/examples/next-ssr"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "high",
@@ -1140,7 +1255,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/ssr",
-      "secondary_urls": ["/blog/nextjs-fetch-tanstack-fetch"],
+      "secondary_urls": [
+        "/blog/nextjs-fetch-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1160,7 +1277,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/nextjs-fetch-tanstack-fetch",
-      "secondary_urls": ["/guide/ssr", "/recipes/refresh-token"],
+      "secondary_urls": [
+        "/guide/ssr",
+        "/recipes/refresh-token"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -1186,7 +1306,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/nextjs-fetch-tanstack-fetch",
-      "secondary_urls": ["/guide/ssr", "/guide/tanstack-query"],
+      "secondary_urls": [
+        "/guide/ssr",
+        "/guide/tanstack-query"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -1206,7 +1329,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/ssr",
-      "secondary_urls": ["/blog/nextjs-fetch-tanstack-fetch", "/guide/tanstack-query"],
+      "secondary_urls": [
+        "/blog/nextjs-fetch-tanstack-fetch",
+        "/guide/tanstack-query"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1231,7 +1357,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/ssr",
-      "secondary_urls": ["/examples/next-ssr"],
+      "secondary_urls": [
+        "/examples/next-ssr"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1251,7 +1379,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/nuxt-ofetch-tanstack-fetch",
-      "secondary_urls": ["/guide/vue", "/guide/ssr"],
+      "secondary_urls": [
+        "/guide/vue",
+        "/guide/ssr"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -1271,7 +1402,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/ssr",
-      "secondary_urls": ["/blog/nuxt-ofetch-tanstack-fetch", "/examples/nuxt-ssr"],
+      "secondary_urls": [
+        "/blog/nuxt-ofetch-tanstack-fetch",
+        "/examples/nuxt-ssr"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1317,7 +1451,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/nextjs-fetch-tanstack-fetch",
-      "secondary_urls": ["/guide/ssr"],
+      "secondary_urls": [
+        "/guide/ssr"
+      ],
       "recommended_action": "monitor",
       "cannibalization_risk": "low",
       "confidence": "low",
@@ -1337,7 +1473,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/angular-http-client-tanstack-fetch",
-      "secondary_urls": ["/guide/angular"],
+      "secondary_urls": [
+        "/guide/angular"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -1357,7 +1495,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/angular",
-      "secondary_urls": ["/blog/angular-http-client-tanstack-fetch"],
+      "secondary_urls": [
+        "/blog/angular-http-client-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -1377,7 +1517,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/angular-http-client-tanstack-fetch",
-      "secondary_urls": ["/guide/plugins", "/recipes/refresh-token"],
+      "secondary_urls": [
+        "/guide/plugins",
+        "/recipes/refresh-token"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1397,7 +1540,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/vue-ofetch-tanstack-fetch",
-      "secondary_urls": ["/guide/vue"],
+      "secondary_urls": [
+        "/guide/vue"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -1417,7 +1562,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/nuxt-ofetch-tanstack-fetch",
-      "secondary_urls": ["/guide/vue", "/guide/ssr"],
+      "secondary_urls": [
+        "/guide/vue",
+        "/guide/ssr"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -1437,7 +1585,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/solid-fetch-tanstack-fetch",
-      "secondary_urls": ["/guide/solid"],
+      "secondary_urls": [
+        "/guide/solid"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1457,7 +1607,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/svelte",
-      "secondary_urls": ["/blog/sveltekit-fetch-tanstack-fetch"],
+      "secondary_urls": [
+        "/blog/sveltekit-fetch-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "medium",
       "confidence": "medium",
@@ -1477,7 +1629,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/sveltekit-fetch-tanstack-fetch",
-      "secondary_urls": ["/guide/svelte", "/guide/ssr"],
+      "secondary_urls": [
+        "/guide/svelte",
+        "/guide/ssr"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1497,7 +1652,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/tanstack-start-router-tanstack-fetch",
-      "secondary_urls": ["/guide/tanstack-query", "/guide/trpc"],
+      "secondary_urls": [
+        "/guide/tanstack-query",
+        "/guide/trpc"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1517,7 +1675,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/tanstack-start-router-tanstack-fetch",
-      "secondary_urls": ["/guide/tanstack-query"],
+      "secondary_urls": [
+        "/guide/tanstack-query"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1537,7 +1697,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/errors",
-      "secondary_urls": ["/api/errors"],
+      "secondary_urls": [
+        "/api/errors"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1557,7 +1719,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/recipes/refresh-token",
-      "secondary_urls": ["/guide/plugins", "/guide/configuration"],
+      "secondary_urls": [
+        "/guide/plugins",
+        "/guide/configuration"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1577,7 +1742,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/recipes/refresh-token",
-      "secondary_urls": ["/guide/migrate", "/blog/react-axios-tanstack-fetch"],
+      "secondary_urls": [
+        "/guide/migrate",
+        "/blog/react-axios-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1623,7 +1791,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/recipes/rate-limit",
-      "secondary_urls": ["/guide/configuration", "/api/create-fetch"],
+      "secondary_urls": [
+        "/guide/configuration",
+        "/api/create-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1643,7 +1814,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/plugins",
-      "secondary_urls": ["/guide/configuration"],
+      "secondary_urls": [
+        "/guide/configuration"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1663,7 +1836,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/plugins",
-      "secondary_urls": ["/guide/configuration"],
+      "secondary_urls": [
+        "/guide/configuration"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1683,7 +1858,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/errors",
-      "secondary_urls": ["/api/errors"],
+      "secondary_urls": [
+        "/api/errors"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1703,7 +1880,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/configuration",
-      "secondary_urls": ["/guide/why", "/guide/errors"],
+      "secondary_urls": [
+        "/guide/why",
+        "/guide/errors"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1723,7 +1903,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/tanstack-query",
-      "secondary_urls": ["/", "/guide/why"],
+      "secondary_urls": [
+        "/",
+        "/guide/why"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1743,7 +1926,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/blog/tanstack-fetch-1-6-3", "/guide/openapi"],
+      "secondary_urls": [
+        "/blog/tanstack-fetch-1-6-3",
+        "/guide/openapi"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1763,7 +1949,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/blog/tanstack-fetch-1-6-3"],
+      "secondary_urls": [
+        "/blog/tanstack-fetch-1-6-3"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1823,7 +2011,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/guide/comparison"],
+      "secondary_urls": [
+        "/guide/comparison"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "low",
@@ -1843,7 +2033,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/blog/tanstack-fetch-1-7-0",
-      "secondary_urls": ["/guide/migrate"],
+      "secondary_urls": [
+        "/guide/migrate"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1863,7 +2055,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/guide/comparison"],
+      "secondary_urls": [
+        "/guide/comparison"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1883,7 +2077,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/blog/react-axios-tanstack-fetch"],
+      "secondary_urls": [
+        "/blog/react-axios-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1903,7 +2099,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/blog/nuxt-ofetch-tanstack-fetch", "/blog/vue-ofetch-tanstack-fetch"],
+      "secondary_urls": [
+        "/blog/nuxt-ofetch-tanstack-fetch",
+        "/blog/vue-ofetch-tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1923,7 +2122,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/guide/migrate",
-      "secondary_urls": ["/guide/comparison"],
+      "secondary_urls": [
+        "/guide/comparison"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -1948,7 +2149,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["https://github.com/mohamadgarmabi/tanstack-fetch"],
+      "secondary_urls": [
+        "https://github.com/mohamadgarmabi/tanstack-fetch"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1968,7 +2171,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["/guide/getting-started"],
+      "secondary_urls": [
+        "/guide/getting-started"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -1988,7 +2193,9 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/",
-      "secondary_urls": ["https://github.com/mohamadgarmabi/tanstack-fetch"],
+      "secondary_urls": [
+        "https://github.com/mohamadgarmabi/tanstack-fetch"
+      ],
       "recommended_action": "monitor",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -2008,7 +2215,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/docs/",
-      "secondary_urls": ["/guide/introduction", "/guide/getting-started"],
+      "secondary_urls": [
+        "/guide/introduction",
+        "/guide/getting-started"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "high",
@@ -2028,7 +2238,10 @@
       "gsc_clicks": null,
       "gsc_impressions": null,
       "existing_target_url": "/examples/playground",
-      "secondary_urls": ["/examples/react", "/examples/next-ssr"],
+      "secondary_urls": [
+        "/examples/react",
+        "/examples/next-ssr"
+      ],
       "recommended_action": "optimize_existing",
       "cannibalization_risk": "low",
       "confidence": "medium",
@@ -2054,6 +2267,96 @@
       "confidence": "high",
       "product_capability_verified": true,
       "notes": "Keep author attribution consistent in title templates and about/footer."
+    },
+    {
+      "keyword": "share SSE connection across tabs",
+      "cluster": "server_sent_events",
+      "search_intent": "informational",
+      "priority": "P1",
+      "estimated_search_volume": null,
+      "keyword_difficulty": null,
+      "volume_source": null,
+      "serp_evidence": [],
+      "current_ranking": null,
+      "gsc_clicks": null,
+      "gsc_impressions": null,
+      "existing_target_url": "/blog/share-sse-connection-across-tabs",
+      "secondary_urls": [
+        "/guide/sse",
+        "/guide/plugins"
+      ],
+      "recommended_action": "new_page",
+      "cannibalization_risk": "low",
+      "confidence": "medium",
+      "product_capability_verified": true,
+      "notes": "Primary keyword for the sse-shared tutorial (added 2026-12-08). Problem-first; product answer is plugins: ['sse-shared']."
+    },
+    {
+      "keyword": "SSE multiple tabs connection limit",
+      "cluster": "server_sent_events",
+      "search_intent": "informational",
+      "priority": "P1",
+      "estimated_search_volume": null,
+      "keyword_difficulty": null,
+      "volume_source": null,
+      "serp_evidence": [],
+      "current_ranking": null,
+      "gsc_clicks": null,
+      "gsc_impressions": null,
+      "existing_target_url": "/blog/share-sse-connection-across-tabs",
+      "secondary_urls": [
+        "/guide/sse"
+      ],
+      "recommended_action": "new_page",
+      "cannibalization_risk": "low",
+      "confidence": "medium",
+      "product_capability_verified": true,
+      "notes": "Pain point: HTTP/1.1 allows 6 connections per domain across all tabs. Answered in the tutorial's first section."
+    },
+    {
+      "keyword": "SharedWorker SSE alternative",
+      "cluster": "server_sent_events",
+      "search_intent": "commercial_investigation",
+      "priority": "P2",
+      "estimated_search_volume": null,
+      "keyword_difficulty": null,
+      "volume_source": null,
+      "serp_evidence": [],
+      "current_ranking": null,
+      "gsc_clicks": null,
+      "gsc_impressions": null,
+      "existing_target_url": "/blog/share-sse-connection-across-tabs",
+      "secondary_urls": [
+        "/guide/sse"
+      ],
+      "recommended_action": "new_page",
+      "cannibalization_risk": "low",
+      "confidence": "medium",
+      "product_capability_verified": true,
+      "notes": "Honest comparison: SharedWorker works but needs a worker file and has no Chrome for Android support; never claim it is broken."
+    },
+    {
+      "keyword": "BroadcastChannel SSE",
+      "cluster": "server_sent_events",
+      "search_intent": "informational",
+      "priority": "P2",
+      "estimated_search_volume": null,
+      "keyword_difficulty": null,
+      "volume_source": null,
+      "serp_evidence": [],
+      "current_ranking": null,
+      "gsc_clicks": null,
+      "gsc_impressions": null,
+      "existing_target_url": "/blog/share-sse-connection-across-tabs",
+      "secondary_urls": [
+        "/guide/sse",
+        "/api/plugins"
+      ],
+      "recommended_action": "new_page",
+      "cannibalization_risk": "low",
+      "confidence": "medium",
+      "product_capability_verified": true,
+      "notes": "Technique keyword; Web Locks leader election + BroadcastChannel relay."
     }
   ],
   "page_primary_keyword_map": [
@@ -2069,7 +2372,9 @@
     {
       "url": "/guide/why",
       "primary_keyword": "TanStack Query fetch wrapper",
-      "secondary_keywords": ["TanStack Query AbortSignal fetch"]
+      "secondary_keywords": [
+        "TanStack Query AbortSignal fetch"
+      ]
     },
     {
       "url": "/guide/tanstack-query",
@@ -2082,7 +2387,11 @@
     {
       "url": "/guide/comparison",
       "primary_keyword": "Axios alternative for TanStack Query",
-      "secondary_keywords": ["ofetch vs axios", "ky vs axios", "Axios alternative TypeScript"]
+      "secondary_keywords": [
+        "ofetch vs axios",
+        "ky vs axios",
+        "Axios alternative TypeScript"
+      ]
     },
     {
       "url": "/guide/migrate",
@@ -2136,24 +2445,43 @@
     {
       "url": "/blog/react-axios-tanstack-fetch",
       "primary_keyword": "Axios alternative for React",
-      "secondary_keywords": ["typed fetch client for React Query"]
+      "secondary_keywords": [
+        "typed fetch client for React Query"
+      ]
     },
     {
       "url": "/blog/nextjs-fetch-tanstack-fetch",
       "primary_keyword": "Next.js fetch client with authentication",
-      "secondary_keywords": ["Next.js TanStack Query SSR", "Axios alternative for Next.js"]
+      "secondary_keywords": [
+        "Next.js TanStack Query SSR",
+        "Axios alternative for Next.js"
+      ]
     },
     {
       "url": "/blog/nuxt-ofetch-tanstack-fetch",
       "primary_keyword": "Nuxt typed API client",
-      "secondary_keywords": ["Nuxt TanStack Query fetch"]
+      "secondary_keywords": [
+        "Nuxt TanStack Query fetch"
+      ]
+    },
+    {
+      "url": "/blog/share-sse-connection-across-tabs",
+      "primary_keyword": "share SSE connection across tabs",
+      "secondary_keywords": [
+        "SSE multiple tabs connection limit",
+        "SharedWorker SSE alternative",
+        "BroadcastChannel SSE"
+      ]
     }
   ],
   "recommended_new_pages": [
     {
       "proposed_url": "/recipes/eventsource-auth-headers",
       "primary_keyword": "EventSource authentication headers",
-      "secondary_keywords": ["SSE authentication token refresh", "SSE with TypeScript fetch"],
+      "secondary_keywords": [
+        "SSE authentication token refresh",
+        "SSE with TypeScript fetch"
+      ],
       "rationale": "Distinct problem intent not fully owned by a titled page; product solution is fetch-based SSE.",
       "effort": "medium",
       "priority": "P1"

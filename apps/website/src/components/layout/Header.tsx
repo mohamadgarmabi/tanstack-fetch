@@ -1,18 +1,25 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { Download, ExternalLink, Menu, Star } from 'lucide-react'
-import { useState } from 'react'
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { useEffect, useState } from 'react'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { withBase } from '@/lib/content'
+import { normalizePath, withBase } from '@/lib/content'
 import { useGithubStars } from '@/lib/queries/github'
 import { formatCount, useNpmPackageStats } from '@/lib/queries/npm'
 import { GITHUB_URL, nav, NPM_URL, SITE_NAME, SITE_URL, type NavItem } from '@/site.config'
 import { SearchDialog, SearchTrigger } from './SearchDialog'
+import { Sidebar, sidebarFor } from './Sidebar'
 
 const isExternal = (link: string) => /^https?:/.test(link)
 
@@ -41,33 +48,70 @@ function NavLink({ item, className }: { item: NavItem; className?: string }) {
   )
 }
 
-/** GitHub stars and npm downloads: build-time snapshot first, live numbers in the browser. */
-function RepoStats() {
+/**
+ * GitHub stars and npm downloads: build-time snapshot first, live numbers in the browser.
+ * `compact` is the phone header (icon + number); `block` is the full-width pair in the drawer.
+ */
+function RepoStats({ variant = 'inline' }: { variant?: 'inline' | 'block' }) {
   const { stars } = useGithubStars()
   const { pkg } = useNpmPackageStats('tanstack-fetch')
+  const starsLabel = stars === null ? 'GitHub' : `${formatCount(stars)} stars on GitHub`
+  const npmLabel = `${formatCount(pkg.weekly)}/week npm downloads`
+
+  if (variant === 'block') {
+    const blockClass =
+      'flex h-10 flex-1 items-center justify-center gap-2 rounded-md border border-border bg-card px-3 text-sm tabular-nums text-muted-foreground transition hover:border-input hover:text-foreground'
+    return (
+      <div className="flex gap-2">
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noreferrer"
+          className={blockClass}
+          aria-label={starsLabel}
+        >
+          <Star className="size-4" aria-hidden="true" />
+          {stars === null ? 'GitHub' : `${formatCount(stars)} stars`}
+        </a>
+        <a
+          href={NPM_URL}
+          target="_blank"
+          rel="noreferrer"
+          className={blockClass}
+          aria-label={npmLabel}
+        >
+          <Download className="size-4" aria-hidden="true" />
+          {formatCount(pkg.weekly)}/wk
+        </a>
+      </div>
+    )
+  }
+
   const statClass =
-    'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs tabular-nums text-muted-foreground transition hover:border-input hover:text-foreground'
+    'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-2 text-xs tabular-nums text-muted-foreground transition hover:border-input hover:text-foreground sm:px-2.5'
   return (
-    <div className="hidden items-center gap-1.5 sm:flex">
+    <div className="flex items-center gap-1.5">
       <a
         href={GITHUB_URL}
         target="_blank"
         rel="noreferrer"
         className={statClass}
-        aria-label={stars === null ? 'GitHub' : `${formatCount(stars)} stars on GitHub`}
+        aria-label={starsLabel}
       >
         <Star className="size-3.5" aria-hidden="true" />
-        {stars === null ? 'GitHub' : `${formatCount(stars)} stars`}
+        {stars === null ? <span className="hidden sm:inline">GitHub</span> : formatCount(stars)}
+        {stars !== null && <span className="hidden sm:inline">stars</span>}
       </a>
       <a
         href={NPM_URL}
         target="_blank"
         rel="noreferrer"
         className={statClass}
-        aria-label={`${formatCount(pkg.weekly)}/week npm downloads`}
+        aria-label={npmLabel}
       >
         <Download className="size-3.5" aria-hidden="true" />
-        {formatCount(pkg.weekly)}/week
+        {formatCount(pkg.weekly)}
+        <span className="hidden sm:inline">/week</span>
       </a>
     </div>
   )
@@ -75,7 +119,21 @@ function RepoStats() {
 
 export function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const sectionNav = sidebarFor(pathname)
+
+  // Any navigation (menu link, sidebar link, search result, back button) closes open overlays.
+  useEffect(() => {
+    setMenuOpen(false)
+    setSearchOpen(false)
+  }, [pathname])
+
+  // Only one overlay at a time: opening search closes the drawer.
+  const openSearch = () => {
+    setMenuOpen(false)
+    setSearchOpen(true)
+  }
   const linkClass =
     'rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition hover:text-foreground'
 
@@ -111,28 +169,52 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <SearchTrigger onClick={() => setSearchOpen(true)} />
+          <SearchTrigger onClick={openSearch} />
           <RepoStats />
-          <Sheet>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               className="rounded-md border border-border p-2 md:hidden"
               aria-label="Open menu"
             >
               <Menu className="size-4" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-72 overflow-y-auto">
+            <SheetContent side="right" className="w-[85vw] max-w-sm gap-0 overflow-y-auto">
               <SheetTitle className="px-4 pt-4">Menu</SheetTitle>
-              <div className="flex flex-col gap-1 p-4" data-path={pathname}>
+              <SheetDescription className="sr-only">Site navigation</SheetDescription>
+              <div className="px-4 pt-4">
+                <RepoStats variant="block" />
+              </div>
+              {/* Clicking the active link does not change the path, so close explicitly too. */}
+              <nav
+                className="flex flex-col gap-1 p-4"
+                aria-label="Mobile"
+                onClick={(event) => {
+                  if ((event.target as HTMLElement).closest('a')) setMenuOpen(false)
+                }}
+              >
                 {nav
                   .flatMap((item) => item.items ?? [item])
                   .map((item) => (
                     <NavLink
                       key={item.text}
                       item={item}
-                      className="rounded-md px-2 py-2 text-sm hover:bg-accent"
+                      className="rounded-md px-3 py-2.5 text-sm hover:bg-accent"
                     />
                   ))}
-              </div>
+              </nav>
+              {sectionNav && (
+                <div
+                  className="border-t border-border p-4 lg:hidden"
+                  onClick={(event) => {
+                    if ((event.target as HTMLElement).closest('a')) setMenuOpen(false)
+                  }}
+                >
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    In this section
+                  </p>
+                  <Sidebar groups={sectionNav} current={normalizePath(pathname)} />
+                </div>
+              )}
             </SheetContent>
           </Sheet>
         </div>

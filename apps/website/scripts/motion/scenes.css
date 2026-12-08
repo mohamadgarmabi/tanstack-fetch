@@ -249,7 +249,14 @@ body {
   position: absolute;
   inset: 6%;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0 20%, rgba(255, 154, 60, 0.85) 32%, transparent 45% 70%, rgba(165, 184, 74, 0.6) 82%, transparent 95%);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 20%,
+    rgba(255, 154, 60, 0.85) 32%,
+    transparent 45% 70%,
+    rgba(165, 184, 74, 0.6) 82%,
+    transparent 95%
+  );
   mask: radial-gradient(closest-side, transparent 88%, #000 90%, #000 97%, transparent 99%);
   animation: spin var(--L) linear infinite;
 }
@@ -264,7 +271,12 @@ body {
   position: absolute;
   inset: 12%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 154, 60, 0.55), rgba(232, 67, 28, 0.15) 50%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 154, 60, 0.55),
+    rgba(232, 67, 28, 0.15) 50%,
+    transparent 70%
+  );
   filter: blur(18px);
   animation: pulse calc(var(--L) / 2) ease-in-out infinite;
 }
@@ -272,7 +284,11 @@ body {
 .badge .rays {
   position: absolute;
   inset: -12%;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 179, 71, 0.1) 0 4deg, transparent 4deg 15deg);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 179, 71, 0.1) 0 4deg,
+    transparent 4deg 15deg
+  );
   mask: radial-gradient(closest-side, transparent 35%, #000 55%, transparent 100%);
   animation: spin calc(var(--L) * 4) linear infinite;
 }
@@ -337,7 +353,13 @@ body {
 }
 
 .grad {
-  background: linear-gradient(100deg, var(--amber) 0%, var(--o2) 45%, var(--o3) 70%, var(--amber) 100%);
+  background: linear-gradient(
+    100deg,
+    var(--amber) 0%,
+    var(--o2) 45%,
+    var(--o3) 70%,
+    var(--amber) 100%
+  );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -454,7 +476,12 @@ body {
   position: absolute;
   height: 3px;
   border-radius: 3px;
-  background: linear-gradient(90deg, rgba(255, 122, 24, 0.15), rgba(255, 122, 24, 0.55), rgba(255, 122, 24, 0.15));
+  background: linear-gradient(
+    90deg,
+    rgba(255, 122, 24, 0.15),
+    rgba(255, 122, 24, 0.55),
+    rgba(255, 122, 24, 0.15)
+  );
   z-index: 2;
 }
 
@@ -474,7 +501,13 @@ body {
   width: 44px;
   height: 13px;
   border-radius: 13px;
-  background: radial-gradient(closest-side, #fff4dc, #ffb347 40%, rgba(255, 122, 24, 0.5) 70%, transparent);
+  background: radial-gradient(
+    closest-side,
+    #fff4dc,
+    #ffb347 40%,
+    rgba(255, 122, 24, 0.5) 70%,
+    transparent
+  );
   filter: blur(0.5px);
   animation: travel calc(var(--L) / 3) linear infinite;
   animation-delay: var(--d, 0s);
@@ -500,7 +533,12 @@ body {
 .wire.v {
   width: 3px;
   height: auto;
-  background: linear-gradient(180deg, rgba(255, 122, 24, 0.15), rgba(255, 122, 24, 0.55), rgba(255, 122, 24, 0.15));
+  background: linear-gradient(
+    180deg,
+    rgba(255, 122, 24, 0.15),
+    rgba(255, 122, 24, 0.55),
+    rgba(255, 122, 24, 0.15)
+  );
 }
 
 .wire.v::before {
@@ -783,4 +821,695 @@ svg.flow .run {
   to {
     stroke-dashoffset: -2000;
   }
+}
+
+/* ---------- x-sse-shared: 1920x1080 launch video for the sse-shared plugin (18s loop) ----------
+   Acts (share of --L): 0–25% five tabs, five connections · 25–50% plugin on, one leader relays ·
+   50–75% leader closes, tab 2 resumes with Last-Event-ID · 75–100% end card. */
+
+.xs * {
+  animation-duration: var(--L);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.xs-stage {
+  position: absolute;
+  inset: 0;
+  animation-name: xs-stage;
+}
+
+@keyframes xs-stage {
+  0% {
+    opacity: 0;
+  }
+  3%,
+  74% {
+    opacity: 1;
+  }
+  77%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.xs-caps {
+  position: absolute;
+  left: 150px;
+  top: 64px;
+}
+
+.xs-kicker {
+  font: 700 22px var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.xs-cap {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  white-space: nowrap;
+  font: 900 68px var(--sans);
+  letter-spacing: -0.04em;
+  opacity: 0;
+}
+
+.xs-cap1 {
+  animation-name: xs-cap1;
+}
+.xs-cap2 {
+  animation-name: xs-cap2;
+}
+.xs-cap3 {
+  animation-name: xs-cap3;
+}
+
+@keyframes xs-cap1 {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  3%,
+  23% {
+    opacity: 1;
+    transform: none;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes xs-cap2 {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  28%,
+  48% {
+    opacity: 1;
+    transform: none;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes xs-cap3 {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  53%,
+  73% {
+    opacity: 1;
+    transform: none;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.xs-code {
+  left: 1000px;
+  top: 236px;
+  width: 780px;
+  animation-name: xs-code;
+}
+
+.xs-codebody {
+  padding: 18px 22px;
+  font-size: 23px;
+  line-height: 1.6;
+}
+
+.xs-hl {
+  color: #1a0b04;
+  background: linear-gradient(90deg, var(--amber), var(--o2));
+  border-radius: 6px;
+  padding: 0 6px;
+}
+
+@keyframes xs-code {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  28%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xs-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+}
+
+.xs-wire {
+  fill: none;
+  stroke: var(--o2);
+  stroke-width: 4;
+  filter: drop-shadow(0 0 8px rgba(255, 122, 24, 0.7));
+}
+
+.xs-bc {
+  fill: none;
+  stroke: var(--olive);
+  stroke-width: 3;
+  stroke-dasharray: 8 9;
+  opacity: 0;
+}
+
+/* wire visibility */
+.xs-l1,
+.xs-l1d {
+  animation-name: xs-l1;
+}
+.xs-l2,
+.xs-l2d {
+  animation-name: xs-l2;
+}
+.xs-l3,
+.xs-l3d {
+  animation-name: xs-l3;
+}
+.xs-l4,
+.xs-l4d {
+  animation-name: xs-l4;
+}
+.xs-l5,
+.xs-l5d {
+  animation-name: xs-l5;
+}
+.xs-bc1,
+.xs-bc1d {
+  animation-name: xs-bc1;
+}
+.xs-bc2,
+.xs-bc2d {
+  animation-name: xs-bc2;
+}
+
+@keyframes xs-l1 {
+  0%,
+  54% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes xs-l2 {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  32%,
+  58% {
+    opacity: 0;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes xs-l3 {
+  0%,
+  30.5% {
+    opacity: 1;
+  }
+  32.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes xs-l4 {
+  0%,
+  31% {
+    opacity: 1;
+  }
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes xs-l5 {
+  0%,
+  31.5% {
+    opacity: 1;
+  }
+  33.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes xs-bc1 {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  36%,
+  53% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes xs-bc2 {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  63%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* events travelling along a wire: a 1.2s trip (18s = 15 trips, so the loop stays seamless) */
+.xs-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 14px 4px rgba(255, 179, 71, 0.8);
+  offset-rotate: 0deg;
+  animation-name: xs-trip, var(--vis);
+  animation-duration: 1.2s, var(--L);
+  animation-delay: var(--ph, 0s), 0s;
+}
+
+/* events flow server → tab, so the trip runs backwards along the path */
+@keyframes xs-trip {
+  from {
+    offset-distance: 100%;
+  }
+  to {
+    offset-distance: 0%;
+  }
+}
+
+.xs-dot.xs-l1d {
+  --vis: xs-l1;
+}
+.xs-dot.xs-l2d {
+  --vis: xs-l2;
+}
+.xs-dot.xs-l3d {
+  --vis: xs-l3;
+}
+.xs-dot.xs-l4d {
+  --vis: xs-l4;
+}
+.xs-dot.xs-l5d {
+  --vis: xs-l5;
+}
+.xs-dot.xs-small {
+  width: 11px;
+  height: 11px;
+  background: #d7e88a;
+  box-shadow: 0 0 10px 3px rgba(165, 184, 74, 0.8);
+}
+.xs-dot.xs-bc1d {
+  --vis: xs-bc1;
+  animation-name: xs-trip-fwd, xs-bc1;
+}
+.xs-dot.xs-bc2d {
+  --vis: xs-bc2;
+  animation-name: xs-trip-fwd, xs-bc2;
+}
+
+@keyframes xs-trip-fwd {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.xs-tab {
+  position: absolute;
+  left: 150px;
+  width: 420px;
+  height: 104px;
+  z-index: 3;
+  border-radius: 14px;
+  background: rgba(14, 10, 8, 0.96);
+  border: 1px solid rgba(255, 122, 24, 0.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.xs-tbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(255, 244, 227, 0.06);
+  font: 500 14px var(--mono);
+  color: var(--muted);
+}
+
+.xs-tbar .dot {
+  width: 10px;
+  height: 10px;
+}
+
+.xs-tbody {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 70px;
+  padding: 0 18px;
+  font-size: 24px;
+}
+
+.xs-sub {
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.xs-live {
+  margin-left: auto;
+  font: 600 17px var(--mono);
+  color: #86efac;
+}
+
+.xs-lead {
+  position: absolute;
+  right: 112px;
+  top: 21px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 800 14px var(--mono);
+  letter-spacing: 0.08em;
+  color: #1a0b04;
+  background: linear-gradient(90deg, var(--amber), var(--o2));
+  opacity: 0;
+}
+
+.xs-lead1 {
+  animation-name: xs-lead1;
+}
+.xs-lead2 {
+  animation-name: xs-lead2;
+}
+
+@keyframes xs-lead1 {
+  0%,
+  33% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  35%,
+  54% {
+    opacity: 1;
+    transform: none;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes xs-lead2 {
+  0%,
+  57% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  59.5%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xs-tab1 {
+  animation-name: xs-tab1;
+}
+
+@keyframes xs-tab1 {
+  0%,
+  54% {
+    opacity: 1;
+    filter: none;
+  }
+  56.5%,
+  100% {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+}
+
+.xs-closed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(12, 8, 6);
+  font: 800 22px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fca5a5;
+  opacity: 0;
+  animation-name: xs-closed;
+}
+
+@keyframes xs-closed {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.xs-server {
+  position: absolute;
+  left: 1380px;
+  top: 450px;
+  width: 400px;
+  height: 180px;
+  z-index: 3;
+  padding: 26px 30px;
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(255, 122, 24, 0.16), transparent 60%), rgba(14, 10, 8, 0.96);
+  border: 1px solid rgba(255, 122, 24, 0.5);
+  box-shadow:
+    0 0 60px rgba(255, 122, 24, 0.25),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.xs-skick {
+  font: 700 18px var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.xs-spath {
+  margin-top: 8px;
+  font-size: 22px;
+  color: var(--cream);
+}
+
+.xs-count {
+  position: relative;
+  height: 48px;
+  margin-top: 12px;
+  font: 900 40px var(--sans);
+  letter-spacing: -0.03em;
+}
+
+.xs-count span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.xs-c5 {
+  color: #fca5a5;
+  animation-name: xs-c5;
+}
+.xs-c1 {
+  color: #86efac;
+  opacity: 0;
+  animation-name: xs-c1;
+}
+
+@keyframes xs-c5 {
+  0%,
+  31% {
+    opacity: 1;
+  }
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes xs-c1 {
+  0%,
+  32% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  35%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xs-resume {
+  position: absolute;
+  left: 930px;
+  top: 400px;
+  z-index: 4;
+  font-size: 22px;
+  opacity: 0;
+  animation-name: xs-resume;
+}
+
+@keyframes xs-resume {
+  0%,
+  59% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  61%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.xs-bclabel {
+  position: absolute;
+  left: 18px;
+  top: 960px;
+  z-index: 4;
+  font-size: 20px;
+  border-color: rgba(165, 184, 74, 0.55);
+  background: rgba(165, 184, 74, 0.12);
+  opacity: 0;
+  animation-name: xs-bclabel;
+}
+
+@keyframes xs-bclabel {
+  0%,
+  34% {
+    opacity: 0;
+  }
+  37%,
+  73% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.xs-end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 70px;
+  padding: 0 150px;
+  opacity: 0;
+  animation-name: xs-end;
+}
+
+@keyframes xs-end {
+  0%,
+  76% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  80%,
+  97% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.xs-badge {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  flex-shrink: 0;
+}
+
+.xs-endword {
+  font: 900 112px var(--sans);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.xs-endline {
+  margin-top: 18px;
+  font: 700 48px var(--sans);
+  letter-spacing: -0.02em;
+}
+
+.xs-endchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+  max-width: 1100px;
+}
+
+.xs-endchips .chip {
+  font-size: 24px;
+  padding: 10px 20px;
+}
+
+.xs-install {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 16px 26px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 122, 24, 0.4);
+  background: rgba(0, 0, 0, 0.4);
+  font-size: 30px;
+}
+
+.xs-install span {
+  color: var(--o2);
+  margin-right: 10px;
 }

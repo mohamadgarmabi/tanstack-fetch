@@ -15,6 +15,8 @@ const config = defineConfig([
       trpc: 'src/trpc/index.ts',
       devtools: 'src/devtools/index.ts',
       mock: 'src/mock.ts',
+      // Loaded with import() by api.sse only when the `sse-shared` plugin is on.
+      'sse-shared': 'src/sse-shared.ts',
     },
     format: ['esm', 'cjs'],
     dts: true,
@@ -38,6 +40,7 @@ const config = defineConfig([
       'tanstack-fetch',
       'tanstack-fetch/sse',
       'tanstack-fetch/live',
+      'tanstack-fetch/sse-shared',
     ],
   },
   {

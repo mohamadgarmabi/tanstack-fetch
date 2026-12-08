@@ -59,6 +59,38 @@ for await (const event of api.sse<OrderEvent>('/orders/stream', { signal })) {
 
 With `plugins: ['sse-resume']`, a dropped stream, a network error or a 5xx at open reconnects after 1s and sends `Last-Event-ID` from the last event the server tagged with `id:`. A 4xx (auth, not found) fails without retrying. The retry budget is `maxRetries` (default 2) and resets every time an event arrives, so a long-lived stream can survive many drops. Without the plugin, return `{ action: 'retry', delayMs }` from your own `onSseError` interceptor.
 
+### Share one connection across tabs
+
+New in 2.3.0. Ten open tabs normally mean ten SSE connections receiving the same events. Add `sse-shared` and each stream gets one connection for the whole browser:
+
+```ts
+const api = createFetch({
+  baseUrl: import.meta.env.VITE_API_URL,
+  getToken: () => localStorage.getItem('access_token'),
+  plugins: ['sse-resume', 'sse-shared'],
+})
+
+// unchanged: every tab and every component on '/orders/stream' shares one connection
+useSse('/orders/stream', { client: api })
+```
+
+How it works:
+
+- One tab holds a [Web Lock](https://developer.mozilla.org/docs/Web/API/Web_Locks_API) for the stream and opens the real connection. The other tabs get its `open`, events, error and close over a `BroadcastChannel`.
+- When that tab closes or its last subscriber leaves, the browser hands the lock to the next tab, which reconnects with `Last-Event-ID` from the last event. With `sse-resume`, no event is lost.
+- No worker file: nothing to copy into `public/`, no bundler setup, and it works on Chrome for Android, which has no `SharedWorker`. The connection runs in a normal tab, so `getToken`, refresh token, interceptors, mocks and DevTools work as usual.
+- Subscribers in the same tab share it too: two components on one stream open one connection.
+- A 4xx or a server close ends the stream for every tab, like a normal connection. No tab reconnects.
+
+Details:
+
+- Streams are shared when `path`, `params`, `query`, `headers` and `body` match. Different values get their own connection.
+- Only the handler form is shared: `api.sse(path, { onMessage })`, `useSse` and the framework hooks. `for await` iteration, an explicit `lastEventId`, HTTP calls, tRPC, `api.ws` and `api.stream` are never shared.
+- Without Web Locks or `BroadcastChannel` (SSR, very old browsers) it falls back to a normal connection.
+- The sharing code (1.25KB gzip) loads on first use. Clients without the plugin ship none of it.
+
+Walkthrough: [Share one SSE connection across browser tabs](/blog/share-sse-connection-across-tabs).
+
 ### POST with a body
 
 ```ts
@@ -405,6 +437,7 @@ Link to [`/guide/tanstack-query`](/guide/tanstack-query) for full `useQuery` / `
 ## Related
 
 - [TanStack Query SSE in React](/blog/tanstack-query-sse-react-live-updates): initial snapshots, cache updates, authentication and reconnect recovery
+- [Share one SSE connection across browser tabs](/blog/share-sse-connection-across-tabs): the `sse-shared` plugin, step by step
 
 - [Examples · SSE](/examples/sse)
 - [React](/guide/react#usesse) · [Vue](/guide/vue#usesse) · [Solid](/guide/solid) · [Angular](/guide/angular) · [Svelte](/guide/svelte)

@@ -1,0 +1,439 @@
+/* Doc-page widgets: install tabs, npm package cards and badges, upload demo.
+   Ported from legacy-custom.css, which is not imported. */
+
+.npm-download-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.npm-download-badges img {
+  border: 0 !important;
+  border-radius: 6px;
+  height: 28px;
+}
+
+.install-tabs {
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--vp-c-bg-soft);
+}
+
+.install-tabs-bar {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.35rem 0.4rem 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  overflow-x: auto;
+}
+
+.install-tabs-tab {
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  padding: 0.65rem 0.85rem 0.7rem;
+  font-size: 0.88rem;
+  font-weight: 550;
+  white-space: nowrap;
+  position: relative;
+}
+
+.install-tabs-tab.is-active {
+  color: var(--vp-c-text-1);
+}
+
+.install-tabs-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vp-c-brand-1, #f05a12);
+}
+
+.install-tabs-cmd {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  padding: 0.9rem 1rem;
+  text-align: start;
+  font: inherit;
+}
+
+.install-tabs-cmd:hover {
+  background: var(--vp-c-bg-alt);
+}
+
+.install-tabs-prompt {
+  color: var(--vp-c-brand-1, #f05a12);
+  font-family: var(--vp-font-family-mono);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.install-tabs-cmd code {
+  flex: 1;
+  overflow-x: auto;
+  background: transparent;
+  padding: 0;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.install-tabs-copy {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-2);
+}
+
+.npm-packages {
+  margin: 1.5rem 0 2rem;
+}
+
+.npm-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .npm-totals {
+    grid-template-columns: 1fr;
+  }
+}
+
+.npm-total-card {
+  background: var(--vp-c-bg-soft);
+  border: 1px solid rgba(255, 122, 24, 0.2);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+
+.npm-total-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--vp-c-text-2);
+  margin-bottom: 0.35rem;
+}
+
+.npm-total-value {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-brand-1);
+}
+
+.npm-refresh {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vp-c-brand-1);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.npm-refresh:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  text-decoration: none;
+}
+
+.npm-stats-error {
+  margin: 0.35rem 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.85rem;
+}
+
+.npm-author {
+  color: var(--vp-c-text-2);
+  margin-bottom: 1.25rem !important;
+}
+
+.npm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.npm-card {
+  display: block;
+  text-decoration: none !important;
+  color: inherit;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid rgba(255, 122, 24, 0.16);
+  border-radius: 14px;
+  padding: 1rem 1.1rem 1.1rem;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.npm-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+}
+
+.npm-card.highlight {
+  border-color: rgba(255, 122, 24, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 122, 24, 0.25);
+}
+
+.npm-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+}
+
+.npm-card h3 {
+  margin: 0 !important;
+  font-size: 1rem !important;
+  border: 0 !important;
+  color: var(--vp-c-text-1);
+}
+
+.npm-version {
+  font-size: 0.75rem;
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-mono);
+}
+
+.npm-desc {
+  margin: 0 0 0.75rem !important;
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.45;
+  min-height: 2.6em;
+}
+
+.npm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.npm-badges img {
+  border: 0 !important;
+  border-radius: 4px;
+  height: 20px;
+}
+
+.npm-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-field {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.65rem 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+}
+
+.demo-field input {
+  flex: 1;
+  max-width: 220px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 122, 24, 0.28);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--vp-c-text-1);
+  padding: 0.4rem 0.65rem;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.85rem;
+}
+
+.demo-field.compact {
+  margin: 0;
+}
+
+.demo-note {
+  margin-top: -0.5rem !important;
+  color: #fdba74 !important;
+}
+
+.demo-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin: 0.85rem 0;
+}
+
+.demo-upload-row input[type='file'] {
+  max-width: 100%;
+  font-size: 0.8rem;
+  color: var(--vp-c-text-2);
+}
+
+.demo-progress {
+  position: relative;
+  height: 1.6rem;
+  margin: 0.5rem 0 0.85rem;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 122, 24, 0.25);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.demo-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #f05a12, #ffb347);
+  transition: width 0.12s linear;
+}
+
+.demo-progress span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-family: var(--vp-font-family-mono);
+  color: #fff7ed;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.packages-hero-panel {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 122, 24, 0.35);
+  background:
+    linear-gradient(145deg, rgba(255, 122, 24, 0.14), transparent 55%), var(--vp-c-bg-soft);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.2);
+}
+
+.packages-hero-panel p {
+  margin: 0.35rem 0 0.75rem !important;
+  color: var(--vp-c-text-2);
+}
+
+.packages-hero-panel ul {
+  margin: 0.5rem 0 0 !important;
+}
+
+.npm-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.npm-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 122, 24, 0.28);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  color: var(--vp-c-text-1) !important;
+  background: rgba(0, 0, 0, 0.22);
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.npm-chip:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1) !important;
+}
+
+.npm-chip.brand {
+  border-color: rgba(255, 122, 24, 0.55);
+  color: #fdba74 !important;
+}
+
+.npm-card h3 a {
+  color: inherit;
+  text-decoration: none !important;
+}
+
+.npm-card h3 a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.npm-card.highlight {
+  background:
+    linear-gradient(160deg, rgba(255, 122, 24, 0.1), transparent 50%), var(--vp-c-bg-soft);
+}
+
+.packages-featured-title {
+  margin: 0 0 0.45rem !important;
+  border: 0 !important;
+  font-family: Inter, var(--vp-font-family-base);
+  font-size: 1.55rem !important;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+
+.packages-hero-panel .npm-download-badges {
+  justify-content: flex-start;
+  margin: 0.85rem 0 0.35rem;
+}
+
+/* Phones: nothing in these widgets may widen the page */
+.demo-upload-row input[type='file'] {
+  min-width: 0;
+  flex: 1 1 100%;
+}
+
+.npm-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+
+.npm-card {
+  min-width: 0;
+}
+
+.npm-desc {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .demo-field {
+    flex-wrap: wrap;
+  }
+
+  .demo-field input {
+    max-width: none;
+  }
+
+  .npm-card-actions .npm-chip {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* Long inline code (URLs, import paths) wraps instead of widening the page */
+.doc code:not(pre code) {
+  overflow-wrap: anywhere;
+}

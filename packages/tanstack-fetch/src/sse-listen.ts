@@ -2,6 +2,7 @@ import { isAbortError } from './fetch-error'
 import { sendSse } from './sse-stream'
 import { combineSignals } from './utils/signals'
 import type { SendSseArgs } from './sse-context'
+import type { createSseShare } from 'tanstack-fetch/sse-shared'
 import type { RequestOptions, SseEvent, SseHandlers, SseSubscription } from './types'
 
 type SseCallOptions<T> = RequestOptions &
@@ -83,9 +84,53 @@ const listenSse = <T>(args: SendSseArgs, handlers: SseHandlers<T>): SseSubscript
   }
 }
 
+/**
+ * `sse-shared` plugin: one connection per stream across tabs. The hub is loaded on first
+ * use, so clients without the plugin ship none of it.
+ */
+const listenShared = <T>(
+  loadShare: () => Promise<ReturnType<typeof createSseShare> | undefined>,
+  keyParts: unknown,
+  args: SendSseArgs,
+  handlers: SseHandlers<T>,
+): SseSubscription => {
+  const { signal, ...shared } = args.requestOptions ?? {}
+  let subscription: SseSubscription | undefined
+  let closed = false
+
+  void loadShare().then((share) => {
+    if (closed) return
+    subscription =
+      share?.(
+        keyParts,
+        handlers,
+        (leaderHandlers, resumeId) => {
+          const headers = new Headers(shared.headers)
+          if (resumeId) headers.set('last-event-id', resumeId)
+          return listenSse({ ...args, requestOptions: { ...shared, headers } }, leaderHandlers)
+        },
+        signal,
+      ) ?? listenSse(args, handlers)
+  })
+
+  return {
+    close: () => {
+      closed = true
+      subscription?.close()
+    },
+  }
+}
+
 const createSseApi = (base: Omit<SendSseArgs, 'path' | 'requestOptions'>) => {
+  let sharePromise: Promise<ReturnType<typeof createSseShare> | undefined> | undefined
+  const loadShare = () =>
+    (sharePromise ??= import('tanstack-fetch/sse-shared').then(
+      (module) => module.createSseShare(),
+      () => undefined, // chunk failed to load: fall back to a normal connection
+    ))
+
   const sse = (<T>(path: string, options?: SseCallOptions<T>) => {
-    const { handlers, requestOptions } = splitSseOptions(options)
+    const { handlers, requestOptions, lastEventId } = splitSseOptions(options)
     const args: SendSseArgs = {
       path,
       requestOptions,
@@ -94,6 +139,16 @@ const createSseApi = (base: Omit<SendSseArgs, 'path' | 'requestOptions'>) => {
     }
 
     if (hasSseHandlers(options)) {
+      // An explicit lastEventId asks for this caller's own resume point, so it is not shared.
+      if (!lastEventId && base.interceptors.some((item) => item.name === 'sse-shared')) {
+        const { signal: _signal, ...keyOptions } = requestOptions
+        return listenShared(
+          loadShare,
+          [base.client.baseUrl ?? '', path, keyOptions],
+          args,
+          handlers,
+        )
+      }
       return listenSse<T>(args, handlers)
     }
 

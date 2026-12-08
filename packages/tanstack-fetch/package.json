@@ -1,6 +1,6 @@
 {
   "name": "tanstack-fetch",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "The fetch client that speaks queryFn: returns data, throws typed errors, respects AbortSignal. SSR, SSE, WebSocket, upload and React / Vue / Solid / Angular / Svelte adapters. Independent project, not affiliated with TanStack.",
   "license": "MIT",
   "author": {
@@ -171,6 +171,16 @@
       "require": {
         "types": "./dist/mock.d.cts",
         "default": "./dist/mock.cjs"
+      }
+    },
+    "./sse-shared": {
+      "import": {
+        "types": "./dist/sse-shared.d.ts",
+        "default": "./dist/sse-shared.js"
+      },
+      "require": {
+        "types": "./dist/sse-shared.d.cts",
+        "default": "./dist/sse-shared.cjs"
       }
     }
   },

@@ -22,6 +22,8 @@
       "tanstack-fetch/sse": ["./src/sse/index.ts"],
       "tanstack-fetch/live": ["./src/live/index.ts"],
       "tanstack-fetch/plugins": ["./src/plugins-entry.ts"],
+      "tanstack-fetch/mock": ["./src/mock.ts"],
+      "tanstack-fetch/sse-shared": ["./src/sse-shared.ts"],
       "tanstack-fetch/react": ["./src/react/index.ts"],
       "tanstack-fetch/vue": ["./src/vue/index.ts"],
       "tanstack-fetch/solid": ["./src/solid/index.ts"],

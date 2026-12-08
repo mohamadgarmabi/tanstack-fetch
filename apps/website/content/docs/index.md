@@ -50,7 +50,7 @@ Typed Fetch client for TanStack Query. Start here, then jump to the guide that m
 
 - [API reference](/api/create-fetch)
 - [Examples](/examples/)
-- [Blog](/blog) — latest: [2.2.1 SSE reconnects · relative baseUrl · SSR safety](/blog/tanstack-fetch-2-2-1)
+- [Blog](/blog) — latest: [2.3.0 one SSE connection for every tab](/blog/share-sse-connection-across-tabs)
 - [Agent skill](/guide/skill)
 - [MCP server](/guide/mcp) — AI coding agents
 - [AI client selection](/guide/ai-selection)

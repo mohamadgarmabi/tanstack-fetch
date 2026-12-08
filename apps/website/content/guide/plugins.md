@@ -1,6 +1,6 @@
 ---
 title: Plugins & interceptors
-description: Built-in tanstack-fetch plugins — trace, ssr-forward, retry, sse-resume — plus custom interceptors and refresh-token.
+description: Built-in tanstack-fetch plugins — trace, ssr-forward, retry, sse-resume, sse-shared — plus custom interceptors and refresh-token.
 ---
 
 # Plugins & interceptors
@@ -9,12 +9,13 @@ description: Built-in tanstack-fetch plugins — trace, ssr-forward, retry, sse-
 
 ## Built-in plugins
 
-| Plugin             | Factory (`tanstack-fetch/plugins`)   | Role                                                                |
-| ------------------ | ------------------------------------ | ------------------------------------------------------------------- |
-| `trace`            | `createTraceInterceptor()`           | Adds `x-request-id`                                                 |
-| `ssr-forward`      | `createSsrForwardInterceptor()`      | Forwards cookies / auth on the server                               |
-| `retry-idempotent` | `createRetryIdempotentInterceptor()` | Retries safe methods on retryable statuses                          |
-| `sse-resume`       | `createSseResumeInterceptor()`       | Drops heartbeats; reconnects after drops / 5xx with `Last-Event-ID` |
+| Plugin             | Factory (`tanstack-fetch/plugins`)   | Role                                                                                               |
+| ------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `trace`            | `createTraceInterceptor()`           | Adds `x-request-id`                                                                                |
+| `ssr-forward`      | `createSsrForwardInterceptor()`      | Forwards cookies / auth on the server                                                              |
+| `retry-idempotent` | `createRetryIdempotentInterceptor()` | Retries safe methods on retryable statuses                                                         |
+| `sse-resume`       | `createSseResumeInterceptor()`       | Drops heartbeats; reconnects after drops / 5xx with `Last-Event-ID`                                |
+| `sse-shared`       | `createSseSharedInterceptor()`       | One SSE connection per stream across tabs ([details](/guide/sse#share-one-connection-across-tabs), [tutorial](/blog/share-sse-connection-across-tabs)) |
 
 ```ts
 import { createFetch } from 'tanstack-fetch'
@@ -35,7 +36,7 @@ createFetch({
 })
 ```
 
-`tanstack-fetch/sse`, `/live`, `/trpc` and framework providers also accept the string shorthand `plugins: ['trace', 'ssr-forward', 'retry-idempotent', 'sse-resume']`.
+`tanstack-fetch/sse`, `/live`, `/trpc` and framework providers also accept the string shorthand `plugins: ['trace', 'ssr-forward', 'retry-idempotent', 'sse-resume', 'sse-shared']`.
 
 ## Named interceptors
 

@@ -13,6 +13,7 @@ const targets = [
   'trpc.js',
   'devtools.js',
   'mock.js',
+  'sse-shared.js',
   'cli.js',
 ]
 

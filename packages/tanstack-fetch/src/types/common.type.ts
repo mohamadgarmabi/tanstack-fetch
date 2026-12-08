@@ -14,7 +14,7 @@ type QueryValue = string | number | boolean
 
 type QueryParams = Record<string, QueryValue | ReadonlyArray<QueryValue> | undefined | null>
 
-type PluginName = 'trace' | 'ssr-forward' | 'retry-idempotent' | 'sse-resume'
+type PluginName = 'trace' | 'ssr-forward' | 'retry-idempotent' | 'sse-resume' | 'sse-shared'
 
 type MaybePromise<T> = T | Promise<T>
 

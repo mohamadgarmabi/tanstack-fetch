@@ -146,6 +146,8 @@ for await (const chunk of api.stream<Token>('/chat', { body: { prompt }, signal 
 
 `api.transport()` offers the same API over WebTransport. Framework hooks: `useSse` and `useWs` in `/react`, `/vue`, `/solid`, `/svelte`, `/angular` return `{ data, status, error, send, close }`.
 
+Since 2.3.0, `plugins: ['sse-resume', 'sse-shared']` shares one SSE connection per stream across browser tabs and components: one tab holds a Web Lock and relays events over a `BroadcastChannel`, and the next tab reconnects with `Last-Event-ID` when it leaves. No worker file and no `createFetch` changes. Only `api.sse` with handlers and `useSse` are shared, never HTTP, tRPC, `ws` or `stream`.
+
 ### Mocks (`tanstack-fetch/mock`)
 
 ```ts
@@ -283,4 +285,4 @@ MCP tools expose package overview, docs search, entry-point selection, examples,
 - API reference: https://mohamadgarmabi.github.io/tanstack-fetch/api/create-fetch
 - Changelog: https://github.com/mohamadgarmabi/tanstack-fetch/blob/main/CHANGELOG.md
 
-Last reviewed for package version 2.2.1. Always verify the installed package version before generating production code.
+Last reviewed for package version 2.3.0. Always verify the installed package version before generating production code.

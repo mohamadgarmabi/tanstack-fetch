@@ -3,6 +3,7 @@ import {
   createRefreshTokenInterceptor,
   createRetryIdempotentInterceptor,
   createSseResumeInterceptor,
+  createSseSharedInterceptor,
   createSsrForwardInterceptor,
   createStatusInterceptor,
   createTraceInterceptor,
@@ -21,6 +22,7 @@ export {
   createStatusInterceptor,
   createRetryIdempotentInterceptor,
   createSseResumeInterceptor,
+  createSseSharedInterceptor,
   createSsrForwardInterceptor,
   createTraceInterceptor,
 }

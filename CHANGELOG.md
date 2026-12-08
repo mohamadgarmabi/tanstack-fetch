@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.3.0
+
+One SSE connection for every browser tab. No breaking changes. See [the walkthrough](https://mohamadgarmabi.github.io/tanstack-fetch/blog/share-sse-connection-across-tabs).
+
+### Added
+
+- `sse-shared` plugin (`plugins: ['sse-shared']` or `createSseSharedInterceptor()` from `tanstack-fetch/plugins`): one SSE connection per stream across browser tabs and components. One tab holds a Web Lock and relays `open` / events / error / close over a `BroadcastChannel`; when it leaves, the next tab reconnects with `Last-Event-ID`
+- No worker file to copy, and it works where `SharedWorker` doesn't (Chrome for Android). The connection runs in a normal tab, so `getToken`, refresh token, interceptors, mocks and DevTools keep working
+- Shared: `api.sse` with handlers and `useSse` in every adapter. Never shared: HTTP, tRPC, `api.ws`, `api.stream`, `for await` iteration and calls with an explicit `lastEventId`
+- A 4xx or a server close ends the stream in every tab; no tab reconnects. Without Web Locks or `BroadcastChannel` (SSR, old browsers) each call opens a normal connection
+
+### Size
+
+- The sharing code is a separate 1.25KB gzip file (`tanstack-fetch/sse-shared`), loaded with `import()` the first time a shared stream starts. `sse.js` and `live.js` grow by 0.2KB; apps without the plugin never download the rest
+
 ## 2.2.1
 
 Bug-fix release. No new features. See [the release post](https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-2-1).

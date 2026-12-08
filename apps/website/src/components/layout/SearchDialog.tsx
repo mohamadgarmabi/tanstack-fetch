@@ -112,6 +112,7 @@ export function SearchTrigger({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
+      aria-label="Search docs"
       className="flex h-8 items-center gap-2 rounded-md border border-border bg-card px-2.5 text-sm text-muted-foreground transition hover:border-input hover:text-foreground sm:w-56"
     >
       <Search className="size-4" />

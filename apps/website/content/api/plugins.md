@@ -54,6 +54,7 @@ export const api = createFetch({
 | `createSsrForwardInterceptor()`         | `ssr-forward`      | 10    | `onRequest`                                  |
 | `createAuthInterceptor(auth)`           | `auth`             | 15    | `onRequest`                                  |
 | `createSseResumeInterceptor()`          | `sse-resume`       | 20    | `onSseEvent`, `onSseError`, `onSseReconnect` |
+| `createSseSharedInterceptor()`          | `sse-shared`       | 0     | none (marker read by `api.sse`)              |
 | `createRetryIdempotentInterceptor()`    | `retry-idempotent` | 80    | `onResponseError`                            |
 | `createStatusInterceptor(handlers)`     | `on-status`        | 95    | `onResponseError`                            |
 
@@ -115,9 +116,13 @@ Keys: any status number, `'4xx'`, `'5xx'` and `'default'`. An exact status wins 
 
 Drops `ping` and `heartbeat` events, reconnects after network errors, mid-stream drops and 5xx with a 1 s delay, and sends `Last-Event-ID`. 4xx fails. See [SSE resume](/recipes/sse-resume).
 
+### `createSseSharedInterceptor()`
+
+Since 2.3.0. A marker with no hooks. When it is in the list, `api.sse(path, { onMessage })` and `useSse` share one connection per stream across tabs and components: one tab holds a Web Lock and relays events over a `BroadcastChannel`; the next tab takes over with `Last-Event-ID` when it leaves. No worker file. See [Share one connection across tabs](/guide/sse#share-one-connection-across-tabs).
+
 ### `pluginFactories` and `resolvePlugins`
 
-`pluginFactories` maps the four plugin names (`trace`, `ssr-forward`, `retry-idempotent`, `sse-resume`) to their factories. `resolvePlugins(names)` returns the interceptors for a list of names, which brings the `plugins` shorthand to the core client:
+`pluginFactories` maps the five plugin names (`trace`, `ssr-forward`, `retry-idempotent`, `sse-resume`, `sse-shared`) to their factories. `resolvePlugins(names)` returns the interceptors for a list of names, which brings the `plugins` shorthand to the core client:
 
 ```ts
 createFetch({ interceptors: resolvePlugins(['trace', 'retry-idempotent']) })

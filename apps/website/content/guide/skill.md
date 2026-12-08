@@ -82,6 +82,7 @@ You should see `tanstack-fetch`. Open **Customize → Skills** in Cursor to conf
 - [Vue & Nuxt](/guide/vue)
 - <a href="https://mohamadgarmabi.github.io/tanstack-fetch/skills/tanstack-fetch/SKILL.md" target="_blank">Raw skill file</a>
 - [LLM context (`llms.txt`)](https://mohamadgarmabi.github.io/tanstack-fetch/llms.txt)
+- [Release 2.3.0 — one SSE connection for every tab](/blog/share-sse-connection-across-tabs)
 - [Release 2.2.1 — bug fixes · SSE reconnects · SSR safety](/blog/tanstack-fetch-2-2-1)
 - [Release 2.1.0 — abortable retries · safer refresh · array query](/blog/tanstack-fetch-2-1-0)
 - [Release 2.0.0 — 3.57KB core · typed live params](/blog/tanstack-fetch-2-0-0)

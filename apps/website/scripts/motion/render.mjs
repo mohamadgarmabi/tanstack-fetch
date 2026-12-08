@@ -11,7 +11,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
-import { extname, join, resolve } from 'node:path'
+import { delimiter, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)))
@@ -47,6 +47,9 @@ const SCENES = [
   { id: 'blog-2-0-0', out: 'blog-2-0-0-cover.jpg', video: true },
   { id: 'blog-2-1-0', out: 'blog-2-1-0-cover.jpg', video: true },
   { id: 'blog-2-2-1', out: 'blog-2-2-1-cover.jpg', video: true },
+  { id: 'blog-sse-shared', out: 'blog-sse-shared-cover.jpg', video: true },
+  // X / social launch video: 1920x1080, 18s; mp4 lands in public/images and docs/assets
+  { id: 'x-sse-shared', out: 'x-sse-shared.jpg', video: true, crf: 20 },
   // one cover per page / post — see pages.mjs
   ...JSON.parse(readFileSync(new URL('./pages.json', import.meta.url), 'utf8')).map((p) => ({
     id: p.id,
@@ -61,8 +64,44 @@ const postersOnly = args.includes('--posters-only')
 const only = args.filter((a) => !a.startsWith('--'))
 const queue = only.length ? SCENES.filter((s) => only.includes(s.id)) : SCENES
 
-const require = createRequire(import.meta.url)
-const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core')
+if (!queue.length) {
+  console.error(`No scene matches: ${only.join(', ')}\nScenes: ${SCENES.map((s) => s.id).join(', ')}`)
+  process.exit(1)
+}
+
+/**
+ * `npx -p playwright-core` only puts its bin dir on PATH; require() from this file never looks
+ * there. Try PLAYWRIGHT_CORE, a normal install, then every node_modules/.bin dir on PATH.
+ */
+const loadPlaywright = () => {
+  const require = createRequire(import.meta.url)
+  const fromPath = (process.env.PATH ?? '')
+    .split(delimiter)
+    .filter((dir) => dir.endsWith(join('node_modules', '.bin')))
+    .map((dir) => join(dir, '..', 'playwright-core'))
+  for (const id of [process.env.PLAYWRIGHT_CORE, 'playwright-core', ...fromPath].filter(Boolean)) {
+    try {
+      return require(id)
+    } catch {
+      // try the next location
+    }
+  }
+  console.error(
+    'playwright-core not found. Run from apps/website:\n' +
+      '  npx -y -p playwright-core@1.56.1 node scripts/motion/render.mjs <scene-id>\n' +
+      'or point PLAYWRIGHT_CORE at an installed copy (…/node_modules/playwright-core).',
+  )
+  process.exit(1)
+}
+
+// Check before rendering: a missing ffmpeg would otherwise fail after every frame is captured.
+const needsVideo = !postersOnly && queue.some((s) => s.video)
+if (needsVideo && spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status !== 0) {
+  console.error('ffmpeg not found on PATH (needed for MP4). Install it with: brew install ffmpeg\nOr render stills only: add --posters-only')
+  process.exit(1)
+}
+
+const { chromium } = loadPlaywright()
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' }
 const server = createServer((req, res) => {

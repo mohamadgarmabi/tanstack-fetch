@@ -105,7 +105,8 @@ Full write-up: [Comparison](https://mohamadgarmabi.github.io/tanstack-fetch/guid
 - [StackBlitz examples](./apps/website/examples)
 - [Migrate from axios / ky / ofetch / fetch](https://mohamadgarmabi.github.io/tanstack-fetch/guide/migrate)
 - [Doctor CLI](https://mohamadgarmabi.github.io/tanstack-fetch/guide/migrate#doctor) — `npx tanstack-fetch doctor`
-- [What's new — 2.2.1](https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-2-1)
+- [What's new — 2.3.0: one SSE connection for every tab](https://mohamadgarmabi.github.io/tanstack-fetch/blog/share-sse-connection-across-tabs)
+- [2.2.1 bug fixes](https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-2-1)
 - [Changelog](./CHANGELOG.md)
 
 ## Repository

@@ -8,6 +8,8 @@ description: Live createFetch demos for React, Vue, Next.js, Nuxt, Solid, Angula
 ![Examples](/images/page-examples-index.jpg)
 
 > **Looking for a specific feature?** The [Cookbook](/examples/cookbook) has a copy-paste example for every one: HTTP, errors, refresh token, interceptors, upload, SSR, SSE, WebSocket, WebTransport, NDJSON, hooks, tRPC, DevTools and the CLI.
+>
+> **Fixing a production problem?** [Real-world examples](/examples/real-world) start from the bug: search races, a 401 refresh storm, 422 form errors, optimistic rollback, 429 rate limits, timeouts, live data, uploads, SSR auth flashes, mocks and API type drift.
 
 ## Live in the docs
 

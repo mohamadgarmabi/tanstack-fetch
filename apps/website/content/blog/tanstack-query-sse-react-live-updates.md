@@ -269,6 +269,7 @@ Only when the event contains enough data to make a correct update. If it contain
 - [Install tanstack-fetch from npm](https://www.npmjs.com/package/tanstack-fetch)
 - [SSE guide: auth headers, reconnects, and framework hooks](/guide/sse)
 - [SSE resume recipe: Last-Event-ID and replay](/recipes/sse-resume)
+- [Share one SSE connection across browser tabs](/blog/share-sse-connection-across-tabs)
 - [EventSource authentication headers](/recipes/eventsource-auth-headers)
 - [TanStack Query integration](/guide/tanstack-query)
 - [GitHub repository](https://github.com/mohamadgarmabi/tanstack-fetch)

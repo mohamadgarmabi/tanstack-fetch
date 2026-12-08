@@ -4,6 +4,7 @@ import { createAuthInterceptor } from './auth'
 import { createRefreshTokenInterceptor } from './refresh-token'
 import { createRetryIdempotentInterceptor } from './retry-idempotent'
 import { createSseResumeInterceptor } from './sse-resume'
+import { createSseSharedInterceptor } from './sse-shared'
 import { createSsrForwardInterceptor } from './ssr-forward'
 import { createStatusInterceptor } from './status'
 import { createTraceInterceptor } from './trace'
@@ -14,6 +15,7 @@ const pluginFactories: Record<PluginName, () => HttpInterceptor> = {
   'ssr-forward': createSsrForwardInterceptor,
   'retry-idempotent': createRetryIdempotentInterceptor,
   'sse-resume': createSseResumeInterceptor,
+  'sse-shared': createSseSharedInterceptor,
 }
 
 export {
@@ -23,6 +25,7 @@ export {
   createStatusInterceptor,
   createRetryIdempotentInterceptor,
   createSseResumeInterceptor,
+  createSseSharedInterceptor,
   createSsrForwardInterceptor,
   createTraceInterceptor,
 }

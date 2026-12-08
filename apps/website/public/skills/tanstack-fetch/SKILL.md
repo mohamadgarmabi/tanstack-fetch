@@ -11,13 +11,13 @@ license: MIT
 metadata:
   author: Mohammad Garmabi
   package: tanstack-fetch
-  version: '2.2.1'
+  version: '2.3.0'
   docs: https://mohamadgarmabi.github.io/tanstack-fetch/
   npm: https://www.npmjs.com/package/tanstack-fetch
   llm: https://mohamadgarmabi.github.io/tanstack-fetch/llms.txt
 ---
 
-# tanstack-fetch (v2.2.1)
+# tanstack-fetch (v2.3.0)
 
 Typed Fetch client shaped for TanStack Query. Not an official TanStack package.
 
@@ -342,7 +342,7 @@ await api.get('/files/report.pdf', {
 
 ## Plugins & refresh token
 
-Named plugins on `createFetch({ plugins })`: `trace` · `ssr-forward` · `retry-idempotent` · `sse-resume`.
+Named plugins on `createFetch({ plugins })`: `trace` · `ssr-forward` · `retry-idempotent` · `sse-resume` · `sse-shared` (one SSE connection per stream across tabs; Web Locks + BroadcastChannel, no worker file; handler form / `useSse` only).
 
 ```ts
 import { createRefreshTokenInterceptor } from 'tanstack-fetch/plugins'
@@ -413,6 +413,7 @@ Writes `types.ts` (one type per `components.schemas` entry), `client.ts` (`creat
 - Entry points & sizes: [references/entry-points.md](references/entry-points.md)
 - WebSocket / WebTransport / NDJSON: https://mohamadgarmabi.github.io/tanstack-fetch/guide/websocket
 - Mocking: https://mohamadgarmabi.github.io/tanstack-fetch/guide/mocking
+- Real-world problems and fixes: https://mohamadgarmabi.github.io/tanstack-fetch/examples/real-world
 - Cookbook (every feature): https://mohamadgarmabi.github.io/tanstack-fetch/examples/cookbook
 - Status handlers map: [references/status-handlers.md](references/status-handlers.md)
 - Vue guide: https://mohamadgarmabi.github.io/tanstack-fetch/guide/vue
@@ -420,6 +421,7 @@ Writes `types.ts` (one type per `components.schemas` entry), `client.ts` (`creat
 - Angular: https://mohamadgarmabi.github.io/tanstack-fetch/guide/angular
 - Svelte: https://mohamadgarmabi.github.io/tanstack-fetch/guide/svelte
 - Errors guide: https://mohamadgarmabi.github.io/tanstack-fetch/guide/errors
+- Release 2.3.0 (sse-shared): https://mohamadgarmabi.github.io/tanstack-fetch/blog/share-sse-connection-across-tabs
 - Release 2.2.1: https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-2-1
 - Release 2.2.0: https://mohamadgarmabi.github.io/tanstack-fetch/blog/mock-api-http-sse-websocket-tanstack-fetch
 - Release 2.1.0: https://mohamadgarmabi.github.io/tanstack-fetch/blog/tanstack-fetch-2-1-0

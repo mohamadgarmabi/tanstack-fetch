@@ -236,3 +236,52 @@
   color: #86efac;
   font-size: 0.85rem;
 }
+
+/* useSse demo: one tick per row; long ISO timestamps wrap instead of widening the page */
+.live-query-users {
+  flex-wrap: wrap;
+}
+
+.live-query-users.sse-ticks {
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.live-query-users.sse-ticks li {
+  border-radius: 10px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.status-playground,
+.live-query-demo {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.status-playground-result {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .status-playground,
+  .live-query-demo {
+    padding: 1.1rem 1rem 1.2rem;
+  }
+
+  .live-query-actions > button {
+    flex: 1 1 0;
+    padding-block: 0.65rem;
+  }
+}
+
+.doc ul.live-query-users {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1rem;
+}
+
+.doc ul.live-query-users li + li {
+  margin-top: 0;
+}
