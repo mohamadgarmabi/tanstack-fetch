@@ -12,7 +12,7 @@ head:
 
 # Mohammad Garmabi
 
-![tanstack-fetch logo](/images/logo.jpg){width=220}
+<img src="/images/logo.jpg" alt="tanstack-fetch logo" width="220" height="220" />
 
 **Mohammad Garmabi** is a software engineer and open-source author. He created **[tanstack-fetch](https://www.npmjs.com/package/tanstack-fetch)** — a typed Fetch client designed for TanStack Query (React Query).
 

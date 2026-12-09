@@ -5,7 +5,7 @@ description: Install tanstack-fetch and make your first typed request with React
 
 # Getting started
 
-![tanstack-fetch logo](/images/logo.jpg){width=200}
+<img src="/images/logo.jpg" alt="tanstack-fetch logo" width="200" height="200" />
 
 ## Install
 
