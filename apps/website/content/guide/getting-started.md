@@ -139,6 +139,7 @@ try {
 | Token + 401 / 403 / 404 | [Configuration](./configuration)                              |
 | Refresh token           | [Refresh token](/recipes/refresh-token)                       |
 | React / Vue Query       | [TanStack Query](./tanstack-query)                            |
+| File upload + progress  | [React file upload with TanStack Query](/blog/react-file-upload-progress-tanstack-fetch) |
 | React helpers           | [React](./react)                                              |
 | Vue / Nuxt helpers      | [Vue & Nuxt](./vue)                                           |
 | Next.js / Nuxt cookies  | [SSR](./ssr)                                                  |
